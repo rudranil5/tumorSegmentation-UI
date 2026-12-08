@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OncoFusion - Tumor Segmentation</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="newstyle.css" />
+</head>
+<body>
+  <!-- Ambient Background Glows & Waves -->
+  <div class="bg-ambient">
+    <div class="glow-orb orb-1"></div>
+    <div class="glow-orb orb-2"></div>
+    <svg class="bg-waves" viewBox="0 0 1440 500" preserveAspectRatio="none">
+      <path d="M-100,250 C250,420 550,80 950,240 C1200,340 1350,180 1550,260" fill="none" stroke="rgba(0, 210, 255, 0.25)" stroke-width="2" />
+      <path d="M-100,290 C300,460 600,120 980,270 C1230,370 1380,210 1550,290" fill="none" stroke="rgba(37, 117, 252, 0.35)" stroke-width="3" />
+      <path d="M-100,330 C350,480 650,160 1010,300 C1260,400 1410,240 1550,320" fill="none" stroke="rgba(0, 240, 255, 0.15)" stroke-width="1.5" />
+    </svg>
+  </div>
+
+  <div class="app-container">
+    <!-- Top Navigation Bar -->
+    <header class="navbar">
+      <a href="index.html" class="brand">
+        <svg class="brand-icon" viewBox="0 0 36 36" fill="none">
+          <path d="M17.5 6C13.5 6 10.5 8.8 10.5 12.5C8.5 13.2 7 15.1 7 17.5C7 19.8 8.4 21.8 10.4 22.6C10.8 25.8 13.6 28.2 17 28.2V6H17.5Z" stroke="#22d3ee" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M18.5 6C22.5 6 25.5 8.8 25.5 12.5C27.5 13.2 29 15.1 29 17.5C29 19.8 27.6 21.8 25.6 22.6C25.2 25.8 22.4 28.2 19 28.2V6H18.5Z" stroke="#38bdf8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="13.5" cy="14" r="1.3" fill="#22d3ee"/>
+          <circle cx="22.5" cy="14" r="1.3" fill="#38bdf8"/>
+          <circle cx="13.5" cy="20" r="1.3" fill="#22d3ee"/>
+          <circle cx="22.5" cy="20" r="1.3" fill="#38bdf8"/>
+        </svg>
+        <span class="brand-text">Onco<span class="highlight">Fusion</span></span>
+      </a>
+
+      <nav class="nav-links">
+        <a href="index.html" class="nav-item active">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3L4 9v12h5v-7h6v7h5V9l-8-6z"/></svg>
+          Home
+        </a>
+        <a href="results.html" target="_blank" rel="noopener noreferrer" class="nav-item">Results</a>
+        <a href="about.html" target="_blank" rel="noopener noreferrer" class="nav-item">About</a>
+      </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="hero-content">
+        <div class="badge">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#22d3ee" stroke-width="2.2">
+            <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline>
+          </svg>
+          <span>Health</span>
+        </div>
+
+        <h1 class="hero-title">
+          A Multi-model <br />
+          <span class="text-cyan"> Medical Image Segmentation</span><br />
+          Engine For Brain &amp; Breast lesions
+        </h1>
+
+        <p class="hero-subtitle">
+          Upload your scan files. <br>
+          Onco Fusion detects the scan type and <br>
+          shows the matching analysis prompt before anything runs.
+        </p>
+      </div>
+
+      <!-- Uploaded Image Container -->
+      <div class="hero-visual">
+        <div class="hero-image-frame">
+          <img src="braintumor.jpg" alt="Brain Tumor MRI Scan" class="hero-scan-img" />
+        </div>
+      </div>
+    </section>
+
+    <!-- Side-by-Side Workflow Grid (Step 01 + Step 02) -->
+    <main class="workflow-side-by-side">
+      <!-- STEP 01: Upload Scan -->
+      <section id="step-1" class="step-card">
+        <div class="step-sidebar">
+          <div class="step-badge">01</div>
+          <div class="step-sidebar-row">
+            <h2 class="step-label">Upload<br />Scan</h2>
+            <svg id="step1-cloud-icon" class="sidebar-icon" viewBox="0 0 48 48" fill="none">
+              <path d="M35 31H37C40.866 31 44 27.866 44 24C44 20.36 41.224 17.368 37.674 17.032C36.652 11.332 31.678 7 25.7 7C19.654 7 14.634 11.428 13.688 17.214C9.914 17.854 7 21.132 7 25.1C7 29.518 10.582 33.1 15 33.1H17" stroke="#38bdf8" stroke-width="2.5" stroke-linecap="round"/>
+              <path class="cloud-arrow" d="M25 38V23M25 23L19 29M25 23L31 29" stroke="#22d3ee" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+        </div>
+
+        <div class="step-main upload-layout">
+          <div class="upload-area-wrapper">
+            <h3 class="card-title">Upload DICOM / NIfTI Image</h3>
+            <p class="card-desc">Drag &amp; drop your scan file or click to browse</p>
+
+            <label for="dicom-input" class="dropzone" id="dropzone">
+              <input type="file" id="dicom-input" accept=".dcm,.nii,.nii.gz" hidden />
+              <svg id="dropzone-cloud-icon" class="dropzone-icon" viewBox="0 0 40 40" fill="none">
+                <path d="M29 25H30.5C33.538 25 36 22.538 36 19.5C36 16.64 33.82 14.289 31.03 14.025C30.227 9.546 26.318 6.143 21.621 6.143C16.871 6.143 12.927 9.622 12.184 14.168C9.218 14.671 6.929 17.247 6.929 20.364C6.929 23.836 9.743 26.65 13.214 26.65H15" stroke="#38bdf8" stroke-width="2" stroke-linecap="round"/>
+                <path class="cloud-arrow" d="M21 31V19M21 19L16.5 23.5M21 19L25.5 23.5" stroke="#22d3ee" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              <p class="dropzone-text" id="file-status-text">Drag &amp; Drop Scan File Here</p>
+              <span class="dropzone-or">or</span>
+              <span class="btn-browse">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/>
+                </svg>
+                Browse Files
+              </span>
+            </label>
+
+            <!-- Conditional 3-Sequence MRI Uploader (Hidden by default; appears only for .nii / .nii.gz) -->
+            <div class="mri-sequences-wrapper hidden-stage" id="mri-sequences-wrapper">
+              <div class="mri-seq-header">
+                <span class="seq-badge">Brain MRI Sequences</span>
+                <span class="seq-hint">Upload T1, T2 &amp; FLAIR files</span>
+              </div>
+
+              <div class="mri-seq-grid">
+                <label for="input-t1" class="seq-drop-card" id="card-t1">
+                  <input type="file" id="input-t1" accept=".nii,.nii.gz" hidden />
+                  <div class="seq-top">
+                    <span class="seq-tag">T1</span>
+                    <span class="seq-check" id="check-t1">Required</span>
+                  </div>
+                  <span class="seq-filename" id="status-t1">Click to upload T1 (.nii)</span>
+                </label>
+
+                <label for="input-t2" class="seq-drop-card" id="card-t2">
+                  <input type="file" id="input-t2" accept=".nii,.nii.gz" hidden />
+                  <div class="seq-top">
+                    <span class="seq-tag">T2</span>
+                    <span class="seq-check" id="check-t2">Required</span>
+                  </div>
+                  <span class="seq-filename" id="status-t2">Click to upload T2 (.nii)</span>
+                </label>
+
+                <label for="input-flair" class="seq-drop-card" id="card-flair">
+                  <input type="file" id="input-flair" accept=".nii,.nii.gz" hidden />
+                  <div class="seq-top">
+                    <span class="seq-tag">FLAIR</span>
+                    <span class="seq-check" id="check-flair">Required</span>
+                  </div>
+                  <span class="seq-filename" id="status-flair">Click to upload FLAIR (.nii)</span>
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <div class="format-box">
+            <span class="format-label">Supported Format:</span>
+            <div class="format-pills-row">
+              <span class="format-pill">.dcm</span>
+              <span class="format-pill">.nii</span>
+              <span class="format-pill">.nii.gz</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- STEP 02: Analysis Result -->
+      <section id="step-2" class="step-card active-glow">
+        <div class="step-sidebar">
+          <div class="step-badge">02</div>
+          <svg id="analysis-bars-icon" class="sidebar-icon-center" viewBox="0 0 48 48" fill="none">
+            <circle class="bar-dot" cx="15" cy="14" r="2.5" fill="#38bdf8"/>
+            <path class="eq-bar b1" d="M12 21H18V36H12V21Z" fill="#38bdf8"/>
+            <rect class="eq-bar b2" x="23" y="18" width="4" height="18" rx="1" fill="#22d3ee"/>
+            <rect class="eq-bar b3" x="30" y="13" width="4" height="23" rx="1" fill="#38bdf8"/>
+            <rect class="eq-bar b4" x="37" y="22" width="4" height="14" rx="1" fill="#0ea5e9"/>
+          </svg>
+          <h2 class="step-label">Analysis<br />Result</h2>
+        </div>
+
+        <div class="step-main">
+          <!-- Hidden until file is uploaded -->
+          <div class="banner-box hidden-stage" id="banner-box">
+            <div class="banner-shimmer"></div>
+            <svg class="sparkle-icon" width="24" height="24" viewBox="0 0 24 24" fill="#22d3ee">
+              <path d="M12 2L14.2 8.8L21 11L14.2 13.2L12 20L9.8 13.2L3 11L9.8 8.8L12 2Z"/>
+              <path d="M19 16L19.8 18.2L22 19L19.8 19.8L19 22L18.2 19.8L16 19L18.2 18.2L19 16Z"/>
+            </svg>
+            <h3 class="banner-title" id="banner-title">Start the Breast Tumor Segmentation</h3>
+          </div>
+
+          <p class="selection-prompt" id="selection-prompt">
+            Upload a scan in Step 01 or preview available segmentation modalities below.
+          </p>
+
+          <!-- Hidden until file is uploaded; opens Results page in a new tab -->
+          <div class="run-btn-wrapper hidden-stage" id="run-btn-wrapper">
+            <button type="button" class="btn-primary btn-run" id="run-btn">
+              <span class="play-tri">&#9654;</span> <span id="run-btn-label">Run Segmentation &rarr;</span>
+            </button>
+          </div>
+
+          <!-- Always visible: Brain Tumor and Breast Tumor options (Nothing selected by default) -->
+          <div class="modality-grid">
+            <button type="button" class="modality-card" data-modality="Brain Tumor (MRI)" data-type="brain">
+              <svg class="mod-icon" viewBox="0 0 40 40" fill="none">
+                <path d="M19.5 8C15.5 8 12.5 10.8 12.5 14.5C10.5 15.2 9 17.1 9 19.5C9 21.8 10.4 23.8 12.4 24.6C12.8 27.8 15.6 30.2 19 30.2V8H19.5Z" stroke="#38bdf8" stroke-width="2"/>
+                <path d="M20.5 8C24.5 8 27.5 10.8 27.5 14.5C29.5 15.2 31 17.1 31 19.5C31 21.8 29.6 23.8 27.6 24.6C27.2 27.8 24.4 30.2 21 30.2V8H20.5Z" stroke="#38bdf8" stroke-width="2"/>
+              </svg>
+              <div class="mod-text">
+                <strong>Brain Tumor</strong>
+                <span>(MRI)</span>
+              </div>
+            </button>
+
+            <button type="button" class="modality-card" data-modality="Breast Tumor (Mammogram)" data-type="breast">
+              <svg class="mod-icon" viewBox="0 0 40 40" fill="none">
+                <path d="M14 31L23.5 16.5C25.2 13.8 23.6 10 20 10C16.4 10 14.8 13.8 16.5 16.5L26 31" stroke="#38bdf8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              <div class="mod-text">
+                <strong>Breast Tumor</strong>
+                <span>(Mammogram)</span>
+              </div>
+            </button>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="newscript.js"></script>
+</body>
+</html>
