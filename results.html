@@ -9,61 +9,61 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="newstyle.css" />
 </head>
-<body>
+<body data-tab-name="oncofusion_results">
   <!-- Ambient Background Glows & Waves -->
   <div class="bg-ambient">
     <div class="glow-orb orb-1"></div>
     <div class="glow-orb orb-2"></div>
     <svg class="bg-waves" viewBox="0 0 1440 500" preserveAspectRatio="none">
-      <path d="M-100,250 C250,420 550,80 950,240 C1200,340 1350,180 1550,260" fill="none" stroke="rgba(0, 210, 255, 0.25)" stroke-width="2" />
-      <path d="M-100,290 C300,460 600,120 980,270 C1230,370 1380,210 1550,290" fill="none" stroke="rgba(37, 117, 252, 0.35)" stroke-width="3" />
-      <path d="M-100,330 C350,480 650,160 1010,300 C1260,400 1410,240 1550,320" fill="none" stroke="rgba(0, 240, 255, 0.15)" stroke-width="1.5" />
+      <path d="M-100,250 C250,420 550,80 950,240 C1200,340 1350,180 1550,260" fill="none" stroke="rgba(16, 185, 129, 0.22)" stroke-width="2" />
+      <path d="M-100,290 C300,460 600,120 980,270 C1230,370 1380,210 1550,290" fill="none" stroke="rgba(244, 63, 94, 0.24)" stroke-width="3" />
+      <path d="M-100,330 C350,480 650,160 1010,300 C1260,400 1410,240 1550,320" fill="none" stroke="rgba(52, 211, 153, 0.14)" stroke-width="1.5" />
     </svg>
   </div>
 
   <div class="app-container">
     <!-- Top Navigation Bar -->
     <header class="navbar">
-      <a href="index.html" target="_blank" rel="noopener noreferrer" class="brand">
+      <a href="index.html" data-tab-target="oncofusion_home" class="brand">
         <svg class="brand-icon" viewBox="0 0 36 36" fill="none">
-          <path d="M17.5 6C13.5 6 10.5 8.8 10.5 12.5C8.5 13.2 7 15.1 7 17.5C7 19.8 8.4 21.8 10.4 22.6C10.8 25.8 13.6 28.2 17 28.2V6H17.5Z" stroke="#22d3ee" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-          <path d="M18.5 6C22.5 6 25.5 8.8 25.5 12.5C27.5 13.2 29 15.1 29 17.5C29 19.8 27.6 21.8 25.6 22.6C25.2 25.8 22.4 28.2 19 28.2V6H18.5Z" stroke="#38bdf8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-          <circle cx="13.5" cy="14" r="1.3" fill="#22d3ee"/>
-          <circle cx="22.5" cy="14" r="1.3" fill="#38bdf8"/>
-          <circle cx="13.5" cy="20" r="1.3" fill="#22d3ee"/>
-          <circle cx="22.5" cy="20" r="1.3" fill="#38bdf8"/>
+          <path d="M17.5 6C13.5 6 10.5 8.8 10.5 12.5C8.5 13.2 7 15.1 7 17.5C7 19.8 8.4 21.8 10.4 22.6C10.8 25.8 13.6 28.2 17 28.2V6H17.5Z" stroke="#34d399" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M18.5 6C22.5 6 25.5 8.8 25.5 12.5C27.5 13.2 29 15.1 29 17.5C29 19.8 27.6 21.8 25.6 22.6C25.2 25.8 22.4 28.2 19 28.2V6H18.5Z" stroke="#f43f5e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="13.5" cy="14" r="1.3" fill="#34d399"/>
+          <circle cx="22.5" cy="14" r="1.3" fill="#f43f5e"/>
+          <circle cx="13.5" cy="20" r="1.3" fill="#34d399"/>
+          <circle cx="22.5" cy="20" r="1.3" fill="#f43f5e"/>
         </svg>
         <span class="brand-text">Onco<span class="highlight">Fusion</span></span>
       </a>
 
       <nav class="nav-links">
-        <a href="index.html" target="_blank" rel="noopener noreferrer" class="nav-item">
+        <a href="index.html" data-tab-target="oncofusion_home" class="nav-item">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3L4 9v12h5v-7h6v7h5V9l-8-6z"/></svg>
           Home
         </a>
-        <a href="results.html" class="nav-item active">Results</a>
-        <a href="about.html" target="_blank" rel="noopener noreferrer" class="nav-item">About</a>
+        <a href="results.html" data-tab-target="oncofusion_results" class="nav-item active">Results</a>
+        <a href="about.html" data-tab-target="oncofusion_about" class="nav-item">About</a>
       </nav>
     </header>
 
     <div class="page-view active-page">
       <!-- Shown only if user opens results.html directly without uploading first -->
       <div id="results-empty-notice" class="empty-page-card">
-        <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="1.8">
+        <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="1.8">
           <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
           <polyline points="17 8 12 3 7 8"/>
           <line x1="12" y1="3" x2="12" y2="15"/>
         </svg>
         <h3>No Scan Uploaded Yet</h3>
         <p>Upload a scan in Step 01 on the Home tab to populate Detected Modality and Segmentation Study.</p>
-        <a href="index.html" target="_blank" rel="noopener noreferrer" class="btn-primary btn-sm">Open Upload Page &rarr;</a>
+        <a href="index.html" data-tab-target="oncofusion_home" class="btn-primary btn-sm">Open Upload Page &rarr;</a>
       </div>
 
       <!-- Status Strip: Detected Modality -->
       <section class="status-card hidden-stage" id="status-card">
         <div class="status-left">
           <div class="modality-thumb">
-            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#22d3ee" stroke-width="2">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2">
               <rect x="3" y="3" width="18" height="18" rx="3"/>
               <path d="M3 16l5-5 4 4 4-6 5 7"/>
             </svg>
@@ -92,9 +92,9 @@
           <div class="study-grid">
             <button type="button" class="study-card" data-sync-target="original">
               <div class="study-icon-box">
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="2">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2">
                   <rect x="3" y="3" width="18" height="18" rx="2"/>
-                  <circle cx="8.5" cy="8.5" r="1.5" fill="#38bdf8"/>
+                  <circle cx="8.5" cy="8.5" r="1.5" fill="#10b981"/>
                   <path d="M21 15l-5-5L5 21"/>
                 </svg>
               </div>
@@ -107,9 +107,9 @@
 
             <button type="button" class="study-card active-study" data-sync-target="segmented">
               <div class="study-icon-box">
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="2">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2">
                   <rect x="3" y="3" width="18" height="18" rx="2"/>
-                  <circle cx="8.5" cy="8.5" r="1.5" fill="#38bdf8"/>
+                  <circle cx="8.5" cy="8.5" r="1.5" fill="#10b981"/>
                   <path d="M21 15l-5-5L5 21"/>
                 </svg>
               </div>
@@ -122,9 +122,9 @@
 
             <button type="button" class="study-card" data-sync-target="charts">
               <div class="study-icon-box">
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="2">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2">
                   <rect x="3" y="3" width="18" height="18" rx="2"/>
-                  <circle cx="8.5" cy="8.5" r="1.5" fill="#38bdf8"/>
+                  <circle cx="8.5" cy="8.5" r="1.5" fill="#10b981"/>
                   <path d="M21 15l-5-5L5 21"/>
                 </svg>
               </div>
@@ -137,9 +137,9 @@
 
             <button type="button" class="study-card" data-sync-target="overlay">
               <div class="study-icon-box">
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="2">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2">
                   <rect x="3" y="3" width="18" height="18" rx="2"/>
-                  <circle cx="8.5" cy="8.5" r="1.5" fill="#38bdf8"/>
+                  <circle cx="8.5" cy="8.5" r="1.5" fill="#10b981"/>
                   <path d="M21 15l-5-5L5 21"/>
                 </svg>
               </div>
@@ -165,9 +165,9 @@
 
               <div class="media-stage" id="original-stage">
                 <div class="empty-state" id="original-placeholder">
-                  <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="1.6">
+                  <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="1.6">
                     <rect x="3" y="3" width="18" height="18" rx="3"/>
-                    <circle cx="8.5" cy="8.5" r="1.5" fill="#38bdf8"/>
+                    <circle cx="8.5" cy="8.5" r="1.5" fill="#10b981"/>
                     <path d="M21 15l-5-5L5 21"/>
                   </svg>
                   <p>Uploaded <strong>.dcm / .nii</strong> preview appears here</p>
@@ -195,7 +195,7 @@
 
               <div class="media-stage" id="output-stage">
                 <div class="empty-state" id="output-placeholder">
-                  <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#22d3ee" stroke-width="1.6">
+                  <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#34d399" stroke-width="1.6">
                     <path d="M12 2L14.2 8.8L21 11L14.2 13.2L12 20L9.8 13.2L3 11L9.8 8.8L12 2Z"/>
                   </svg>
                   <p>Tap any card above or click <strong>Run Segmentation</strong></p>
