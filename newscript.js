@@ -1,11 +1,111 @@
 document.addEventListener('DOMContentLoaded', () => {
   const STORAGE_KEY = 'oncofusion_scan_session';
+  const CHANNEL_NAME = 'oncofusion_tab_sync';
+  const syncChannel = typeof BroadcastChannel !== 'undefined' ? new BroadcastChannel(CHANNEL_NAME) : null;
+
+  // Register this tab's unique window.name so other tabs can focus/reuse it
+  const currentTabName = document.body.dataset.tabName || '';
+  if (currentTabName && window.name !== currentTabName) {
+    window.name = currentTabName;
+  }
+
+  // Tactile Optical Ripple for Interactive Controls
+  function attachTactileRipple(selector) {
+    document.querySelectorAll(selector).forEach(el => {
+      el.addEventListener('pointerdown', (e) => {
+        const rect = el.getBoundingClientRect();
+        const size = Math.max(rect.width, rect.height);
+        const ripple = document.createElement('span');
+        ripple.className = 'btn-ripple';
+        ripple.style.width = `${size}px`;
+        ripple.style.height = `${size}px`;
+        ripple.style.left = `${e.clientX - rect.left - size / 2}px`;
+        ripple.style.top = `${e.clientY - rect.top - size / 2}px`;
+        el.appendChild(ripple);
+        ripple.addEventListener('animationend', () => ripple.remove());
+      });
+    });
+  }
+
+  attachTactileRipple('.nav-item, .btn-primary, .modality-card, .study-card');
+
+  // Open or switch to an existing named tab, and trigger a clean visual focus pulse
+  function openOrFocusTab(url, targetTabName, triggerEl = null) {
+    if (window.name === targetTabName) {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      return;
+    }
+
+    if (triggerEl) {
+      triggerEl.classList.add('is-launching');
+      setTimeout(() => triggerEl.classList.remove('is-launching'), 450);
+    }
+
+    document.body.classList.add('nav-transitioning');
+    setTimeout(() => document.body.classList.remove('nav-transitioning'), 280);
+
+    const tabRef = window.open('', targetTabName);
+    let alreadyOpen = false;
+
+    try {
+      alreadyOpen = Boolean(
+        tabRef &&
+        !tabRef.closed &&
+        tabRef.location &&
+        tabRef.location.href &&
+        tabRef.location.href !== 'about:blank'
+      );
+    } catch (_) {
+      alreadyOpen = false;
+    }
+
+    if (alreadyOpen) {
+      tabRef.focus();
+      if (syncChannel) {
+        syncChannel.postMessage({ type: 'SYNC_AND_FOCUS', target: targetTabName });
+      }
+      if (typeof tabRef.hydrateResultsPage === 'function') {
+        tabRef.hydrateResultsPage();
+      }
+      if (typeof tabRef.triggerTabFocusPulse === 'function') {
+        tabRef.triggerTabFocusPulse();
+      }
+    } else {
+      const opened = window.open(url, targetTabName);
+      if (opened) opened.focus();
+    }
+  }
+
+  window.triggerTabFocusPulse = function () {
+    document.body.classList.remove('tab-refocused');
+    void document.body.offsetWidth;
+    document.body.classList.add('tab-refocused');
+  };
+
+  // Intercept all navigation links with data-tab-target
+  document.querySelectorAll('a[data-tab-target]').forEach(link => {
+    link.addEventListener('click', (e) => {
+      e.preventDefault();
+      const url = link.getAttribute('href');
+      const targetTab = link.dataset.tabTarget;
+      openOrFocusTab(url, targetTab, link);
+    });
+  });
 
   // Step 01 Elements (Present on index.html)
   const step1Card = document.getElementById('step-1');
   const dropzone = document.getElementById('dropzone');
   const fileInput = document.getElementById('dicom-input');
   const fileStatus = document.getElementById('file-status-text');
+
+  // Inject clinical ingestion progress bar into dropzone dynamically (zero HTML edits needed)
+  let uploadTelemetryBar = null;
+  if (dropzone && fileStatus) {
+    uploadTelemetryBar = document.createElement('div');
+    uploadTelemetryBar.className = 'upload-telemetry-bar';
+    uploadTelemetryBar.innerHTML = '<div class="upload-telemetry-fill"></div>';
+    fileStatus.insertAdjacentElement('afterend', uploadTelemetryBar);
+  }
 
   // Conditional 3-Sequence MRI Elements (T1, T2, FLAIR)
   const mriSeqWrapper = document.getElementById('mri-sequences-wrapper');
@@ -24,6 +124,43 @@ document.addEventListener('DOMContentLoaded', () => {
   const runBtn = document.getElementById('run-btn');
   const runBtnLabel = document.getElementById('run-btn-label');
   const modalityCards = document.querySelectorAll('.modality-card');
+
+  // Upgrade bannerBox structure & inject diagnostic telemetry bar + spinner dynamically
+  let telemetryStageText = null;
+  let telemetryPercentText = null;
+  let telemetryProgressBar = null;
+
+  if (bannerBox && bannerTitle) {
+    const sparkle = bannerBox.querySelector('.sparkle-icon');
+    const headerRow = document.createElement('div');
+    headerRow.className = 'banner-header-row';
+    if (sparkle) headerRow.appendChild(sparkle);
+    headerRow.appendChild(bannerTitle);
+    bannerBox.appendChild(headerRow);
+
+    const telemetryBox = document.createElement('div');
+    telemetryBox.className = 'pipeline-telemetry';
+    telemetryBox.innerHTML = `
+      <div class="telemetry-readout">
+        <span id="telemetry-stage-label">Initializing inference pipeline...</span>
+        <span id="telemetry-pct-label">0%</span>
+      </div>
+      <div class="telemetry-track">
+        <div class="telemetry-progress" id="telemetry-progress-fill"></div>
+      </div>
+    `;
+    bannerBox.appendChild(telemetryBox);
+
+    telemetryStageText = document.getElementById('telemetry-stage-label');
+    telemetryPercentText = document.getElementById('telemetry-pct-label');
+    telemetryProgressBar = document.getElementById('telemetry-progress-fill');
+  }
+
+  if (runBtn && runBtnLabel) {
+    const spinner = document.createElement('span');
+    spinner.className = 'btn-spinner';
+    runBtn.insertBefore(spinner, runBtnLabel);
+  }
 
   // Status & Step 03 Elements (Present on results.html)
   const detectedText = document.getElementById('detected-modality');
@@ -62,28 +199,33 @@ document.addEventListener('DOMContentLoaded', () => {
 
   let activeTab = 'segmented';
   let fileUploaded = false;
+  let isSegmenting = false;
   let currentModalityLabel = 'Mammogram (DICOM)';
   let currentExtLabel = '.DCM / .NII';
 
   function saveSessionState() {
+    const payload = {
+      uploaded: fileUploaded,
+      modality: currentModalityLabel,
+      ext: currentExtLabel,
+      primaryName: uploadedScans.primary ? uploadedScans.primary.name : '',
+      t1Name: uploadedScans.t1 ? uploadedScans.t1.name : '',
+      t2Name: uploadedScans.t2 ? uploadedScans.t2.name : '',
+      flairName: uploadedScans.flair ? uploadedScans.flair.name : '',
+      outputs: studyOutputs,
+      updatedAt: Date.now()
+    };
+
     try {
-      localStorage.setItem(
-        STORAGE_KEY,
-        JSON.stringify({
-          uploaded: fileUploaded,
-          modality: currentModalityLabel,
-          ext: currentExtLabel,
-          primaryName: uploadedScans.primary ? uploadedScans.primary.name : '',
-          t1Name: uploadedScans.t1 ? uploadedScans.t1.name : '',
-          t2Name: uploadedScans.t2 ? uploadedScans.t2.name : '',
-          flairName: uploadedScans.flair ? uploadedScans.flair.name : '',
-          outputs: studyOutputs
-        })
-      );
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
     } catch (_) {}
+
+    if (syncChannel) {
+      syncChannel.postMessage({ type: 'STATE_UPDATED', payload });
+    }
   }
 
-  // Hydrate results.html when opened in a new tab
+  // Hydrate results.html whenever opened or updated from index.html
   function hydrateResultsPage() {
     if (!step3Card) return;
     try {
@@ -115,6 +257,8 @@ document.addEventListener('DOMContentLoaded', () => {
     } catch (_) {}
   }
 
+  window.hydrateResultsPage = hydrateResultsPage;
+
   // Helper: Select Modality & Update Banner Text
   function setModality(type) {
     modalityCards.forEach(card => {
@@ -138,7 +282,7 @@ document.addEventListener('DOMContentLoaded', () => {
   // Manual click on Brain Tumor / Breast Tumor cards (only active after upload)
   modalityCards.forEach(card => {
     card.addEventListener('click', () => {
-      if (!fileUploaded) return;
+      if (!fileUploaded || isSegmenting) return;
       setModality(card.dataset.type);
     });
   });
@@ -219,8 +363,8 @@ document.addEventListener('DOMContentLoaded', () => {
     const isNifti = lowerName.endsWith('.nii') || lowerName.endsWith('.nii.gz');
 
     step1Card.classList.add('is-uploading');
-    fileStatus.textContent = `Uploading: ${file.name}...`;
-    fileStatus.style.color = '#38bdf8';
+    fileStatus.textContent = `Ingesting header: ${file.name}...`;
+    fileStatus.style.color = '#34d399';
 
     setTimeout(() => {
       step1Card.classList.remove('is-uploading');
@@ -267,28 +411,52 @@ document.addEventListener('DOMContentLoaded', () => {
       runBtnWrapper.classList.add('reveal-stage');
 
       saveSessionState();
-    }, 900);
+    }, 950);
   }
 
-  // Run Segmentation Button -> Opens results.html in a new tab
+  // Run Segmentation Button -> Clinical Multi-Stage Telemetry Loader -> Focus/Open Results Tab
   if (runBtn) {
     runBtn.addEventListener('click', () => {
-      if (!fileUploaded) return;
+      if (!fileUploaded || isSegmenting) return;
+      isSegmenting = true;
 
       step2Card.classList.add('analyzing-active');
       bannerBox.classList.add('banner-animating');
       runBtn.classList.add('running');
-      runBtnLabel.textContent = 'Segmenting Scan...';
+      runBtnLabel.textContent = 'Processing Scan...';
+
+      const stages = [
+        { pct: 28, text: 'Normalizing voxel intensity & slice spacing...' },
+        { pct: 64, text: 'Executing multi-scale neural segmentation...' },
+        { pct: 94, text: 'Computing ROI boundaries & confidence metrics...' },
+        { pct: 100, text: 'Segmentation complete — dispatching study...' }
+      ];
+
+      let stepIdx = 0;
+      const updateStage = () => {
+        const current = stages[stepIdx];
+        if (!current) return;
+        if (telemetryStageText) telemetryStageText.textContent = current.text;
+        if (telemetryPercentText) telemetryPercentText.textContent = `${current.pct}%`;
+        if (telemetryProgressBar) telemetryProgressBar.style.width = `${current.pct}%`;
+        stepIdx += 1;
+      };
+
+      updateStage();
+      const stageTimer = setInterval(updateStage, 320);
 
       saveSessionState();
 
       setTimeout(() => {
+        clearInterval(stageTimer);
+        isSegmenting = false;
         step2Card.classList.remove('analyzing-active');
         runBtn.classList.remove('running');
         runBtnLabel.textContent = 'Run Segmentation \u2192';
+        if (telemetryProgressBar) telemetryProgressBar.style.width = '0%';
 
-        window.open('results.html', '_blank', 'noopener,noreferrer');
-      }, 1000);
+        openOrFocusTab('results.html', 'oncofusion_results', runBtn);
+      }, 1350);
     });
   }
 
@@ -356,7 +524,21 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
-  // Live sync if another tab uploads while results.html is already open
+  // Live cross-tab updates via BroadcastChannel and storage events
+  if (syncChannel) {
+    syncChannel.onmessage = (event) => {
+      const msg = event.data;
+      if (!msg) return;
+      if (msg.type === 'STATE_UPDATED') {
+        hydrateResultsPage();
+      } else if (msg.type === 'SYNC_AND_FOCUS' && msg.target === window.name) {
+        hydrateResultsPage();
+        window.triggerTabFocusPulse();
+        window.focus();
+      }
+    };
+  }
+
   window.addEventListener('storage', (e) => {
     if (e.key === STORAGE_KEY) {
       hydrateResultsPage();
