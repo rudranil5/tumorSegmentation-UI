@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OncoFusion - Parsed Scan</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="newstyle.css" />
+</head>
+<body data-page="analysis">
+  <!-- Ambient Background Glows & Waves -->
+  <div class="bg-ambient">
+    <div class="glow-orb orb-1"></div>
+    <div class="glow-orb orb-2"></div>
+    <svg class="bg-waves" viewBox="0 0 1440 500" preserveAspectRatio="none">
+      <path d="M-100,250 C250,420 550,80 950,240 C1200,340 1350,180 1550,260" fill="none" stroke="rgba(56, 189, 248, 0.22)" stroke-width="2" />
+      <path d="M-100,290 C300,460 600,120 980,270 C1230,370 1380,210 1550,290" fill="none" stroke="rgba(244, 63, 94, 0.24)" stroke-width="3" />
+    </svg>
+  </div>
+
+  <div class="app-container">
+    <!-- Top Navigation Bar -->
+    <header class="navbar">
+      <a href="index.html" class="brand">
+        <svg class="brand-icon" viewBox="0 0 36 36" fill="none">
+          <path d="M17.5 6C13.5 6 10.5 8.8 10.5 12.5C8.5 13.2 7 15.1 7 17.5C7 19.8 8.4 21.8 10.4 22.6C10.8 25.8 13.6 28.2 17 28.2V6H17.5Z" stroke="#34d399" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M18.5 6C22.5 6 25.5 8.8 25.5 12.5C27.5 13.2 29 15.1 29 17.5C29 19.8 27.6 21.8 25.6 22.6C25.2 25.8 22.4 28.2 19 28.2V6H18.5Z" stroke="#f43f5e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="13.5" cy="14" r="1.3" fill="#34d399"/>
+          <circle cx="22.5" cy="14" r="1.3" fill="#f43f5e"/>
+          <circle cx="13.5" cy="20" r="1.3" fill="#34d399"/>
+          <circle cx="22.5" cy="20" r="1.3" fill="#f43f5e"/>
+        </svg>
+        <span class="brand-text">Onco<span class="highlight">Fusion</span></span>
+      </a>
+
+      <nav class="nav-links">
+        <a href="index.html" class="nav-item">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3L4 9v12h5v-7h6v7h5V9l-8-6z"/></svg>
+          Home
+        </a>
+        <a href="analysis.html" class="nav-item active">Parsed Scan</a>
+        <a href="examine.html" class="nav-item">Examine</a>
+        <a href="about.html" class="nav-item">About</a>
+      </nav>
+    </header>
+
+    <div class="page-view active-page">
+      <!-- ERROR STATE: Shown when NO files have been uploaded yet -->
+      <section id="no-files-error" class="error-state-card hidden-stage">
+        <div class="error-icon-ring">!</div>
+        <h3>No Scan Files Uploaded</h3>
+        <p>No <strong>.dcm</strong> or <strong>.nii / .nii.gz</strong> files have been uploaded yet. Upload one or more medical scan files on the Home page to parse and inspect them here.</p>
+        <a href="index.html" class="btn-primary">Upload Scan Files on Home &rarr;</a>
+      </section>
+
+      <!-- PARSED SCAN WORKSPACE (Separate from Model Analysis Page) -->
+      <div id="analysis-main-content" class="hidden-stage">
+        <!-- Top Control Strip: Detected Modality + Run Models Button (Opens models.html) -->
+        <section class="status-card">
+          <div class="status-left">
+            <div class="modality-thumb">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="2">
+                <rect x="3" y="3" width="18" height="18" rx="3"/>
+                <path d="M3 16l5-5 4 4 4-6 5 7"/>
+              </svg>
+            </div>
+            <div>
+              <span class="status-caption">Detected Modality &bull; File <span id="slice-counter">1 of 1</span>: <strong id="active-file-label">--</strong></span>
+              <h4 class="status-value" id="detected-modality">--</h4>
+            </div>
+          </div>
+
+          <div class="status-actions">
+            <button type="button" class="btn-primary" id="run-models-btn">
+              <span class="play-tri">&#9654;</span>
+              <span id="run-models-label">Run Models</span>
+            </button>
+            <a href="index.html" class="btn-secondary-outline btn-sm">
+              + Upload New Files
+            </a>
+          </div>
+        </section>
+
+        <!-- Multi-File Selector Strip (Appears when > 1 file uploaded) -->
+        <div id="multi-file-bar" class="multi-file-strip hidden-stage">
+          <span class="switcher-caption">Uploaded Scans:</span>
+          <div id="multi-file-tabs" class="multi-file-pills"></div>
+        </div>
+
+        <!-- Parsed Scan Image + Binary Mask Side-by-Side Viewer -->
+        <section class="step-card" id="parsed-section">
+          <div class="step-sidebar">
+            <div class="step-badge">02</div>
+            <h2 class="step-label">Parsed Scan Image &amp; Frontend Binary Mask</h2>
+            <span class="file-chip" id="preview-file-chip">.DCM / .NII</span>
+          </div>
+
+          <div class="step-main">
+            <div class="dual-viewer-grid" id="flicker-stage">
+              <!-- LEFT PANE: Real Parsed Image from .dcm / .nii -->
+              <div class="viewer-pane" id="left-preview-pane">
+                <div class="pane-header">
+                  <div class="pane-title-group">
+                    <span class="status-dot cyan"></span>
+                    <h3>Parsed Scan Image</h3>
+                  </div>
+                  <span class="stage-state-badge" id="left-dimensions-badge">Frontend Decoded</span>
+                </div>
+
+                <div class="media-stage">
+                  <img id="parsed-scan-img" src="" alt="Parsed Medical Scan" class="scan-photo" />
+                </div>
+              </div>
+
+              <!-- RIGHT PANE: Frontend Binary Mask with Live Sensitivity Control -->
+              <div class="viewer-pane" id="right-output-pane">
+                <div class="pane-header">
+                  <div class="pane-title-group">
+                    <span class="status-dot blue"></span>
+                    <h3 id="right-pane-title">Binary Mask (Otsu Auto)</h3>
+                  </div>
+                  <div class="pill-switcher">
+                    <button type="button" class="pill-btn active" data-mask-mode="mask">Binary Mask</button>
+                    <button type="button" class="pill-btn" data-mask-mode="overlay">Mask Overlay</button>
+                  </div>
+                </div>
+
+                <div class="media-stage">
+                  <canvas id="binary-mask-canvas" width="420" height="360" class="scan-canvas"></canvas>
+                </div>
+
+                <!-- Live Threshold Tuning Bar for User Convenience -->
+                <div class="mask-tuner-bar">
+                  <label for="mask-threshold-slider" class="tuner-label">
+                    Mask Threshold: <strong id="threshold-value-label">Auto (Otsu)</strong>
+                  </label>
+                  <div class="tuner-controls">
+                    <input type="range" id="mask-threshold-slider" min="20" max="235" value="140" />
+                    <button type="button" class="btn-reset-otsu" id="reset-otsu-btn">Auto</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+  </div>
+
+  <script src="newscript.js"></script>
+</body>
+</html>

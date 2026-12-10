@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OncoFusion - Examine Models</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="newstyle.css" />
+</head>
+<body data-page="examine">
+  <div class="bg-ambient">
+    <div class="glow-orb orb-1"></div>
+    <div class="glow-orb orb-2"></div>
+    <svg class="bg-waves" viewBox="0 0 1440 500" preserveAspectRatio="none">
+      <path d="M-100,250 C250,420 550,80 950,240 C1200,340 1350,180 1550,260" fill="none" stroke="rgba(16, 185, 129, 0.22)" stroke-width="2" />
+      <path d="M-100,290 C300,460 600,120 980,270 C1230,370 1380,210 1550,290" fill="none" stroke="rgba(244, 63, 94, 0.24)" stroke-width="3" />
+    </svg>
+  </div>
+
+  <div class="app-container">
+    <header class="navbar">
+      <a href="index.html" class="brand">
+        <svg class="brand-icon" viewBox="0 0 36 36" fill="none">
+          <path d="M17.5 6C13.5 6 10.5 8.8 10.5 12.5C8.5 13.2 7 15.1 7 17.5C7 19.8 8.4 21.8 10.4 22.6C10.8 25.8 13.6 28.2 17 28.2V6H17.5Z" stroke="#34d399" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M18.5 6C22.5 6 25.5 8.8 25.5 12.5C27.5 13.2 29 15.1 29 17.5C29 19.8 27.6 21.8 25.6 22.6C25.2 25.8 22.4 28.2 19 28.2V6H18.5Z" stroke="#f43f5e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="13.5" cy="14" r="1.3" fill="#34d399"/>
+          <circle cx="22.5" cy="14" r="1.3" fill="#f43f5e"/>
+          <circle cx="13.5" cy="20" r="1.3" fill="#34d399"/>
+          <circle cx="22.5" cy="20" r="1.3" fill="#f43f5e"/>
+        </svg>
+        <span class="brand-text">Onco<span class="highlight">Fusion</span></span>
+      </a>
+
+      <nav class="nav-links">
+        <a href="index.html" class="nav-item">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3L4 9v12h5v-7h6v7h5V9l-8-6z"/></svg>
+          Home
+        </a>
+        <a href="analysis.html" class="nav-item">Parsed Scan</a>
+        <a href="examine.html" class="nav-item active">Examine</a>
+        <a href="about.html" class="nav-item">About</a>
+      </nav>
+    </header>
+
+    <div class="page-view active-page">
+      <!-- ERROR STATE: Shown when NO files have been uploaded yet -->
+      <section id="no-files-error" class="error-state-card hidden-stage">
+        <div class="error-icon-ring">!</div>
+        <h3>No Scan Files Uploaded</h3>
+        <p>Upload at least one <strong>.dcm</strong> or <strong>.nii / .nii.gz</strong> file on the Home page to compare Normal, Segmentation, and Patching models side-by-side.</p>
+        <a href="index.html" class="btn-primary">Upload Scan Files on Home &rarr;</a>
+      </section>
+
+      <div id="examine-main-content" class="hidden-stage">
+        <div id="model-offline-banner" class="model-error-banner hidden-stage">
+          <span class="error-dot"></span>
+          <strong id="model-offline-text">Model not working right now. Sorry for this.</strong>
+        </div>
+
+        <section class="status-card">
+          <div class="status-left">
+            <div class="modality-thumb">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2">
+                <rect x="2" y="4" width="5" height="16" rx="1"/>
+                <rect x="9.5" y="4" width="5" height="16" rx="1"/>
+                <rect x="17" y="4" width="5" height="16" rx="1"/>
+              </svg>
+            </div>
+            <div>
+              <span class="status-caption">Side-by-Side 3-Model Comparison &bull; Active File: <strong id="active-file-label">--</strong></span>
+              <h4 class="status-value" id="detected-modality">--</h4>
+            </div>
+          </div>
+
+          <a href="models.html" class="btn-secondary-outline btn-sm">
+            &larr; Back to Model Analysis
+          </a>
+        </section>
+
+        <!-- Side-by-Side 3-Model Comparison Grid -->
+        <div class="examine-three-grid">
+          <section class="step-card">
+            <div class="step-sidebar">
+              <div class="step-badge">M1</div>
+              <h2 class="step-label">Normal Model</h2>
+            </div>
+
+            <div class="step-main examine-col-body">
+              <div class="media-stage examine-stage">
+                <canvas id="examine-normal-canvas" width="340" height="260" class="scan-canvas"></canvas>
+              </div>
+
+              <div class="perf-metrics-grid">
+                <div class="metric-card"><span class="metric-label">Accuracy</span><strong class="metric-val cyan">91.4%</strong></div>
+                <div class="metric-card"><span class="metric-label">Precision</span><strong class="metric-val">89.8%</strong></div>
+                <div class="metric-card"><span class="metric-label">Recall</span><strong class="metric-val">88.2%</strong></div>
+                <div class="metric-card"><span class="metric-label">F1 Score</span><strong class="metric-val crimson">0.890</strong></div>
+              </div>
+
+              <div class="chart-box">
+                <div class="chart-header"><span>Confusion Matrix</span><span class="chart-tag">Normal</span></div>
+                <div class="confusion-matrix-grid compact">
+                  <div class="cm-cell tn"><span class="cm-tag">TN</span><strong>412</strong></div>
+                  <div class="cm-cell fp"><span class="cm-tag">FP</span><strong>24</strong></div>
+                  <div class="cm-cell fn"><span class="cm-tag">FN</span><strong>28</strong></div>
+                  <div class="cm-cell tp"><span class="cm-tag">TP</span><strong>210</strong></div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section class="step-card active-glow">
+            <div class="step-sidebar">
+              <div class="step-badge">M2</div>
+              <h2 class="step-label">Segmentation Model</h2>
+            </div>
+
+            <div class="step-main examine-col-body">
+              <div class="media-stage examine-stage">
+                <canvas id="examine-seg-canvas" width="340" height="260" class="scan-canvas"></canvas>
+              </div>
+
+              <div class="perf-metrics-grid">
+                <div class="metric-card"><span class="metric-label">Accuracy</span><strong class="metric-val cyan">96.8%</strong></div>
+                <div class="metric-card"><span class="metric-label">Precision</span><strong class="metric-val">95.9%</strong></div>
+                <div class="metric-card"><span class="metric-label">Recall</span><strong class="metric-val">96.4%</strong></div>
+                <div class="metric-card"><span class="metric-label">F1 Score</span><strong class="metric-val crimson">0.961</strong></div>
+              </div>
+
+              <div class="chart-box">
+                <div class="chart-header"><span>Confusion Matrix</span><span class="chart-tag">Segmentation</span></div>
+                <div class="confusion-matrix-grid compact">
+                  <div class="cm-cell tn"><span class="cm-tag">TN</span><strong>426</strong></div>
+                  <div class="cm-cell fp"><span class="cm-tag">FP</span><strong>10</strong></div>
+                  <div class="cm-cell fn"><span class="cm-tag">FN</span><strong>9</strong></div>
+                  <div class="cm-cell tp"><span class="cm-tag">TP</span><strong>229</strong></div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section class="step-card">
+            <div class="step-sidebar">
+              <div class="step-badge">M3</div>
+              <h2 class="step-label">Patching Model</h2>
+            </div>
+
+            <div class="step-main examine-col-body">
+              <div class="media-stage examine-stage">
+                <canvas id="examine-patch-canvas" width="340" height="260" class="scan-canvas"></canvas>
+              </div>
+
+              <div class="perf-metrics-grid">
+                <div class="metric-card"><span class="metric-label">Accuracy</span><strong class="metric-val cyan">95.2%</strong></div>
+                <div class="metric-card"><span class="metric-label">Precision</span><strong class="metric-val">94.6%</strong></div>
+                <div class="metric-card"><span class="metric-label">Recall</span><strong class="metric-val">95.1%</strong></div>
+                <div class="metric-card"><span class="metric-label">F1 Score</span><strong class="metric-val crimson">0.948</strong></div>
+              </div>
+
+              <div class="chart-box">
+                <div class="chart-header"><span>Confusion Matrix</span><span class="chart-tag">Patching</span></div>
+                <div class="confusion-matrix-grid compact">
+                  <div class="cm-cell tn"><span class="cm-tag">TN</span><strong>421</strong></div>
+                  <div class="cm-cell fp"><span class="cm-tag">FP</span><strong>15</strong></div>
+                  <div class="cm-cell fn"><span class="cm-tag">FN</span><strong>12</strong></div>
+                  <div class="cm-cell tp"><span class="cm-tag">TP</span><strong>226</strong></div>
+                </div>
+              </div>
+            </div>
+          </section>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="newscript.js"></script>
+</body>
+</html>
