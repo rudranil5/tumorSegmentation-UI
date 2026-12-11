@@ -3,175 +3,419 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>OncoFusion - Examine Models</title>
+  <title>OncoFusion — Model Examine &amp; Verification</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="newstyle.css" />
+  <style>
+    .model-status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--amber-light);
+      flex-shrink: 0;
+    }
+    .model-status-dot.ready {
+      background: var(--emerald-light);
+      box-shadow: 0 0 8px var(--emerald);
+    }
+    .model-status-dot.missing {
+      background: var(--rose-light);
+      box-shadow: 0 0 8px var(--rose);
+    }
+    .clickable-stage {
+      cursor: zoom-in;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .clickable-stage:hover {
+      border-color: var(--cyan-light);
+      box-shadow: 0 0 18px rgba(34, 211, 238, 0.2);
+    }
+    .export-btn-group {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .btn-compact {
+      padding: 8px 13px;
+      font-size: 0.78rem;
+    }
+    /* AdaptivePDC Modal */
+    .pdc-modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 2000;
+      background: rgba(2, 5, 12, 0.86);
+      backdrop-filter: blur(12px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .pdc-modal-card {
+      width: 100%;
+      max-width: 960px;
+      background: #091020;
+      border: 1px solid var(--border-cyan);
+      border-radius: var(--radius-xl);
+      padding: 22px 24px;
+      box-shadow: 0 28px 65px rgba(0, 0, 0, 0.85);
+      animation: cardRise 0.25s ease both;
+    }
+    .pdc-modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 12px;
+      margin-bottom: 14px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+    .pdc-modal-img-wrap {
+      background: #03060d;
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .pdc-modal-img-wrap img {
+      max-width: 100%;
+      max-height: 70vh;
+      object-fit: contain;
+      border-radius: 8px;
+    }
+  </style>
 </head>
 <body data-page="examine">
-  <div class="bg-ambient">
+  <!-- Ambient Obsidian Glows, Telemetry Grid & Neural Waves -->
+  <div class="bg-ambient" aria-hidden="true">
+    <div class="obsidian-grid-overlay"></div>
     <div class="glow-orb orb-1"></div>
     <div class="glow-orb orb-2"></div>
     <svg class="bg-waves" viewBox="0 0 1440 500" preserveAspectRatio="none">
       <path d="M-100,250 C250,420 550,80 950,240 C1200,340 1350,180 1550,260" fill="none" stroke="rgba(16, 185, 129, 0.22)" stroke-width="2" />
       <path d="M-100,290 C300,460 600,120 980,270 C1230,370 1380,210 1550,290" fill="none" stroke="rgba(244, 63, 94, 0.24)" stroke-width="3" />
+      <path d="M-100,330 C350,480 650,160 1010,300 C1260,400 1410,240 1550,320" fill="none" stroke="rgba(52, 211, 153, 0.14)" stroke-width="1.5" />
     </svg>
   </div>
 
-  <div class="app-container">
-    <header class="navbar">
-      <a href="index.html" class="brand">
-        <svg class="brand-icon" viewBox="0 0 36 36" fill="none">
-          <path d="M17.5 6C13.5 6 10.5 8.8 10.5 12.5C8.5 13.2 7 15.1 7 17.5C7 19.8 8.4 21.8 10.4 22.6C10.8 25.8 13.6 28.2 17 28.2V6H17.5Z" stroke="#34d399" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-          <path d="M18.5 6C22.5 6 25.5 8.8 25.5 12.5C27.5 13.2 29 15.1 29 17.5C29 19.8 27.6 21.8 25.6 22.6C25.2 25.8 22.4 28.2 19 28.2V6H18.5Z" stroke="#f43f5e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-          <circle cx="13.5" cy="14" r="1.3" fill="#34d399"/>
-          <circle cx="22.5" cy="14" r="1.3" fill="#f43f5e"/>
-          <circle cx="13.5" cy="20" r="1.3" fill="#34d399"/>
-          <circle cx="22.5" cy="20" r="1.3" fill="#f43f5e"/>
-        </svg>
-        <span class="brand-text">Onco<span class="highlight">Fusion</span></span>
-      </a>
+  <!-- UNIFIED TOP NAVIGATION BAR -->
+  <header class="navbar">
+    <a href="index.html" class="nav-brand">
+      <svg class="brand-icon" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+        <path d="M17.5 6C13.5 6 10.5 8.8 10.5 12.5C8.5 13.2 7 15.1 7 17.5C7 19.8 8.4 21.8 10.4 22.6C10.8 25.8 13.6 28.2 17 28.2V6H17.5Z" stroke="#34d399" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M18.5 6C22.5 6 25.5 8.8 25.5 12.5C27.5 13.2 29 15.1 29 17.5C29 19.8 27.6 21.8 25.6 22.6C25.2 25.8 22.4 28.2 19 28.2V6H18.5Z" stroke="#f43f5e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="13.5" cy="14" r="1.3" fill="#34d399"/>
+        <circle cx="22.5" cy="14" r="1.3" fill="#f43f5e"/>
+        <circle cx="13.5" cy="20" r="1.3" fill="#34d399"/>
+        <circle cx="22.5" cy="20" r="1.3" fill="#f43f5e"/>
+      </svg>
+      <span class="brand-text">Onco<span class="highlight">Fusion</span></span>
+      <span class="brand-sub-tag">Research Suite</span>
+    </a>
 
-      <nav class="nav-links">
-        <a href="index.html" class="nav-item">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3L4 9v12h5v-7h6v7h5V9l-8-6z"/></svg>
-          Home
-        </a>
-        <a href="analysis.html" class="nav-item">Parsed Scan</a>
-        <a href="examine.html" class="nav-item active">Examine</a>
-        <a href="about.html" class="nav-item">About</a>
-      </nav>
-    </header>
+    <nav class="nav-links" aria-label="Main Navigation">
+      <a href="index.html" class="nav-item">Home</a>
+      <a href="analysis.html" class="nav-item">Parsed Scan</a>
+      <a href="examine.html" class="nav-item active">Examine</a>
+      <a href="about.html" class="nav-item">About</a>
+    </nav>
+  </header>
 
-    <div class="page-view active-page">
-      <!-- ERROR STATE: Shown when NO files have been uploaded yet -->
-      <section id="no-files-error" class="error-state-card hidden-stage">
-        <div class="error-icon-ring">!</div>
-        <h3>No Scan Files Uploaded</h3>
-        <p>Upload at least one <strong>.dcm</strong> or <strong>.nii / .nii.gz</strong> file on the Home page to compare Normal, Segmentation, and Patching models side-by-side.</p>
-        <a href="index.html" class="btn-primary">Upload Scan Files on Home &rarr;</a>
-      </section>
+  <!-- MAIN CONTAINER -->
+  <main class="app-container">
+    <!-- EMPTY STATE -->
+    <div class="error-banner-card" id="examine-empty-state">
+      <h3>No Active Scan Found for Model Examination</h3>
+      <p>Please upload a DICOM (.dcm) mammogram or paired Brain MRI NIfTI (.nii / .nii.gz) volume on the Parsed Scan page first.</p>
+      <a href="analysis.html" class="btn-primary">&larr; Go to Parsed Scan &amp; Upload</a>
+    </div>
 
-      <div id="examine-main-content" class="hidden-stage">
-        <div id="model-offline-banner" class="model-error-banner hidden-stage">
-          <span class="error-dot"></span>
-          <strong id="model-offline-text">Model not working right now. Sorry for this.</strong>
+    <!-- ACTIVE MODEL EXAMINATION WORKSPACE -->
+    <div id="examine-workspace" class="hidden-stage">
+      <!-- TOP STATUS BAR -->
+      <section class="status-bar-card">
+        <div class="status-info">
+          <div class="status-icon-box">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="9" />
+              <circle cx="12" cy="12" r="3" />
+              <line x1="12" y1="3" x2="12" y2="6" />
+              <line x1="12" y1="18" x2="12" y2="21" />
+            </svg>
+          </div>
+          <div>
+            <div class="status-label">EXAMINING MODALITY: <span id="exam-modality-badge">DETECTING...</span></div>
+            <div class="status-value" id="exam-active-filename">Scan File</div>
+          </div>
         </div>
 
-        <section class="status-card">
-          <div class="status-left">
-            <div class="modality-thumb">
-              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2">
-                <rect x="2" y="4" width="5" height="16" rx="1"/>
-                <rect x="9.5" y="4" width="5" height="16" rx="1"/>
-                <rect x="17" y="4" width="5" height="16" rx="1"/>
-              </svg>
+        <div class="export-btn-group">
+          <button type="button" class="btn-secondary-outline btn-compact" id="btn-export-png" title="Download current model output mask/overlay as PNG">
+            Export Output PNG
+          </button>
+          <button type="button" class="btn-secondary-outline btn-compact" id="btn-export-report" title="Download structured clinical metrics & lesion report as JSON">
+            Export Report (.JSON)
+          </button>
+          <a href="analysis.html" class="btn-secondary-outline btn-compact">&larr; Back to Parsed Scan</a>
+        </div>
+      </section>
+
+      <!-- MULTI-SCAN SWITCHER BAR (Directly switch queued scans inside Examine) -->
+      <div class="multi-file-bar hidden-stage" id="examine-multi-file-bar">
+        <span class="multi-file-label">QUEUED SCANS:</span>
+        <div class="multi-file-tabs" id="examine-multi-file-tabs"></div>
+      </div>
+
+      <!-- ALL-MODELS QUICK COMPARISON STRIP -->
+      <section class="all-models-strip" aria-label="All Models Comparison Summary">
+        <div class="summary-model-card active" id="summary-card-normal" data-switch-model="normal">
+          <div>
+            <div class="summary-model-name">Normal Model (Basic CNN)</div>
+            <div class="summary-model-sub" id="summary-sub-normal">Coarse localization baseline</div>
+          </div>
+          <div class="summary-model-dice" id="summary-dice-normal">—</div>
+        </div>
+
+        <div class="summary-model-card" id="summary-card-seg" data-switch-model="seg">
+          <div>
+            <div class="summary-model-name">Segmentation Model (U-Net++)</div>
+            <div class="summary-model-sub" id="summary-sub-seg">Dense multi-scale boundary mask</div>
+          </div>
+          <div class="summary-model-dice" id="summary-dice-seg">—</div>
+        </div>
+
+        <div class="summary-model-card" id="summary-card-patch" data-switch-model="patch">
+          <div>
+            <div class="summary-model-name">Patching Model (AdaptivePDC)</div>
+            <div class="summary-model-sub" id="summary-sub-patch">Dilated 3×3 receptive field maps</div>
+          </div>
+          <div class="summary-model-dice" id="summary-dice-patch">3 Branches</div>
+        </div>
+      </section>
+
+      <!-- 3-COLUMN WORKSPACE: VISUALS + METRICS + LEGEND -->
+      <div class="examine-workspace-grid">
+        <!-- COLUMN 1: 4-IMAGE MODEL VISUALIZATION & SWITCHER -->
+        <section class="panel-card">
+          <div class="panel-header">
+            <div class="panel-title-group">
+              <span class="panel-tag">STAGE 02</span>
+              <h2 class="panel-title">MODEL VISUALIZATION &amp; OVERLAYS</h2>
             </div>
-            <div>
-              <span class="status-caption">Side-by-Side 3-Model Comparison &bull; Active File: <strong id="active-file-label">--</strong></span>
-              <h4 class="status-value" id="detected-modality">--</h4>
+            <div class="panel-header-right">
+              <button type="button" class="pill-btn hidden-stage" id="btn-toggle-bbox" title="Switch between Red Segmentation Overlay and Bounding Box Detection View">
+                View: Red Overlay
+              </button>
+              <span class="panel-chip" id="active-arch-chip">Basic CNN</span>
             </div>
           </div>
 
-          <a href="models.html" class="btn-secondary-outline btn-sm">
-            &larr; Back to Model Analysis
-          </a>
+          <div class="four-image-grid">
+            <!-- 1. INPUT SCAN -->
+            <div class="preview-pane">
+              <div class="pane-header">
+                <span class="pane-title"><span class="dot cyan"></span> Input Scan</span>
+                <span class="pane-badge" id="exam-slice-badge">256×256</span>
+              </div>
+              <div class="canvas-stage compact-stage">
+                <img id="exam-input-img" alt="Model Input Scan" />
+              </div>
+            </div>
+
+            <!-- 2. GROUND TRUTH -->
+            <div class="preview-pane">
+              <div class="pane-header">
+                <span class="pane-title"><span class="dot rose"></span> Ground Truth</span>
+                <span class="pane-badge" id="exam-gt-badge">Reference</span>
+              </div>
+              <div class="canvas-stage compact-stage">
+                <img id="exam-gt-img" alt="Ground Truth Mask" />
+              </div>
+            </div>
+
+            <!-- 3. PREDICTED OVERLAY / BBOX -->
+            <div class="preview-pane">
+              <div class="pane-header">
+                <span class="pane-title"><span class="dot emerald"></span> <span id="exam-overlay-title">Predicted Overlay</span></span>
+                <span class="pane-badge" id="exam-overlay-badge">Red ROI</span>
+              </div>
+              <div class="canvas-stage compact-stage">
+                <canvas id="exam-overlay-canvas"></canvas>
+              </div>
+            </div>
+
+            <!-- 4. MODEL BINARY MASK OR ADAPTIVE PDC 6-MAP GRID -->
+            <div class="preview-pane">
+              <div class="pane-header">
+                <span class="pane-title"><span class="dot amber"></span> <span id="exam-mask-title">Predicted Mask</span></span>
+                <span class="pane-badge" id="exam-mask-badge">Binary</span>
+              </div>
+              <div class="canvas-stage compact-stage" id="exam-mask-stage">
+                <canvas id="exam-mask-canvas"></canvas>
+              </div>
+            </div>
+          </div>
+
+          <div class="model-summary-caption" id="model-summary-caption">
+            Normal Analysis: Basic CNN lightweight encoder-decoder baseline highlights coarse tumor probability regions.
+          </div>
+
+          <!-- MODEL SWITCHER BUTTONS -->
+          <div class="model-switcher-bar">
+            <span class="switcher-label">SELECT DEEP-LEARNING ARCHITECTURE</span>
+            <div class="model-switcher-buttons">
+              <button type="button" class="model-switch-btn active" id="btn-model-normal" data-model="normal">
+                <span class="model-status-dot" id="status-dot-normal"></span>
+                <span>Normal Model</span>
+              </button>
+              <button type="button" class="model-switch-btn" id="btn-model-seg" data-model="seg">
+                <span class="model-status-dot" id="status-dot-seg"></span>
+                <span>Segmentation Model</span>
+              </button>
+              <button type="button" class="model-switch-btn" id="btn-model-patch" data-model="patch">
+                <span class="model-status-dot" id="status-dot-patch"></span>
+                <span>Patching Model</span>
+              </button>
+            </div>
+          </div>
         </section>
 
-        <!-- Side-by-Side 3-Model Comparison Grid -->
-        <div class="examine-three-grid">
-          <section class="step-card">
-            <div class="step-sidebar">
-              <div class="step-badge">M1</div>
-              <h2 class="step-label">Normal Model</h2>
+        <!-- COLUMN 2: QUANTITATIVE METRICS, CONFUSION MATRIX & LESION MEASUREMENTS -->
+        <section class="panel-card">
+          <div class="panel-header">
+            <div class="panel-title-group">
+              <span class="panel-tag">METRICS</span>
+              <h2 class="panel-title">EVALUATION &amp; MORPHOMETRY</h2>
             </div>
+          </div>
 
-            <div class="step-main examine-col-body">
-              <div class="media-stage examine-stage">
-                <canvas id="examine-normal-canvas" width="340" height="260" class="scan-canvas"></canvas>
-              </div>
+          <div class="perf-status-row">
+            <span class="perf-pill" id="perf-model-pill">Basic CNN</span>
+            <span class="perf-status-text" id="perf-status-text">Awaiting inference...</span>
+          </div>
 
-              <div class="perf-metrics-grid">
-                <div class="metric-card"><span class="metric-label">Accuracy</span><strong class="metric-val cyan">91.4%</strong></div>
-                <div class="metric-card"><span class="metric-label">Precision</span><strong class="metric-val">89.8%</strong></div>
-                <div class="metric-card"><span class="metric-label">Recall</span><strong class="metric-val">88.2%</strong></div>
-                <div class="metric-card"><span class="metric-label">F1 Score</span><strong class="metric-val crimson">0.890</strong></div>
-              </div>
-
-              <div class="chart-box">
-                <div class="chart-header"><span>Confusion Matrix</span><span class="chart-tag">Normal</span></div>
-                <div class="confusion-matrix-grid compact">
-                  <div class="cm-cell tn"><span class="cm-tag">TN</span><strong>412</strong></div>
-                  <div class="cm-cell fp"><span class="cm-tag">FP</span><strong>24</strong></div>
-                  <div class="cm-cell fn"><span class="cm-tag">FN</span><strong>28</strong></div>
-                  <div class="cm-cell tp"><span class="cm-tag">TP</span><strong>210</strong></div>
-                </div>
-              </div>
+          <!-- 2x2 METRICS -->
+          <div class="metrics-grid-2x2">
+            <div class="metric-box">
+              <span class="metric-label">Pixel Accuracy</span>
+              <span class="metric-val" id="metric-acc">—</span>
             </div>
-          </section>
-
-          <section class="step-card active-glow">
-            <div class="step-sidebar">
-              <div class="step-badge">M2</div>
-              <h2 class="step-label">Segmentation Model</h2>
+            <div class="metric-box">
+              <span class="metric-label">Precision</span>
+              <span class="metric-val" id="metric-prec">—</span>
             </div>
-
-            <div class="step-main examine-col-body">
-              <div class="media-stage examine-stage">
-                <canvas id="examine-seg-canvas" width="340" height="260" class="scan-canvas"></canvas>
-              </div>
-
-              <div class="perf-metrics-grid">
-                <div class="metric-card"><span class="metric-label">Accuracy</span><strong class="metric-val cyan">96.8%</strong></div>
-                <div class="metric-card"><span class="metric-label">Precision</span><strong class="metric-val">95.9%</strong></div>
-                <div class="metric-card"><span class="metric-label">Recall</span><strong class="metric-val">96.4%</strong></div>
-                <div class="metric-card"><span class="metric-label">F1 Score</span><strong class="metric-val crimson">0.961</strong></div>
-              </div>
-
-              <div class="chart-box">
-                <div class="chart-header"><span>Confusion Matrix</span><span class="chart-tag">Segmentation</span></div>
-                <div class="confusion-matrix-grid compact">
-                  <div class="cm-cell tn"><span class="cm-tag">TN</span><strong>426</strong></div>
-                  <div class="cm-cell fp"><span class="cm-tag">FP</span><strong>10</strong></div>
-                  <div class="cm-cell fn"><span class="cm-tag">FN</span><strong>9</strong></div>
-                  <div class="cm-cell tp"><span class="cm-tag">TP</span><strong>229</strong></div>
-                </div>
-              </div>
+            <div class="metric-box">
+              <span class="metric-label">Recall (Sensitivity)</span>
+              <span class="metric-val" id="metric-rec">—</span>
             </div>
-          </section>
-
-          <section class="step-card">
-            <div class="step-sidebar">
-              <div class="step-badge">M3</div>
-              <h2 class="step-label">Patching Model</h2>
+            <div class="metric-box">
+              <span class="metric-label">Dice / F1 Score</span>
+              <span class="metric-val" id="metric-dice" style="color: var(--emerald-light);">—</span>
             </div>
+          </div>
 
-            <div class="step-main examine-col-body">
-              <div class="media-stage examine-stage">
-                <canvas id="examine-patch-canvas" width="340" height="260" class="scan-canvas"></canvas>
+          <!-- PIXEL CONFUSION MATRIX -->
+          <div class="cm-section">
+            <div class="cm-header">
+              <span class="cm-title">Pixel Confusion Matrix</span>
+              <span class="pane-badge" id="cm-source-badge">256×256 Grid</span>
+            </div>
+            <div class="cm-axis-top">
+              <span>Pred: Tumor (+)</span>
+              <span>Pred: Background (−)</span>
+            </div>
+            <div class="cm-grid">
+              <div class="cm-cell tp">
+                <span class="cm-code">TRUE POSITIVE</span>
+                <strong id="cm-tp">—</strong>
+                <span class="cm-sub">GT+ &amp; Pred+</span>
               </div>
-
-              <div class="perf-metrics-grid">
-                <div class="metric-card"><span class="metric-label">Accuracy</span><strong class="metric-val cyan">95.2%</strong></div>
-                <div class="metric-card"><span class="metric-label">Precision</span><strong class="metric-val">94.6%</strong></div>
-                <div class="metric-card"><span class="metric-label">Recall</span><strong class="metric-val">95.1%</strong></div>
-                <div class="metric-card"><span class="metric-label">F1 Score</span><strong class="metric-val crimson">0.948</strong></div>
+              <div class="cm-cell fp">
+                <span class="cm-code">FALSE POSITIVE</span>
+                <strong id="cm-fp">—</strong>
+                <span class="cm-sub">GT− &amp; Pred+</span>
               </div>
-
-              <div class="chart-box">
-                <div class="chart-header"><span>Confusion Matrix</span><span class="chart-tag">Patching</span></div>
-                <div class="confusion-matrix-grid compact">
-                  <div class="cm-cell tn"><span class="cm-tag">TN</span><strong>421</strong></div>
-                  <div class="cm-cell fp"><span class="cm-tag">FP</span><strong>15</strong></div>
-                  <div class="cm-cell fn"><span class="cm-tag">FN</span><strong>12</strong></div>
-                  <div class="cm-cell tp"><span class="cm-tag">TP</span><strong>226</strong></div>
-                </div>
+              <div class="cm-cell fn">
+                <span class="cm-code">FALSE NEGATIVE</span>
+                <strong id="cm-fn">—</strong>
+                <span class="cm-sub">GT+ &amp; Pred−</span>
+              </div>
+              <div class="cm-cell tn">
+                <span class="cm-code">TRUE NEGATIVE</span>
+                <strong id="cm-tn">—</strong>
+                <span class="cm-sub">GT− &amp; Pred−</span>
               </div>
             </div>
-          </section>
-        </div>
+          </div>
+
+          <!-- GEOMETRIC LESION MEASUREMENTS -->
+          <div class="measurements-card">
+            <div class="cm-header" style="margin-bottom: 4px;">
+              <span class="cm-title">Lesion Morphometry (Predicted ROI)</span>
+              <span class="pane-badge" id="measure-source-badge">256×256 px</span>
+            </div>
+            <div class="measurements-grid">
+              <div class="measure-item">
+                <span>Lesion Area</span>
+                <strong id="measure-area-px">— px (—%)</strong>
+              </div>
+              <div class="measure-item">
+                <span>Bounding Box (x,y,w,h)</span>
+                <strong id="measure-bbox">—</strong>
+              </div>
+              <div class="measure-item">
+                <span>ROI Centroid (x, y)</span>
+                <strong id="measure-centroid">—</strong>
+              </div>
+              <div class="measure-item">
+                <span>Contour Perimeter</span>
+                <strong id="measure-perimeter">— px</strong>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- COLUMN 3: VISUAL OUTPUT INTERPRETATION LEGEND -->
+        <aside class="panel-card">
+          <div class="panel-header">
+            <div class="panel-title-group">
+              <span class="panel-tag">GUIDE</span>
+              <h2 class="panel-title">OUTPUT LEGEND</h2>
+            </div>
+          </div>
+          <p class="legend-intro" id="legend-intro-text">
+            Visual color codes and clinical indicators for the active deep-learning architecture:
+          </p>
+          <div class="legend-list" id="legend-list"></div>
+        </aside>
       </div>
+    </div>
+  </main>
+
+  <!-- INTERACTIVE MODAL FOR FULL-RESOLUTION ADAPTIVE PDC 6-MAP INSPECTION -->
+  <div class="pdc-modal-backdrop hidden-stage" id="pdc-modal" role="dialog" aria-modal="true" aria-labelledby="pdc-modal-title">
+    <div class="pdc-modal-card">
+      <div class="pdc-modal-header">
+        <div>
+          <span class="panel-tag">ADAPTIVE PDC TELEMETRY</span>
+          <h3 id="pdc-modal-title" style="font-size: 1.05rem; font-weight: 800; color: #ffffff; margin-top: 4px;">
+            Multi-Scale Dilated Convolution Feature Maps (d = 1, 2, 3)
+          </h3>
+        </div>
+        <button type="button" class="btn-secondary-outline btn-compact" id="btn-close-pdc-modal">Close &times;</button>
+      </div>
+      <div class="pdc-modal-img-wrap">
+        <img id="pdc-modal-img" alt="Full Resolution AdaptivePDC 6-Map Grid" />
+      </div>
+      <p style="margin-top: 10px; font-size: 0.78rem; color: var(--text-secondary);">
+        <strong>Top Row:</strong> 3×3 blue kernel sampling taps centered around the red × peak activation across dilation rates d=1 (3×3), d=2 (5×5), and d=3 (7×7). &nbsp;|&nbsp;
+        <strong>Bottom Row:</strong> Normalized activation heatmaps extracted by each dilated branch.
+      </p>
     </div>
   </div>
 

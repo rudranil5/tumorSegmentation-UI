@@ -3,225 +3,238 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>OncoFusion - Model Analysis</title>
+  <title>OncoFusion — Model Examine Workspace</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="newstyle.css" />
 </head>
 <body data-page="models">
-  <!-- Ambient Background Glows & Waves -->
-  <div class="bg-ambient">
-    <div class="glow-orb orb-1"></div>
-    <div class="glow-orb orb-2"></div>
-    <svg class="bg-waves" viewBox="0 0 1440 500" preserveAspectRatio="none">
-      <path d="M-100,250 C250,420 550,80 950,240 C1200,340 1350,180 1550,260" fill="none" stroke="rgba(16, 185, 129, 0.22)" stroke-width="2" />
-      <path d="M-100,290 C300,460 600,120 980,270 C1230,370 1380,210 1550,290" fill="none" stroke="rgba(244, 63, 94, 0.24)" stroke-width="3" />
-    </svg>
-  </div>
-
-  <div class="app-container">
-    <!-- Top Navigation Bar -->
-    <header class="navbar">
-      <a href="index.html" class="brand">
-        <svg class="brand-icon" viewBox="0 0 36 36" fill="none">
-          <path d="M17.5 6C13.5 6 10.5 8.8 10.5 12.5C8.5 13.2 7 15.1 7 17.5C7 19.8 8.4 21.8 10.4 22.6C10.8 25.8 13.6 28.2 17 28.2V6H17.5Z" stroke="#34d399" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-          <path d="M18.5 6C22.5 6 25.5 8.8 25.5 12.5C27.5 13.2 29 15.1 29 17.5C29 19.8 27.6 21.8 25.6 22.6C25.2 25.8 22.4 28.2 19 28.2V6H18.5Z" stroke="#f43f5e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-          <circle cx="13.5" cy="14" r="1.3" fill="#34d399"/>
-          <circle cx="22.5" cy="14" r="1.3" fill="#f43f5e"/>
-          <circle cx="13.5" cy="20" r="1.3" fill="#34d399"/>
-          <circle cx="22.5" cy="20" r="1.3" fill="#f43f5e"/>
+  <!-- TOP NAVIGATION BAR -->
+  <header class="navbar">
+    <div class="nav-brand">
+      <div class="brand-logo" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M12 2L2 7l10 5 10-5-10-5z" />
+          <path d="M2 17l10 5 10-5" />
+          <path d="M2 12l10 5 10-5" />
         </svg>
-        <span class="brand-text">Onco<span class="highlight">Fusion</span></span>
-      </a>
+      </div>
+      <span class="brand-name">OncoFusion</span>
+    </div>
 
-      <nav class="nav-links">
-        <a href="index.html" class="nav-item">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3L4 9v12h5v-7h6v7h5V9l-8-6z"/></svg>
-          Home
-        </a>
-        <a href="analysis.html" class="nav-item">Parsed Scan</a>
-        <a href="examine.html" class="nav-item">Examine</a>
-        <a href="about.html" class="nav-item">About</a>
-      </nav>
-    </header>
+    <nav class="nav-links" aria-label="Main Navigation">
+      <a href="index.html" class="nav-item">Home</a>
+      <a href="analysis.html" class="nav-item">Parsed Scan</a>
+      <a href="examine.html" class="nav-item active">Examine</a>
+      <a href="about.html" class="nav-item">About</a>
+    </nav>
+  </header>
 
-    <div class="page-view active-page">
-      <!-- ERROR STATE: Shown when NO files have been uploaded yet -->
-      <section id="no-files-error" class="error-state-card hidden-stage">
-        <div class="error-icon-ring">!</div>
-        <h3>No Scan Files Uploaded</h3>
-        <p>Upload at least one <strong>.dcm</strong> or <strong>.nii / .nii.gz</strong> file on the Home page before opening Model Analysis.</p>
-        <a href="index.html" class="btn-primary">Upload Scan Files on Home &rarr;</a>
-      </section>
+  <main class="app-container">
+    <!-- Backend offline / status notice -->
+    <div id="model-offline-banner" class="offline-alert-banner hidden-stage">
+      <span class="dot rose"></span>
+      <span id="model-offline-text">Connecting to FastAPI backend...</span>
+    </div>
 
-      <!-- MODEL ANALYSIS WORKSPACE (Normal Model + Segmentation Model + Patching Model) -->
-      <div id="models-main-content" class="hidden-stage">
-        <!-- Offline Fallback Banner if backend inference endpoint is unreachable -->
-        <div id="model-offline-banner" class="model-error-banner hidden-stage">
-          <span class="error-dot"></span>
-          <strong id="model-offline-text">Model not working right now. Sorry for this.</strong>
+    <!-- Empty state -->
+    <div id="no-files-error" class="error-banner-card hidden-stage">
+      <h3>No Parsed Medical Scans Loaded</h3>
+      <p>Upload a DICOM mammogram or paired Brain MRI NIfTI files on the Parsed Scan page first.</p>
+      <a href="analysis.html" class="btn-primary">Go to Parsed Scan &amp; Upload</a>
+    </div>
+
+    <!-- Main Unified Examine Workspace -->
+    <div id="models-main-content" class="hidden-stage">
+      <!-- Top Status Header -->
+      <div class="status-bar-card">
+        <div class="status-info">
+          <div class="status-icon-box">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z" />
+            </svg>
+          </div>
+          <div>
+            <div class="status-label">
+              MODEL INFERENCE WORKSPACE &bull; ACTIVE SCAN: <span id="active-file-label">--</span>
+            </div>
+            <div class="status-value" id="detected-modality">--</div>
+          </div>
         </div>
 
-        <!-- Top Status Strip -->
-        <section class="status-card">
-          <div class="status-left">
-            <div class="modality-thumb">
-              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2">
-                <path d="M12 2L2 7l10 5 10-5-10-5z"/>
-                <path d="M2 17l10 5 10-5"/>
-                <path d="M2 12l10 5 10-5"/>
-              </svg>
+        <div class="status-actions">
+          <a href="analysis.html" class="btn-secondary-outline">&larr; Back to Parsed Scan</a>
+        </div>
+      </div>
+
+      <!-- 3-Column Full-Width Workspace: [4-Image Model Visuals] | [Performance & Confusion Matrix] | [Extreme-Right Output & Symbol Interpretation] -->
+      <div class="examine-workspace-grid">
+        <!-- LEFT PANEL: 4-Image Equal Grid + Model Switcher -->
+        <section class="panel-card">
+          <div class="panel-header">
+            <div class="panel-title-group">
+              <span class="panel-tag" id="active-model-badge">NORMAL</span>
+              <h2 class="panel-title" id="active-model-heading">Normal Analysis</h2>
             </div>
-            <div>
-              <span class="status-caption">Model Inference Workspace &bull; Active Scan: <strong id="active-file-label">--</strong></span>
-              <h4 class="status-value" id="detected-modality">--</h4>
+            <span class="panel-chip" id="preview-file-chip">.DCM</span>
+          </div>
+
+          <!-- 4 Equal Images: Scan Image, Binary Mask, Ground Truth, Model Output -->
+          <div class="four-image-grid">
+            <!-- 1. Scan Image -->
+            <div class="preview-pane">
+              <div class="pane-header">
+                <span class="pane-title"><span class="dot emerald"></span> Scan Image</span>
+                <span class="pane-badge">Input Slice</span>
+              </div>
+              <div class="canvas-stage compact-stage">
+                <img id="model-input-img" alt="Original Parsed Scan" />
+              </div>
+            </div>
+
+            <!-- 2. Binary Mask -->
+            <div class="preview-pane">
+              <div class="pane-header">
+                <span class="pane-title"><span class="dot amber"></span> Binary Mask</span>
+                <span class="pane-badge">Otsu ROI</span>
+              </div>
+              <div class="canvas-stage compact-stage">
+                <canvas id="model-binary-canvas" width="320" height="320"></canvas>
+              </div>
+            </div>
+
+            <!-- 3. Ground Truth -->
+            <div class="preview-pane">
+              <div class="pane-header">
+                <span class="pane-title"><span class="dot cyan"></span> Ground Truth</span>
+                <span class="pane-badge" id="model-gt-badge">.XML / .SEG</span>
+              </div>
+              <div class="canvas-stage compact-stage">
+                <canvas id="model-gt-canvas" width="320" height="320"></canvas>
+              </div>
+            </div>
+
+            <!-- 4. Active Model Output (Basic CNN / Segmented / Patching) -->
+            <div class="preview-pane">
+              <div class="pane-header">
+                <span class="pane-title"><span class="dot rose"></span> <span id="model-output-title">Basic CNN Output</span></span>
+                <span class="pane-badge" id="model-output-tag">Baseline CNN</span>
+              </div>
+              <div class="canvas-stage compact-stage" id="model-output-stage">
+                <canvas id="model-output-canvas" width="320" height="320"></canvas>
+              </div>
             </div>
           </div>
 
-          <div class="status-actions">
-            <a href="analysis.html" class="btn-secondary-outline btn-sm">
-              &larr; Back to Parsed Scan
-            </a>
-            <a href="examine.html" class="btn-primary btn-sm">
-              Compare All 3 Side-by-Side &rarr;
-            </a>
+          <p class="model-summary-caption" id="active-model-summary">
+            Baseline encoder-decoder CNN prediction from main.py.
+          </p>
+
+          <!-- Model Architecture Switcher -->
+          <div class="model-switcher-bar">
+            <span class="switcher-label">SELECT MODEL ARCHITECTURE:</span>
+            <div class="model-switcher-buttons">
+              <button type="button" class="model-switch-btn active" data-switch-model="normal">
+                <span class="dot emerald"></span> Normal Model
+              </button>
+              <button type="button" class="model-switch-btn" data-switch-model="segmentation">
+                <span class="dot cyan"></span> Segmentation Model
+              </button>
+              <button type="button" class="model-switch-btn" data-switch-model="patching">
+                <span class="dot rose"></span> Patching Model
+              </button>
+            </div>
           </div>
         </section>
 
-        <!-- Unified 2-Column Model Analysis Workspace -->
-        <div class="analysis-workspace-grid">
-          <!-- LEFT COLUMN: Active Model Visuals + Single Set of Highlighted Model Switch Buttons -->
-          <section class="step-card active-glow" id="active-model-card">
-            <div class="step-sidebar">
-              <div class="step-badge" id="active-model-badge">NORMAL</div>
-              <h2 class="step-label" id="active-model-heading">Normal Model Analysis</h2>
-              <span class="file-chip" id="preview-file-chip">.DCM / .NII</span>
+        <!-- MIDDLE PANEL: Performance Metrics & Confusion Matrix -->
+        <section class="panel-card perf-panel">
+          <div class="panel-header">
+            <div class="panel-title-group">
+              <span class="panel-tag">PERF</span>
+              <h2 class="panel-title">PERFORMANCE</h2>
             </div>
+          </div>
 
-            <div class="step-main">
-              <!-- Side-by-Side Input Scan & Active Model Output -->
-              <div class="dual-viewer-grid">
-                <div class="viewer-pane">
-                  <div class="pane-header">
-                    <div class="pane-title-group">
-                      <span class="status-dot cyan"></span>
-                      <h3>Input Scan</h3>
-                    </div>
-                    <span class="stage-state-badge">Parsed Slice</span>
-                  </div>
-                  <div class="media-stage model-media-stage">
-                    <img id="model-input-img" src="" alt="Uploaded Medical Scan" class="scan-photo" />
-                  </div>
-                </div>
+          <div class="perf-status-row">
+            <span class="perf-pill" id="perf-model-pill">Basic CNN</span>
+            <span class="perf-status-text" id="perf-model-status">Ready</span>
+          </div>
 
-                <div class="viewer-pane model-activated">
-                  <div class="pane-header">
-                    <div class="pane-title-group">
-                      <span class="status-dot blue"></span>
-                      <h3 id="model-output-title">Normal Model Output</h3>
-                    </div>
-                    <span class="stage-state-badge" id="model-output-tag">Segmented</span>
-                  </div>
-                  <div class="media-stage model-media-stage">
-                    <canvas id="model-output-canvas" width="380" height="320" class="scan-canvas"></canvas>
-                  </div>
-                </div>
-              </div>
-
-              <div class="model-summary-banner" id="active-model-summary" style="margin-top: 16px;">
-                Normal baseline model view showing full-slice parsed anatomy alongside extracted lesion boundaries.
-              </div>
-
-              <!-- Single, Non-Duplicate Highlighted Buttons for Normal, Segmentation & Patching Models -->
-              <div class="single-model-switcher">
-                <span class="switcher-caption">Select Model Architecture:</span>
-                <div class="highlighted-model-buttons">
-                  <button type="button" class="model-switch-btn active" data-switch-model="normal">
-                    <span class="tab-dot emerald"></span>
-                    <span>Normal Model</span>
-                  </button>
-                  <button type="button" class="model-switch-btn highlight-seg" data-switch-model="segmentation">
-                    <span class="tab-dot emerald"></span>
-                    <span>Segmentation Model</span>
-                  </button>
-                  <button type="button" class="model-switch-btn highlight-patch" data-switch-model="patching">
-                    <span class="tab-dot crimson"></span>
-                    <span>Patching Model</span>
-                  </button>
-                </div>
-              </div>
+          <div class="metrics-grid-2x2">
+            <div class="metric-box">
+              <span class="metric-label">Accuracy</span>
+              <strong class="metric-val" id="perf-accuracy">N/A</strong>
             </div>
-          </section>
-
-          <!-- RIGHT COLUMN: Performance Analysis (Accuracy, Precision, Recall, F1 Score & Confusion Matrix) -->
-          <aside class="step-card performance-panel">
-            <div class="step-sidebar">
-              <div class="step-badge">PERF</div>
-              <h2 class="step-label">Performance Analysis</h2>
+            <div class="metric-box">
+              <span class="metric-label">Precision</span>
+              <strong class="metric-val" id="perf-precision">N/A</strong>
             </div>
+            <div class="metric-box">
+              <span class="metric-label">Recall</span>
+              <strong class="metric-val" id="perf-recall">N/A</strong>
+            </div>
+            <div class="metric-box">
+              <span class="metric-label">Dice / F1</span>
+              <strong class="metric-val" id="perf-f1">N/A</strong>
+            </div>
+          </div>
 
-            <div class="step-main perf-body">
-              <div class="model-identity-box">
-                <span class="model-tag-pill" id="perf-model-pill">Normal Model</span>
-                <span class="model-status-text" id="perf-model-status">Baseline Inference Ready</span>
+          <div class="cm-section">
+            <div class="cm-header">
+              <span class="cm-title">Confusion Matrix</span>
+              <span class="panel-chip" id="cm-model-tag">Basic CNN</span>
+            </div>
+            <div class="cm-axis-top">
+              <span>Pred Neg</span>
+              <span>Pred Pos</span>
+            </div>
+            <div class="cm-grid">
+              <div class="cm-cell tn">
+                <span class="cm-code">TN</span>
+                <strong id="cm-tn">--</strong>
+                <span class="cm-sub">True Neg</span>
               </div>
-
-              <div class="perf-metrics-grid">
-                <div class="metric-card">
-                  <span class="metric-label">Accuracy</span>
-                  <strong class="metric-val cyan" id="perf-accuracy">91.4%</strong>
-                </div>
-                <div class="metric-card">
-                  <span class="metric-label">Precision</span>
-                  <strong class="metric-val" id="perf-precision">89.8%</strong>
-                </div>
-                <div class="metric-card">
-                  <span class="metric-label">Recall</span>
-                  <strong class="metric-val" id="perf-recall">88.2%</strong>
-                </div>
-                <div class="metric-card">
-                  <span class="metric-label">F1 Score</span>
-                  <strong class="metric-val crimson" id="perf-f1">0.890</strong>
-                </div>
+              <div class="cm-cell fp">
+                <span class="cm-code">FP</span>
+                <strong id="cm-fp">--</strong>
+                <span class="cm-sub">False Pos</span>
               </div>
-
-              <div class="chart-box">
-                <div class="chart-header">
-                  <span>Confusion Matrix</span>
-                  <span class="chart-tag" id="cm-model-tag">Normal Model</span>
-                </div>
-
-                <div class="cm-axis-top">Predicted Negative &nbsp;|&nbsp; Predicted Positive</div>
-                <div class="confusion-matrix-grid">
-                  <div class="cm-cell tn">
-                    <span class="cm-tag">TN</span>
-                    <strong id="cm-tn">412</strong>
-                    <small>True Neg</small>
-                  </div>
-                  <div class="cm-cell fp">
-                    <span class="cm-tag">FP</span>
-                    <strong id="cm-fp">24</strong>
-                    <small>False Pos</small>
-                  </div>
-                  <div class="cm-cell fn">
-                    <span class="cm-tag">FN</span>
-                    <strong id="cm-fn">28</strong>
-                    <small>False Neg</small>
-                  </div>
-                  <div class="cm-cell tp">
-                    <span class="cm-tag">TP</span>
-                    <strong id="cm-tp">210</strong>
-                    <small>True Pos</small>
-                  </div>
-                </div>
+              <div class="cm-cell fn">
+                <span class="cm-code">FN</span>
+                <strong id="cm-fn">--</strong>
+                <span class="cm-sub">False Neg</span>
+              </div>
+              <div class="cm-cell tp">
+                <span class="cm-code">TP</span>
+                <strong id="cm-tp">--</strong>
+                <span class="cm-sub">True Pos</span>
               </div>
             </div>
-          </aside>
-        </div>
+          </div>
+        </section>
+
+        <!-- EXTREME-RIGHT PANEL: Symbol & Output Field Interpretation -->
+        <aside class="panel-card legend-panel" aria-label="Output Symbol and Field Interpretation">
+          <div class="panel-header">
+            <div class="panel-title-group">
+              <span class="panel-tag">GUIDE</span>
+              <h2 class="panel-title">OUTPUT INTERPRETATION</h2>
+            </div>
+          </div>
+
+          <div class="legend-intro" id="legend-model-intro">
+            How to read the colors, markers, and fields in the active output:
+          </div>
+
+          <div id="output-legend-list" class="legend-list">
+            <!-- Dynamically populated by newscript.js per active model -->
+          </div>
+        </aside>
       </div>
     </div>
-  </div>
+  </main>
 
   <script src="newscript.js"></script>
 </body>

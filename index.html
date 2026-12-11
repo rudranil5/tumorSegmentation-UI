@@ -3,228 +3,204 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>OncoFusion - Tumor Segmentation</title>
+  <title>OncoFusion — Multi-Modal Tumor Detection &amp; Segmentation</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="newstyle.css" />
 </head>
 <body data-page="home">
-  <!-- Ambient Background Glows & Waves -->
-  <div class="bg-ambient">
+  <!-- Ambient Obsidian Glows, Telemetry Grid & Neural Waves -->
+  <div class="bg-ambient" aria-hidden="true">
+    <div class="obsidian-grid-overlay"></div>
     <div class="glow-orb orb-1"></div>
     <div class="glow-orb orb-2"></div>
     <svg class="bg-waves" viewBox="0 0 1440 500" preserveAspectRatio="none">
-      <path d="M-100,250 C250,420 550,80 950,240 C1200,340 1350,180 1550,260" fill="none" stroke="rgba(56, 189, 248, 0.22)" stroke-width="2" />
+      <path d="M-100,250 C250,420 550,80 950,240 C1200,340 1350,180 1550,260" fill="none" stroke="rgba(16, 185, 129, 0.22)" stroke-width="2" />
       <path d="M-100,290 C300,460 600,120 980,270 C1230,370 1380,210 1550,290" fill="none" stroke="rgba(244, 63, 94, 0.24)" stroke-width="3" />
-      <path d="M-100,330 C350,480 650,160 1010,300 C1260,400 1410,240 1550,320" fill="none" stroke="rgba(245, 158, 11, 0.14)" stroke-width="1.5" />
+      <path d="M-100,330 C350,480 650,160 1010,300 C1260,400 1410,240 1550,320" fill="none" stroke="rgba(52, 211, 153, 0.14)" stroke-width="1.5" />
     </svg>
   </div>
 
-  <div class="app-container">
-    <!-- Top Navigation Bar (Same-Window Navigation — No Tab Flood) -->
-    <header class="navbar">
-      <a href="index.html" class="brand">
-        <svg class="brand-icon" viewBox="0 0 36 36" fill="none">
-          <path d="M17.5 6C13.5 6 10.5 8.8 10.5 12.5C8.5 13.2 7 15.1 7 17.5C7 19.8 8.4 21.8 10.4 22.6C10.8 25.8 13.6 28.2 17 28.2V6H17.5Z" stroke="#34d399" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-          <path d="M18.5 6C22.5 6 25.5 8.8 25.5 12.5C27.5 13.2 29 15.1 29 17.5C29 19.8 27.6 21.8 25.6 22.6C25.2 25.8 22.4 28.2 19 28.2V6H18.5Z" stroke="#f43f5e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-          <circle cx="13.5" cy="14" r="1.3" fill="#34d399"/>
-          <circle cx="22.5" cy="14" r="1.3" fill="#f43f5e"/>
-          <circle cx="13.5" cy="20" r="1.3" fill="#34d399"/>
-          <circle cx="22.5" cy="20" r="1.3" fill="#f43f5e"/>
-        </svg>
-        <span class="brand-text">Onco<span class="highlight">Fusion</span></span>
-      </a>
+  <!-- UNIFIED TOP NAVIGATION BAR -->
+  <header class="navbar">
+    <a href="index.html" class="nav-brand">
+      <svg class="brand-icon" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+        <path d="M17.5 6C13.5 6 10.5 8.8 10.5 12.5C8.5 13.2 7 15.1 7 17.5C7 19.8 8.4 21.8 10.4 22.6C10.8 25.8 13.6 28.2 17 28.2V6H17.5Z" stroke="#34d399" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M18.5 6C22.5 6 25.5 8.8 25.5 12.5C27.5 13.2 29 15.1 29 17.5C29 19.8 27.6 21.8 25.6 22.6C25.2 25.8 22.4 28.2 19 28.2V6H18.5Z" stroke="#f43f5e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="13.5" cy="14" r="1.3" fill="#34d399"/>
+        <circle cx="22.5" cy="14" r="1.3" fill="#f43f5e"/>
+        <circle cx="13.5" cy="20" r="1.3" fill="#34d399"/>
+        <circle cx="22.5" cy="20" r="1.3" fill="#f43f5e"/>
+      </svg>
+      <span class="brand-text">Onco<span class="highlight">Fusion</span></span>
+      <span class="brand-sub-tag">Research Suite</span>
+    </a>
 
-      <nav class="nav-links">
-        <a href="index.html" class="nav-item active">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3L4 9v12h5v-7h6v7h5V9l-8-6z"/></svg>
-          Home
-        </a>
-        <a href="analysis.html" class="nav-item">Parsed Scan</a>
-        <a href="examine.html" class="nav-item">Examine</a>
-        <a href="about.html" class="nav-item">About</a>
-      </nav>
-    </header>
+    <nav class="nav-links" aria-label="Main Navigation">
+      <a href="index.html" class="nav-item active">Home</a>
+      <a href="analysis.html" class="nav-item">Parsed Scan</a>
+      <a href="examine.html" class="nav-item">Examine</a>
+      <a href="about.html" class="nav-item">About</a>
+    </nav>
+  </header>
 
-    <!-- Hero Section -->
-    <section class="hero">
-      <div class="hero-content">
-        <div class="badge">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#34d399" stroke-width="2.2">
-            <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline>
-          </svg>
-          <span>Health</span>
+  <!-- MAIN CONTAINER -->
+  <main class="app-container">
+    <!-- HERO SECTION WITH BRAIN TUMOR HUD SHOWCASE -->
+    <section class="hero-card">
+      <div class="hero-split">
+        <div class="hero-copy">
+          <div class="hero-badge">
+            <span class="pulse-dot"></span>
+            MULTI-MODAL ONCOLOGY DIAGNOSTIC SUITE
+          </div>
+          <h1 class="hero-title">Brain &amp; Breast Tumor Detection and Segmentation</h1>
+          <p class="hero-subtitle">
+            OncoFusion combines classical morphological thresholding with three deep-learning architectures—Basic CNN, U-Net++ (ResNet34), and Adaptive Dilated Patching (PDC)—to localize, segment, and evaluate neoplastic lesions across <strong>Brain MRI</strong> and <strong>Breast Mammography</strong>.
+          </p>
+          <div class="hero-cta-row">
+            <a href="analysis.html" class="btn-primary hero-cta-btn">
+              <span>Launch Scan Upload &amp; Analysis</span>
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2">
+                <line x1="5" y1="12" x2="19" y2="12" />
+                <polyline points="12 5 19 12 12 19" />
+              </svg>
+            </a>
+            <a href="examine.html" class="btn-secondary-outline">Open Model Examine Workspace</a>
+          </div>
+
+          <div class="hero-metrics-strip">
+            <div class="hero-stat">
+              <strong>3 Architectures</strong>
+              <span>Basic CNN • U-Net++ • AdaptivePDC</span>
+            </div>
+            <div class="hero-stat">
+              <strong>Multi-Modal Input</strong>
+              <span>3D NIfTI MRI &amp; 2D DICOM Mammogram</span>
+            </div>
+            <div class="hero-stat">
+              <strong>Ground-Truth Sync</strong>
+              <span>Automated BraTS .SEG &amp; INbreast .XML</span>
+            </div>
+          </div>
         </div>
 
-        <h1 class="hero-title">
-          A Multi-model <br />
-          <span class="text-cyan"> Medical Image Segmentation</span><br />
-          Engine For Brain &amp; Breast lesions
-        </h1>
-
-        <p class="hero-subtitle">
-          Upload your scan files. <br>
-          Onco Fusion detects the scan type and <br>
-          shows the matching analysis prompt before anything runs.
-        </p>
-      </div>
-
-      <div class="hero-visual">
-        <div class="hero-image-frame">
-          <img src="braintumor.jpg" alt="Brain Tumor MRI Scan" class="hero-scan-img" />
+        <!-- Animated Brain Scan HUD Card -->
+        <div class="hero-visual-card">
+          <div class="scan-hud-frame">
+            <img
+              src="braintumor.jpg"
+              alt="Multi-Modal Brain MRI Tumor Segmentation Preview"
+              class="hero-brain-img"
+              onerror="this.onerror=null;this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 400 300%22><rect width=%22400%22 height=%22300%22 fill=%22%23050a14%22/><circle cx=%22200%22 cy=%22150%22 r=%2295%22 fill=%22none%22 stroke=%22%2334d399%22 stroke-width=%222%22 stroke-dasharray=%226 4%22/><circle cx=%22228%22 cy=%22132%22 r=%2226%22 fill=%22rgba(244,63,94,0.35)%22 stroke=%22%23fb7185%22 stroke-width=%222%22/><text x=%22200%22 y=%22274%22 fill=%22%2394a3b8%22 font-family=%22sans-serif%22 font-size=%2212%22 text-anchor=%22middle%22>NEURAL ROI TELEMETRY</text></svg>';"
+            />
+            <div class="scan-laser-line" aria-hidden="true"></div>
+            <span class="hud-corner tl" aria-hidden="true"></span>
+            <span class="hud-corner tr" aria-hidden="true"></span>
+            <span class="hud-corner bl" aria-hidden="true"></span>
+            <span class="hud-corner br" aria-hidden="true"></span>
+            <span class="hud-overlay-badge">ROI SEGMENTATION ACTIVE</span>
+          </div>
+          <div class="hud-telemetry-bar">
+            <span><span class="dot emerald"></span> Neural &amp; Mammographic Pipeline</span>
+            <code>256×256 • PDC d=1,2,3</code>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- Side-by-Side Workspace: UNBOXED Eye-Catching Guide + Multi-File Upload Card -->
-    <main class="workflow-side-by-side">
-      <!-- LEFT COLUMN: Unboxed Open Diagnostic Timeline Guide (Luminous Cyan + Solar Amber) -->
-      <section class="guide-open-section" aria-label="Procedure Guide">
-        <div class="guide-header">
-          <span class="guide-kicker">
-            <span class="kicker-pulse"></span>
-            DIAGNOSTIC WORKFLOW
-          </span>
-          <h2 class="guide-main-title">How OncoFusion Works</h2>
-          <p class="guide-lead">Follow four streamlined steps from raw medical volume upload to multi-model lesion segmentation.</p>
-        </div>
+    <!-- TUMOR TYPES & IMAGING MODALITIES -->
+    <section class="info-section">
+      <div class="section-heading-row">
+        <span class="panel-tag">CLINICAL OVERVIEW</span>
+        <h2 class="section-heading">Supported Tumor Types &amp; Imaging Modalities</h2>
+      </div>
 
-        <div class="guide-timeline">
-          <label for="dicom-input" class="guide-node">
-            <div class="node-marker cyan-node">01</div>
-            <div class="node-content">
-              <div class="node-title-row">
-                <h4>Upload One or Multiple Scan Files</h4>
-                <span class="node-tag cyan-tag">.dcm &bull; .nii &bull; .nii.gz</span>
-              </div>
-              <p>Drop mammograms or brain MRI volumes into the upload zone. If a single brain MRI is uploaded, select <strong>T1</strong>, <strong>T2</strong>, or <strong>FLAIR</strong> before proceeding.</p>
-            </div>
-          </label>
-
-          <a href="analysis.html" class="guide-node">
-            <div class="node-marker amber-node">02</div>
-            <div class="node-content">
-              <div class="node-title-row">
-                <h4>Frontend Binary Parsing &amp; Mask Preview</h4>
-                <span class="node-tag amber-tag">Parsed Scan Page</span>
-              </div>
-              <p>Your browser decodes raw voxel intensities directly onto canvas and computes an instant <strong>Otsu Binary Mask</strong> with live sensitivity tuning.</p>
-            </div>
-          </a>
-
-          <a href="models.html" class="guide-node">
-            <div class="node-marker emerald-node">03</div>
-            <div class="node-content">
-              <div class="node-title-row">
-                <h4>Run Models &amp; Inspect Normal Model</h4>
-                <span class="node-tag emerald-tag">Model Analysis Page</span>
-              </div>
-              <p>Click <strong>Run Models</strong> to launch the dedicated Model Analysis workspace featuring the <strong>Normal Model</strong>, confusion matrix, and F1 metrics.</p>
-            </div>
-          </a>
-
-          <a href="examine.html" class="guide-node">
-            <div class="node-marker crimson-node">04</div>
-            <div class="node-content">
-              <div class="node-title-row">
-                <h4>Switch Segmentation &amp; Patching Models</h4>
-                <span class="node-tag crimson-tag">3-Model Compare</span>
-              </div>
-              <p>Toggle between <strong>Segmentation Model</strong> and <strong>Patching Model</strong> in one view, or compare all three architectures side-by-side in Examine.</p>
-            </div>
-          </a>
-        </div>
-      </section>
-
-      <!-- RIGHT COLUMN: STEP 01 Multi-File Upload Scan Box -->
-      <section id="step-1" class="step-card">
-        <div class="step-sidebar">
-          <div class="step-badge">01</div>
-          <div class="step-sidebar-row">
-            <h2 class="step-label">Upload<br />Scan</h2>
-            <svg id="step1-cloud-icon" class="sidebar-icon" viewBox="0 0 48 48" fill="none">
-              <path d="M35 31H37C40.866 31 44 27.866 44 24C44 20.36 41.224 17.368 37.674 17.032C36.652 11.332 31.678 7 25.7 7C19.654 7 14.634 11.428 13.688 17.214C9.914 17.854 7 21.132 7 25.1C7 29.518 10.582 33.1 15 33.1H17" stroke="#10b981" stroke-width="2.5" stroke-linecap="round"/>
-              <path class="cloud-arrow" d="M25 38V23M25 23L19 29M25 23L31 29" stroke="#34d399" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
-            </svg>
+      <div class="tumor-types-grid">
+        <article class="clinical-card brain-accent">
+          <div class="clinical-card-header">
+            <span class="modality-pill brain">NIfTI • .NII / .NII.GZ</span>
+            <h3>Brain Tumors (Gliomas &amp; Intracranial Masses)</h3>
           </div>
+          <p class="clinical-desc">
+            Brain tumors arise from abnormal cell proliferation within neural or glial tissue (such as astrocytomas, oligodendrogliomas, and glioblastomas). Because tumor sub-regions exhibit distinct fluid, vascular, and necrotic signatures, OncoFusion fuses three co-registered MRI sequences simultaneously:
+          </p>
+          <ul class="clinical-list">
+            <li><strong>FLAIR:</strong> Suppresses cerebrospinal fluid (CSF) signal to highlight peritumoral edema and infiltrative lesion margins.</li>
+            <li><strong>T1ce (Contrast-Enhanced):</strong> Reveals blood–brain barrier breakdown and actively enhancing tumor core regions.</li>
+            <li><strong>T2-Weighted:</strong> Captures tissue water content, cystic cavities, and structural midline shift.</li>
+          </ul>
+        </article>
+
+        <article class="clinical-card breast-accent">
+          <div class="clinical-card-header">
+            <span class="modality-pill breast">DICOM • .DCM</span>
+            <h3>Breast Tumors (Mammographic Masses &amp; Lesions)</h3>
+          </div>
+          <p class="clinical-desc">
+            Breast neoplasms appear on digital mammograms (CC and MLO projections) as dense focal masses, architectural distortions, or clustered microcalcifications embedded within fibroglandular parenchyma:
+          </p>
+          <ul class="clinical-list">
+            <li><strong>Circumscribed / Benign Masses:</strong> Smooth, well-defined oval or round contours with uniform radiodensity.</li>
+            <li><strong>Spiculated / Irregular Masses:</strong> Ill-defined, radiating margins indicative of invasive ductal or lobular carcinoma.</li>
+            <li><strong>INbreast Ground Truth (.XML):</strong> Expert radiologist polygon annotations converted into pixel-accurate reference masks for quantitative validation.</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <!-- WHAT EACH OUTPUT MEANS -->
+    <section class="info-section">
+      <div class="section-heading-row">
+        <span class="panel-tag">INTERPRETATION GUIDE</span>
+        <h2 class="section-heading">What OncoFusion Outputs Mean in Each Stage</h2>
+      </div>
+
+      <div class="outputs-grid">
+        <div class="output-explain-card">
+          <div class="output-step-badge">01 • FRONTEND &amp; REFERENCE</div>
+          <h4>Binary Mask &amp; Ground Truth</h4>
+          <p>
+            <strong>Otsu Binary Mask:</strong> Separates high-intensity candidate tissue (white) from low-intensity background (dark) using adaptive variance thresholding.<br /><br />
+            <strong>Ground Truth (.XML / .SEG):</strong> Displays the gold-standard clinical tumor mask matched from the dataset annotation so you can visually and statistically compare every model prediction.
+          </p>
         </div>
 
-        <div class="step-main upload-layout">
-          <div class="upload-area-wrapper">
-            <div class="upload-header-flex">
-              <div>
-                <h3 class="card-title">Upload DICOM / NIfTI Images</h3>
-                <p class="card-desc">Drag &amp; drop one or multiple scan files to parse</p>
-              </div>
-              <a href="analysis.html" class="hyperlink-pill">
-                Parsed Scan &nearr;
-              </a>
-            </div>
-
-            <label for="dicom-input" class="dropzone" id="dropzone">
-              <input type="file" id="dicom-input" accept=".dcm,.nii,.nii.gz" multiple hidden />
-              <svg id="dropzone-cloud-icon" class="dropzone-icon" viewBox="0 0 40 40" fill="none">
-                <path d="M29 25H30.5C33.538 25 36 22.538 36 19.5C36 16.64 33.82 14.289 31.03 14.025C30.227 9.546 26.318 6.143 21.621 6.143C16.871 6.143 12.927 9.622 12.184 14.168C9.218 14.671 6.929 17.247 6.929 20.364C6.929 23.836 9.743 26.65 13.214 26.65H15" stroke="#10b981" stroke-width="2" stroke-linecap="round"/>
-                <path class="cloud-arrow" d="M21 31V19M21 19L16.5 23.5M21 19L25.5 23.5" stroke="#34d399" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-              </svg>
-              <p class="dropzone-text" id="file-status-text">Drag &amp; Drop Scan Files Here</p>
-              <span class="dropzone-or">or</span>
-              <span class="btn-browse">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                  <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/>
-                </svg>
-                Browse Multiple Files
-              </span>
-            </label>
-
-            <!-- Single Brain MRI Sequence Selector (Waits when 1 Brain MRI file is uploaded) -->
-            <div class="mri-sequence-box hidden-stage" id="mri-sequence-panel">
-              <div class="seq-header">
-                <span class="seq-badge">Brain MRI Sequence</span>
-                <span class="seq-hint" id="mri-seq-filename">Select weighting before viewing</span>
-              </div>
-              <div class="seq-pill-grid">
-                <button type="button" class="seq-pill selected" data-seq="T1">
-                  <strong>T1</strong>
-                  <span>Anatomical</span>
-                </button>
-                <button type="button" class="seq-pill" data-seq="T2">
-                  <strong>T2</strong>
-                  <span>Edema / Fluid</span>
-                </button>
-                <button type="button" class="seq-pill" data-seq="FLAIR">
-                  <strong>FLAIR</strong>
-                  <span>CSF Suppressed</span>
-                </button>
-              </div>
-              <button type="button" class="btn-primary btn-full" id="continue-parsed-btn">
-                Continue to Parsed Scan &rarr;
-              </button>
-            </div>
-
-            <!-- Multi-File Parsed Queue Strip -->
-            <div class="uploaded-queue-box hidden-stage" id="uploaded-queue-box">
-              <div class="queue-header">
-                <span class="seq-badge" id="queue-count-badge">0 Files Parsed</span>
-                <span class="seq-hint">Opening Parsed Scan page...</span>
-              </div>
-              <div class="queue-chips" id="uploaded-queue-list"></div>
-            </div>
-          </div>
-
-          <div class="format-box">
-            <span class="format-label">Supported Format:</span>
-            <div class="format-pills-row">
-              <span class="format-pill">.dcm</span>
-              <span class="format-pill">.nii</span>
-              <span class="format-pill">.nii.gz</span>
-            </div>
-          </div>
+        <div class="output-explain-card">
+          <div class="output-step-badge">02 • NORMAL ANALYSIS</div>
+          <h4>Basic CNN Baseline Output</h4>
+          <p>
+            A lightweight encoder–decoder convolutional network providing a fast initial localization baseline. The <strong>red overlay</strong> highlights coarse tumor probability regions, establishing a benchmark for Accuracy, Precision, Recall, and Dice F1 score.
+          </p>
         </div>
-      </section>
-    </main>
-  </div>
+
+        <div class="output-explain-card">
+          <div class="output-step-badge">03 • SEGMENTATION ANALYSING</div>
+          <h4>U-Net++ (ResNet34) Output</h4>
+          <p>
+            Uses nested dense skip pathways and a ResNet34 backbone to capture fine tumor boundaries. Produces both a clean <strong>binary segmentation mask</strong> and a <strong>mapped red overlay</strong> showing exact lesion area in pixels and overlap with ground truth.
+          </p>
+        </div>
+
+        <div class="output-explain-card">
+          <div class="output-step-badge">04 • PATCHING ANALYSIS</div>
+          <h4>AdaptivePDC Dilated Sampling</h4>
+          <p>
+            Extracts multi-scale contextual features across <strong>3 parallel branches</strong> (dilation rates 1, 2, and 3). Each map shows the <strong>3×3 blue kernel sampling taps</strong> around the <strong>red × center</strong>, revealing how receptive fields expand without losing spatial resolution.
+          </p>
+        </div>
+      </div>
+
+      <div class="bottom-cta-banner">
+        <div>
+          <h3>Ready to inspect your medical scans?</h3>
+          <p>Upload DICOM (.dcm) mammograms or paired Brain MRI NIfTI (.nii / .nii.gz) volumes on the Parsed Scan page.</p>
+        </div>
+        <a href="analysis.html" class="btn-primary">Go to Parsed Scan &amp; Upload &rarr;</a>
+      </div>
+    </section>
+  </main>
 
   <script src="newscript.js"></script>
 </body>
