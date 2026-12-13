@@ -3,204 +3,217 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>OncoFusion — Multi-Modal Tumor Detection &amp; Segmentation</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <title>OncoFusion — Multi-Modal Clinical Tumor Detection &amp; Segmentation</title>
   <link rel="stylesheet" href="newstyle.css" />
 </head>
 <body data-page="home">
-  <!-- Ambient Obsidian Glows, Telemetry Grid & Neural Waves -->
-  <div class="bg-ambient" aria-hidden="true">
-    <div class="obsidian-grid-overlay"></div>
-    <div class="glow-orb orb-1"></div>
-    <div class="glow-orb orb-2"></div>
-    <svg class="bg-waves" viewBox="0 0 1440 500" preserveAspectRatio="none">
-      <path d="M-100,250 C250,420 550,80 950,240 C1200,340 1350,180 1550,260" fill="none" stroke="rgba(16, 185, 129, 0.22)" stroke-width="2" />
-      <path d="M-100,290 C300,460 600,120 980,270 C1230,370 1380,210 1550,290" fill="none" stroke="rgba(244, 63, 94, 0.24)" stroke-width="3" />
-      <path d="M-100,330 C350,480 650,160 1010,300 C1260,400 1410,240 1550,320" fill="none" stroke="rgba(52, 211, 153, 0.14)" stroke-width="1.5" />
+
+  <!-- Medical Imaging Background & Anatomical Watermarks -->
+  <div class="medical-bg-layer" aria-hidden="true">
+    <div class="medical-bg-photo"></div>
+    <div class="medical-bg-grid"></div>
+    <svg class="medical-watermark-svg" viewBox="0 0 400 400" fill="none">
+      <circle cx="200" cy="200" r="175" stroke="currentColor" stroke-width="1.5" stroke-dasharray="6 6" />
+      <circle cx="200" cy="200" r="130" stroke="currentColor" stroke-width="1.2" />
+      <ellipse cx="200" cy="200" rx="88" ry="118" stroke="currentColor" stroke-width="1.4" />
+      <path d="M200 72 V328 M72 200 H328" stroke="currentColor" stroke-width="1" stroke-dasharray="4 4" />
+      <circle cx="242" cy="182" r="26" stroke="#fb7185" stroke-width="2" />
     </svg>
   </div>
+  <div class="medical-watermark-label" aria-hidden="true">ONCOFUSION PACS • CLINICAL RESEARCH SUITE</div>
 
-  <!-- UNIFIED TOP NAVIGATION BAR -->
-  <header class="navbar">
-    <a href="index.html" class="nav-brand">
-      <svg class="brand-icon" viewBox="0 0 36 36" fill="none" aria-hidden="true">
-        <path d="M17.5 6C13.5 6 10.5 8.8 10.5 12.5C8.5 13.2 7 15.1 7 17.5C7 19.8 8.4 21.8 10.4 22.6C10.8 25.8 13.6 28.2 17 28.2V6H17.5Z" stroke="#34d399" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-        <path d="M18.5 6C22.5 6 25.5 8.8 25.5 12.5C27.5 13.2 29 15.1 29 17.5C29 19.8 27.6 21.8 25.6 22.6C25.2 25.8 22.4 28.2 19 28.2V6H18.5Z" stroke="#f43f5e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-        <circle cx="13.5" cy="14" r="1.3" fill="#34d399"/>
-        <circle cx="22.5" cy="14" r="1.3" fill="#f43f5e"/>
-        <circle cx="13.5" cy="20" r="1.3" fill="#34d399"/>
-        <circle cx="22.5" cy="20" r="1.3" fill="#f43f5e"/>
-      </svg>
-      <span class="brand-text">Onco<span class="highlight">Fusion</span></span>
-      <span class="brand-sub-tag">Research Suite</span>
-    </a>
+  <!-- Top Navigation Header -->
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="index.html" class="brand-lockup">
+        <div class="brand-emblem">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <circle cx="12" cy="12" r="9" />
+            <path d="M12 3v18M3 12h18" />
+            <circle cx="15" cy="10" r="3" fill="rgba(251,113,133,0.45)" stroke="#fb7185" />
+          </svg>
+        </div>
+        <div>
+          <div class="brand-title">OncoFusion</div>
+          <div class="brand-sub">Multi-Modal Neuro &amp; Breast Oncology AI</div>
+        </div>
+      </a>
 
-    <nav class="nav-links" aria-label="Main Navigation">
-      <a href="index.html" class="nav-item active">Home</a>
-      <a href="analysis.html" class="nav-item">Parsed Scan</a>
-      <a href="examine.html" class="nav-item">Examine</a>
-      <a href="about.html" class="nav-item">About</a>
-    </nav>
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="index.html" class="nav-item active">Home</a>
+        <a href="analysis.html" class="nav-item">Scan Analysis</a>
+        <a href="examine.html" class="nav-item">Model Examine</a>
+        <a href="about.html" class="nav-item">Architecture &amp; Docs</a>
+      </nav>
+
+      <div class="header-status-pill">
+        <span class="dot emerald"></span>
+        <span>BraTS2020 &amp; INbreast Suite</span>
+      </div>
+    </div>
   </header>
 
-  <!-- MAIN CONTAINER -->
-  <main class="app-container">
-    <!-- HERO SECTION WITH BRAIN TUMOR HUD SHOWCASE -->
-    <section class="hero-card">
-      <div class="hero-split">
-        <div class="hero-copy">
-          <div class="hero-badge">
-            <span class="pulse-dot"></span>
-            MULTI-MODAL ONCOLOGY DIAGNOSTIC SUITE
-          </div>
-          <h1 class="hero-title">Brain &amp; Breast Tumor Detection and Segmentation</h1>
-          <p class="hero-subtitle">
-            OncoFusion combines classical morphological thresholding with three deep-learning architectures—Basic CNN, U-Net++ (ResNet34), and Adaptive Dilated Patching (PDC)—to localize, segment, and evaluate neoplastic lesions across <strong>Brain MRI</strong> and <strong>Breast Mammography</strong>.
-          </p>
-          <div class="hero-cta-row">
-            <a href="analysis.html" class="btn-primary hero-cta-btn">
-              <span>Launch Scan Upload &amp; Analysis</span>
-              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2">
-                <line x1="5" y1="12" x2="19" y2="12" />
-                <polyline points="12 5 19 12 12 19" />
-              </svg>
-            </a>
-            <a href="examine.html" class="btn-secondary-outline">Open Model Examine Workspace</a>
-          </div>
-
-          <div class="hero-metrics-strip">
-            <div class="hero-stat">
-              <strong>3 Architectures</strong>
-              <span>Basic CNN • U-Net++ • AdaptivePDC</span>
-            </div>
-            <div class="hero-stat">
-              <strong>Multi-Modal Input</strong>
-              <span>3D NIfTI MRI &amp; 2D DICOM Mammogram</span>
-            </div>
-            <div class="hero-stat">
-              <strong>Ground-Truth Sync</strong>
-              <span>Automated BraTS .SEG &amp; INbreast .XML</span>
-            </div>
-          </div>
+  <main class="page-shell">
+    <!-- Full-Width Hero Section -->
+    <section class="hero-grid">
+      <!-- Left Column: Clinical Overview + Rearranged Space-Saving Action Buttons -->
+      <div>
+        <div class="clinical-eyebrow">
+          <span>Clinical AI Diagnostic Workstation • v3.1</span>
         </div>
 
-        <!-- Animated Brain Scan HUD Card -->
-        <div class="hero-visual-card">
-          <div class="scan-hud-frame">
-            <img
-              src="braintumor.jpg"
-              alt="Multi-Modal Brain MRI Tumor Segmentation Preview"
-              class="hero-brain-img"
-              onerror="this.onerror=null;this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 400 300%22><rect width=%22400%22 height=%22300%22 fill=%22%23050a14%22/><circle cx=%22200%22 cy=%22150%22 r=%2295%22 fill=%22none%22 stroke=%22%2334d399%22 stroke-width=%222%22 stroke-dasharray=%226 4%22/><circle cx=%22228%22 cy=%22132%22 r=%2226%22 fill=%22rgba(244,63,94,0.35)%22 stroke=%22%23fb7185%22 stroke-width=%222%22/><text x=%22200%22 y=%22274%22 fill=%22%2394a3b8%22 font-family=%22sans-serif%22 font-size=%2212%22 text-anchor=%22middle%22>NEURAL ROI TELEMETRY</text></svg>';"
-            />
-            <div class="scan-laser-line" aria-hidden="true"></div>
-            <span class="hud-corner tl" aria-hidden="true"></span>
-            <span class="hud-corner tr" aria-hidden="true"></span>
-            <span class="hud-corner bl" aria-hidden="true"></span>
-            <span class="hud-corner br" aria-hidden="true"></span>
-            <span class="hud-overlay-badge">ROI SEGMENTATION ACTIVE</span>
+        <h1 class="hero-title">
+          Precision Tumor Localization &amp; <span>Multi-Scale Dilated Segmentation</span>
+        </h1>
+
+        <p class="hero-lead">
+          OncoFusion unifies 3D multi-parametric Brain MRI (FLAIR, T1ce, T2) and 2D Full-Field Digital Mammography (DICOM) into a single diagnostic review environment—benchmarking Basic CNN, U-Net++ (ResNet34), and Adaptive Parallel Dilated Convolution (AdaptivePDC) against radiologist ground truth.
+        </p>
+
+        <!-- Rearranged Primary Action Buttons -->
+        <div class="hero-cta-row">
+          <a href="analysis.html" class="btn-primary">
+            <span>Launch Scan Upload &amp; Analysis</span>
+            <span>&rarr;</span>
+          </a>
+          <a href="examine.html" class="btn-secondary-outline">
+            <span>Open Model Examine Workspace</span>
+          </a>
+        </div>
+
+        <!-- Clinical Workstation Capabilities -->
+        <div class="hero-clinical-notes">
+          <div class="clinical-note-item">
+            <h4>Automated Modality Routing</h4>
+            <p>Detects 2D DICOM mammograms and 3-sequence NIfTI brain volumes automatically, extracting the peak lesion axial slice.</p>
           </div>
-          <div class="hud-telemetry-bar">
-            <span><span class="dot emerald"></span> Neural &amp; Mammographic Pipeline</span>
+          <div class="clinical-note-item">
+            <h4>Quantitative Morphometry &amp; Dice F1</h4>
+            <p>Computes pixel area, lesion percentage, bounding box coordinates, centroid, perimeter, and confusion matrices in real time.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Column: Decreased Brain Image + 3 Architecture/Modality/GT Cards Directly Below -->
+      <div class="hero-visual-column">
+        <div class="hero-scan-card">
+          <div class="hero-scan-frame">
+            <img src="braintumor.jpg" alt="Axial Brain MRI Tumor Segmentation Preview" />
+            <span class="hud-badge-top">ROI SEGMENTATION ACTIVE</span>
+          </div>
+          <div class="hero-scan-caption">
+            <span><span class="dot emerald" style="margin-right:6px;"></span>Neural &amp; Mammographic Pipeline</span>
             <code>256×256 • PDC d=1,2,3</code>
           </div>
         </div>
+
+        <!-- 3 Pillar Cards Placed Directly Below the Brain Image -->
+        <div class="hero-sub-pillars">
+          <div class="pillar-mini-card">
+            <h3>3 Architectures</h3>
+            <p>Basic CNN &bull; U-Net++ &bull; AdaptivePDC</p>
+          </div>
+          <div class="pillar-mini-card">
+            <h3>Multi-Modal Input</h3>
+            <p>3D NIfTI MRI &amp; 2D DICOM Mammogram</p>
+          </div>
+          <div class="pillar-mini-card">
+            <h3>Ground-Truth Sync</h3>
+            <p>Automated BraTS .SEG &amp; INbreast .XML</p>
+          </div>
+        </div>
       </div>
     </section>
 
-    <!-- TUMOR TYPES & IMAGING MODALITIES -->
-    <section class="info-section">
-      <div class="section-heading-row">
-        <span class="panel-tag">CLINICAL OVERVIEW</span>
-        <h2 class="section-heading">Supported Tumor Types &amp; Imaging Modalities</h2>
+    <!-- Steps to Use This Site -->
+    <section class="section-block" aria-labelledby="steps-heading">
+      <div class="section-header-row">
+        <div>
+          <span class="section-kicker">Workflow Protocol</span>
+          <h2 id="steps-heading" class="section-heading">Steps to Use OncoFusion Workstation</h2>
+        </div>
+        <a href="analysis.html" class="pill-btn active" style="text-decoration:none;">Start Step 1 &rarr;</a>
       </div>
 
-      <div class="tumor-types-grid">
-        <article class="clinical-card brain-accent">
-          <div class="clinical-card-header">
-            <span class="modality-pill brain">NIfTI • .NII / .NII.GZ</span>
-            <h3>Brain Tumors (Gliomas &amp; Intracranial Masses)</h3>
-          </div>
-          <p class="clinical-desc">
-            Brain tumors arise from abnormal cell proliferation within neural or glial tissue (such as astrocytomas, oligodendrogliomas, and glioblastomas). Because tumor sub-regions exhibit distinct fluid, vascular, and necrotic signatures, OncoFusion fuses three co-registered MRI sequences simultaneously:
-          </p>
-          <ul class="clinical-list">
-            <li><strong>FLAIR:</strong> Suppresses cerebrospinal fluid (CSF) signal to highlight peritumoral edema and infiltrative lesion margins.</li>
-            <li><strong>T1ce (Contrast-Enhanced):</strong> Reveals blood–brain barrier breakdown and actively enhancing tumor core regions.</li>
-            <li><strong>T2-Weighted:</strong> Captures tissue water content, cystic cavities, and structural midline shift.</li>
-          </ul>
+      <div class="steps-grid">
+        <article class="step-card">
+          <div class="step-num">Step 01 &bull; Ingestion</div>
+          <h3>Upload Medical Scans</h3>
+          <p>Open <strong>Scan Analysis</strong> and drop either a single <code>.dcm</code> mammogram or three Brain MRI NIfTI volumes (<code>FLAIR</code>, <code>T1ce</code>, <code>T2</code> in <code>.nii</code> / <code>.nii.gz</code>).</p>
         </article>
 
-        <article class="clinical-card breast-accent">
-          <div class="clinical-card-header">
-            <span class="modality-pill breast">DICOM • .DCM</span>
-            <h3>Breast Tumors (Mammographic Masses &amp; Lesions)</h3>
-          </div>
-          <p class="clinical-desc">
-            Breast neoplasms appear on digital mammograms (CC and MLO projections) as dense focal masses, architectural distortions, or clustered microcalcifications embedded within fibroglandular parenchyma:
-          </p>
-          <ul class="clinical-list">
-            <li><strong>Circumscribed / Benign Masses:</strong> Smooth, well-defined oval or round contours with uniform radiodensity.</li>
-            <li><strong>Spiculated / Irregular Masses:</strong> Ill-defined, radiating margins indicative of invasive ductal or lobular carcinoma.</li>
-            <li><strong>INbreast Ground Truth (.XML):</strong> Expert radiologist polygon annotations converted into pixel-accurate reference masks for quantitative validation.</li>
-          </ul>
+        <article class="step-card">
+          <div class="step-num">Step 02 &bull; Preprocessing</div>
+          <h3>Verify Slice &amp; Otsu Mask</h3>
+          <p>Inspect the 256×256 normalized scan alongside auto-matched ground truth (<code>.xml</code> or <code>.seg.nii</code>) and fine-tune the interactive Otsu binary threshold.</p>
+        </article>
+
+        <article class="step-card">
+          <div class="step-num">Step 03 &bull; Model Examine</div>
+          <h3>Compare 3 AI Architectures</h3>
+          <p>Switch to <strong>Model Examine</strong> to toggle between <strong>Basic CNN</strong>, <strong>U-Net++ (ResNet34)</strong>, and <strong>AdaptivePDC</strong> dilated feature maps (d=1, 2, 3).</p>
+        </article>
+
+        <article class="step-card">
+          <div class="step-num">Step 04 &bull; Clinical Export</div>
+          <h3>Quantify &amp; Export Report</h3>
+          <p>Review Dice F1, IoU, Sensitivity, Specificity, lesion area, bounding box, and centroid coordinates, then export PNG masks or structured JSON reports.</p>
         </article>
       </div>
     </section>
 
-    <!-- WHAT EACH OUTPUT MEANS -->
-    <section class="info-section">
-      <div class="section-heading-row">
-        <span class="panel-tag">INTERPRETATION GUIDE</span>
-        <h2 class="section-heading">What OncoFusion Outputs Mean in Each Stage</h2>
+    <!-- Interpretation Guide Section -->
+    <section class="interpretation-section" aria-labelledby="home-interp-title">
+      <div class="interp-header">
+        <span class="interp-pill">Interpretation Guide</span>
+        <h2 id="home-interp-title" class="interp-title">What OncoFusion Outputs Mean in Each Stage</h2>
       </div>
 
-      <div class="outputs-grid">
-        <div class="output-explain-card">
-          <div class="output-step-badge">01 • FRONTEND &amp; REFERENCE</div>
-          <h4>Binary Mask &amp; Ground Truth</h4>
+      <div class="interp-grid">
+        <article class="interp-card">
+          <div class="interp-stage-tag">01 &bull; Frontend &amp; Reference</div>
+          <h3>Binary Mask &amp; Ground Truth</h3>
           <p>
-            <strong>Otsu Binary Mask:</strong> Separates high-intensity candidate tissue (white) from low-intensity background (dark) using adaptive variance thresholding.<br /><br />
+            <strong>Otsu Binary Mask:</strong> Separates high-intensity candidate tissue (white) from low-intensity background (dark) using adaptive variance thresholding.
+          </p>
+          <p>
             <strong>Ground Truth (.XML / .SEG):</strong> Displays the gold-standard clinical tumor mask matched from the dataset annotation so you can visually and statistically compare every model prediction.
           </p>
-        </div>
+        </article>
 
-        <div class="output-explain-card">
-          <div class="output-step-badge">02 • NORMAL ANALYSIS</div>
-          <h4>Basic CNN Baseline Output</h4>
+        <article class="interp-card">
+          <div class="interp-stage-tag">02 &bull; Normal Analysis</div>
+          <h3>Basic CNN Baseline Output</h3>
           <p>
             A lightweight encoder–decoder convolutional network providing a fast initial localization baseline. The <strong>red overlay</strong> highlights coarse tumor probability regions, establishing a benchmark for Accuracy, Precision, Recall, and Dice F1 score.
           </p>
-        </div>
+        </article>
 
-        <div class="output-explain-card">
-          <div class="output-step-badge">03 • SEGMENTATION ANALYSING</div>
-          <h4>U-Net++ (ResNet34) Output</h4>
+        <article class="interp-card">
+          <div class="interp-stage-tag">03 &bull; Segmentation Analysing</div>
+          <h3>U-Net++ (ResNet34) Output</h3>
           <p>
             Uses nested dense skip pathways and a ResNet34 backbone to capture fine tumor boundaries. Produces both a clean <strong>binary segmentation mask</strong> and a <strong>mapped red overlay</strong> showing exact lesion area in pixels and overlap with ground truth.
           </p>
-        </div>
+        </article>
 
-        <div class="output-explain-card">
-          <div class="output-step-badge">04 • PATCHING ANALYSIS</div>
-          <h4>AdaptivePDC Dilated Sampling</h4>
+        <article class="interp-card">
+          <div class="interp-stage-tag">04 &bull; Patching Analysis</div>
+          <h3>AdaptivePDC Dilated Sampling</h3>
           <p>
-            Extracts multi-scale contextual features across <strong>3 parallel branches</strong> (dilation rates 1, 2, and 3). Each map shows the <strong>3×3 blue kernel sampling taps</strong> around the <strong>red × center</strong>, revealing how receptive fields expand without losing spatial resolution.
+            Extracts multi-scale contextual features across <strong>3 parallel branches</strong> (dilation rates 1, 2, and 3). Each map shows the <strong>3×3 blue kernel sampling taps</strong> around the <strong>red &times; center</strong>, revealing how receptive fields expand without losing spatial resolution.
           </p>
-        </div>
-      </div>
-
-      <div class="bottom-cta-banner">
-        <div>
-          <h3>Ready to inspect your medical scans?</h3>
-          <p>Upload DICOM (.dcm) mammograms or paired Brain MRI NIfTI (.nii / .nii.gz) volumes on the Parsed Scan page.</p>
-        </div>
-        <a href="analysis.html" class="btn-primary">Go to Parsed Scan &amp; Upload &rarr;</a>
+        </article>
       </div>
     </section>
   </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <span>OncoFusion Multi-Modal Oncology Imaging Workstation</span>
+      <span>For Academic &amp; Clinical Research Use Only — Not for Primary Clinical Diagnosis</span>
+    </div>
+  </footer>
 
   <script src="newscript.js"></script>
 </body>

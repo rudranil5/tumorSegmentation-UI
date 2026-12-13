@@ -3,313 +3,322 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>OncoFusion — Parsed Scan &amp; Upload</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <title>OncoFusion — Scan Upload &amp; Preprocessing Analysis</title>
   <link rel="stylesheet" href="newstyle.css" />
-  <style>
-    .seq-slot-actions {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      flex-shrink: 0;
-    }
-    .slot-mini-btn {
-      font-family: inherit;
-      font-size: 0.68rem;
-      font-weight: 700;
-      padding: 4px 8px;
-      border-radius: 6px;
-      background: rgba(16, 185, 129, 0.16);
-      border: 1px solid rgba(52, 211, 153, 0.34);
-      color: var(--emerald-light);
-      cursor: pointer;
-      transition: all 0.18s ease;
-    }
-    .slot-mini-btn:hover {
-      background: rgba(16, 185, 129, 0.28);
-      color: #ffffff;
-    }
-    .slot-clear-btn {
-      font-family: inherit;
-      font-size: 0.72rem;
-      font-weight: 700;
-      padding: 3px 7px;
-      border-radius: 6px;
-      background: rgba(244, 63, 94, 0.14);
-      border: 1px solid rgba(244, 63, 94, 0.32);
-      color: var(--rose-light);
-      cursor: pointer;
-    }
-    .slot-clear-btn:hover {
-      background: rgba(244, 63, 94, 0.28);
-      color: #ffffff;
-    }
-    .staging-controls-right {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-    .backend-pill-status {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      font-size: 0.72rem;
-      font-weight: 700;
-      padding: 4px 10px;
-      border-radius: 999px;
-      background: rgba(15, 23, 42, 0.85);
-      border: 1px solid var(--border-subtle);
-      color: var(--text-secondary);
-    }
-  </style>
 </head>
 <body data-page="analysis">
-  <!-- Ambient Obsidian Glows, Telemetry Grid & Neural Waves -->
-  <div class="bg-ambient" aria-hidden="true">
-    <div class="obsidian-grid-overlay"></div>
-    <div class="glow-orb orb-1"></div>
-    <div class="glow-orb orb-2"></div>
-    <svg class="bg-waves" viewBox="0 0 1440 500" preserveAspectRatio="none">
-      <path d="M-100,250 C250,420 550,80 950,240 C1200,340 1350,180 1550,260" fill="none" stroke="rgba(16, 185, 129, 0.22)" stroke-width="2" />
-      <path d="M-100,290 C300,460 600,120 980,270 C1230,370 1380,210 1550,290" fill="none" stroke="rgba(244, 63, 94, 0.24)" stroke-width="3" />
-      <path d="M-100,330 C350,480 650,160 1010,300 C1260,400 1410,240 1550,320" fill="none" stroke="rgba(52, 211, 153, 0.14)" stroke-width="1.5" />
+
+  <!-- Medical Imaging Background & Anatomical Watermarks -->
+  <div class="medical-bg-layer" aria-hidden="true">
+    <div class="medical-bg-photo"></div>
+    <div class="medical-bg-grid"></div>
+    <svg class="medical-watermark-svg" viewBox="0 0 400 400" fill="none">
+      <circle cx="200" cy="200" r="175" stroke="currentColor" stroke-width="1.5" stroke-dasharray="6 6" />
+      <circle cx="200" cy="200" r="130" stroke="currentColor" stroke-width="1.2" />
+      <path d="M200 60 V340 M60 200 H340" stroke="currentColor" stroke-width="1" />
     </svg>
   </div>
+  <div class="medical-watermark-label" aria-hidden="true">STAGE 01–02 • DICOM &amp; NIFTI INGESTION PIPELINE</div>
 
-  <!-- UNIFIED TOP NAVIGATION BAR -->
-  <header class="navbar">
-    <a href="index.html" class="nav-brand">
-      <svg class="brand-icon" viewBox="0 0 36 36" fill="none" aria-hidden="true">
-        <path d="M17.5 6C13.5 6 10.5 8.8 10.5 12.5C8.5 13.2 7 15.1 7 17.5C7 19.8 8.4 21.8 10.4 22.6C10.8 25.8 13.6 28.2 17 28.2V6H17.5Z" stroke="#34d399" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-        <path d="M18.5 6C22.5 6 25.5 8.8 25.5 12.5C27.5 13.2 29 15.1 29 17.5C29 19.8 27.6 21.8 25.6 22.6C25.2 25.8 22.4 28.2 19 28.2V6H18.5Z" stroke="#f43f5e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-        <circle cx="13.5" cy="14" r="1.3" fill="#34d399"/>
-        <circle cx="22.5" cy="14" r="1.3" fill="#f43f5e"/>
-        <circle cx="13.5" cy="20" r="1.3" fill="#34d399"/>
-        <circle cx="22.5" cy="20" r="1.3" fill="#f43f5e"/>
-      </svg>
-      <span class="brand-text">Onco<span class="highlight">Fusion</span></span>
-      <span class="brand-sub-tag">Research Suite</span>
-    </a>
+  <!-- Header -->
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="index.html" class="brand-lockup">
+        <div class="brand-emblem">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <circle cx="12" cy="12" r="9" />
+            <path d="M12 3v18M3 12h18" />
+            <circle cx="15" cy="10" r="3" fill="rgba(251,113,133,0.45)" stroke="#fb7185" />
+          </svg>
+        </div>
+        <div>
+          <div class="brand-title">OncoFusion</div>
+          <div class="brand-sub">Scan Ingestion &amp; Threshold Preprocessing</div>
+        </div>
+      </a>
 
-    <nav class="nav-links" aria-label="Main Navigation">
-      <a href="index.html" class="nav-item">Home</a>
-      <a href="analysis.html" class="nav-item active">Parsed Scan</a>
-      <a href="examine.html" class="nav-item">Examine</a>
-      <a href="about.html" class="nav-item">About</a>
-    </nav>
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="index.html" class="nav-item">Home</a>
+        <a href="analysis.html" class="nav-item active">Scan Analysis</a>
+        <a href="examine.html" class="nav-item">Model Examine</a>
+        <a href="about.html" class="nav-item">Architecture &amp; Docs</a>
+      </nav>
+
+      <div class="header-status-pill">
+        <span id="backend-conn-dot" class="dot"></span>
+        <span id="backend-conn-text">Checking FastAPI Backend...</span>
+      </div>
+    </div>
   </header>
 
-  <!-- MAIN CONTAINER -->
-  <main class="app-container">
-    <!-- UPLOAD & QUEUE BAR -->
-    <section class="upload-panel-compact">
-      <input type="file" id="file-input" accept=".dcm,.nii,.nii.gz,.gz" multiple hidden />
-      <input type="file" id="single-seq-input" accept=".nii,.nii.gz,.gz" hidden />
+  <main class="page-shell">
+    <!-- Offline Warning Banner (Auto-hides when main_3.py is connected) -->
+    <div id="offline-backend-banner" class="banner-alert hidden-stage">
+      <strong>Backend Offline Preview Mode:</strong> Start <code>python main_3.py</code> on port <code>8000</code> to run PyTorch U-Net++, Basic CNN, and AdaptivePDC inference. Client-side DICOM/NIfTI parsing and Otsu thresholding remain active.
+    </div>
 
-      <div class="dropzone compact-dropzone" id="dropzone">
-        <div class="dropzone-left">
-          <div class="upload-icon-wrap small-icon">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
-              <polyline points="17 8 12 3 7 8" />
-              <line x1="12" y1="3" x2="12" y2="15" />
-            </svg>
-          </div>
-          <div>
-            <h2 class="dropzone-title">Upload Medical Scans for Parsing &amp; Segmentation</h2>
-            <p class="dropzone-sub">
-              Drop <strong>DICOM (.dcm)</strong> mammograms or <strong>Brain MRI NIfTI (.nii / .nii.gz)</strong> volumes containing <code>FLAIR</code>, <code>T1ce</code>, and <code>T2</code> (select all 3 together or stage one by one below).
-            </p>
-            <div class="file-status" id="file-status-text">Ready — select or drop files to begin</div>
-          </div>
-        </div>
+    <!-- Top Full-Width Upload & 3-Slot Brain Staging Layout -->
+    <section class="analysis-top-layout">
+      <!-- Left: Multi-Modal Dropzone -->
+      <div class="panel-card">
+        <div id="dropzone" class="dropzone-area">
+          <h2>Upload Breast DICOM or Brain MRI NIfTI Scans</h2>
+          <p>
+            Drop a single <strong>.dcm</strong> mammogram for instant analysis, or drop 3 Brain MRI volumes (<strong>FLAIR, T1ce, T2</strong> in <code>.nii</code> / <code>.nii.gz</code>).
+          </p>
+          <input id="file-input" type="file" multiple accept=".dcm,.nii,.nii.gz,.gz" hidden />
+          <input id="single-seq-input" type="file" accept=".nii,.nii.gz,.gz" hidden />
 
-        <div class="dropzone-right">
-          <div class="format-badges">
-            <span class="badge-pill">Breast: .DCM</span>
-            <span class="badge-pill">Brain: FLAIR + T1ce + T2 (.NII / .GZ)</span>
-            <span class="backend-pill-status" id="backend-conn-pill">
-              <span class="dot amber" id="backend-conn-dot"></span>
-              <span id="backend-conn-text">Checking Backend...</span>
-            </span>
+          <div style="display:flex; gap:0.75rem; justify-content:center; flex-wrap:wrap;">
+            <button id="browse-btn" type="button" class="btn-primary">
+              <span>Select Medical Files (.dcm / .nii.gz)</span>
+            </button>
+            <button id="clear-all-btn" type="button" class="btn-secondary-outline">
+              <span>Clear Session Queue</span>
+            </button>
           </div>
-          <button type="button" class="btn-primary" id="browse-btn">Select Medical Files</button>
+
+          <p id="file-status-text" style="margin-top:0.85rem; margin-bottom:0; color:var(--accent-teal); font-weight:600;">
+            Ready — awaiting medical scan upload
+          </p>
         </div>
       </div>
 
-      <!-- PERSISTENT 3-SLOT BRAIN MRI STAGING TRAY -->
-      <div class="brain-staging-tray" id="brain-staging-tray">
-        <div class="staging-tray-header">
-          <div class="staging-tray-title">
-            <span class="panel-tag">BRAIN MRI 3-SEQUENCE STAGING TRAY</span>
-            <span id="staging-progress-text" style="color: var(--text-muted); font-weight: 600;">0 / 3 sequences staged (drop individually or together)</span>
+      <!-- Right: 3-Sequence Brain MRI Staging Tray + Quick Usage Steps -->
+      <div class="panel-card">
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:0.5rem; flex-wrap:wrap;">
+          <h3 style="font-size:1.08rem;">3-Channel Brain MRI Sequence Tray (BraTS2020)</h3>
+          <span id="staging-progress-text" style="font-size:0.84rem; color:var(--accent-cyan); font-weight:600;">
+            0 / 3 sequences staged
+          </span>
+        </div>
+
+        <div class="brain-slots-grid">
+          <div id="slot-card-flair" class="seq-slot-card">
+            <div class="seq-slot-header">
+              <span>1. FLAIR</span>
+              <button type="button" class="pill-btn hidden-stage" data-clear-slot="flair">&times;</button>
+            </div>
+            <div id="slot-file-flair" class="seq-file-label">Not loaded (*flair*.nii.gz)</div>
+            <div class="slot-actions">
+              <button type="button" class="pill-btn" data-seq-slot="flair">Browse FLAIR</button>
+            </div>
           </div>
-          <div class="staging-controls-right">
-            <button type="button" class="slot-clear-btn hidden-stage" id="clear-staging-btn">Reset Tray</button>
-            <button type="button" class="btn-primary" id="process-brain-tray-btn" style="padding: 6px 14px; font-size: 0.78rem;" disabled>
-              Parse &amp; Analyze Staged Brain MRI
+
+          <div id="slot-card-t1ce" class="seq-slot-card">
+            <div class="seq-slot-header">
+              <span>2. T1ce</span>
+              <button type="button" class="pill-btn hidden-stage" data-clear-slot="t1ce">&times;</button>
+            </div>
+            <div id="slot-file-t1ce" class="seq-file-label">Not loaded (*t1ce*.nii.gz)</div>
+            <div class="slot-actions">
+              <button type="button" class="pill-btn" data-seq-slot="t1ce">Browse T1ce</button>
+            </div>
+          </div>
+
+          <div id="slot-card-t2" class="seq-slot-card">
+            <div class="seq-slot-header">
+              <span>3. T2</span>
+              <button type="button" class="pill-btn hidden-stage" data-clear-slot="t2">&times;</button>
+            </div>
+            <div id="slot-file-t2" class="seq-file-label">Not loaded (*t2*.nii.gz)</div>
+            <div class="slot-actions">
+              <button type="button" class="pill-btn" data-seq-slot="t2">Browse T2</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="tray-footer-bar">
+          <span style="font-size:0.84rem; color:var(--text-muted);">
+            Auto-runs fusion once all 3 MRI channels are loaded.
+          </span>
+          <div style="display:flex; gap:0.55rem;">
+            <button id="clear-staging-btn" type="button" class="pill-btn hidden-stage">Reset Tray</button>
+            <button id="process-brain-tray-btn" type="button" class="btn-primary" style="padding:0.5rem 1rem; font-size:0.86rem;" disabled>
+              Run 3-Channel Brain Fusion
             </button>
           </div>
         </div>
 
-        <div class="staging-slots-grid">
-          <div class="seq-slot-card" id="slot-card-flair">
-            <div class="seq-slot-info">
-              <div class="seq-slot-name">1. FLAIR SEQUENCE</div>
-              <div class="seq-slot-file" id="slot-file-flair">Not loaded (*flair*.nii.gz)</div>
-            </div>
-            <div class="seq-slot-actions">
-              <button type="button" class="slot-mini-btn" data-seq-slot="flair">Browse</button>
-              <button type="button" class="slot-clear-btn hidden-stage" data-clear-slot="flair" title="Remove FLAIR">&times;</button>
-            </div>
+        <!-- Processed Queue Box -->
+        <div id="uploaded-queue-box" class="hidden-stage" style="margin-top:0.95rem; padding-top:0.8rem; border-top:1px solid var(--border-subtle);">
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <span style="font-size:0.84rem; font-weight:700; color:var(--text-secondary);">Processed Session Queue</span>
+            <span id="queue-count-badge" class="badge-tag">0 scans</span>
           </div>
-
-          <div class="seq-slot-card" id="slot-card-t1ce">
-            <div class="seq-slot-info">
-              <div class="seq-slot-name">2. T1ce SEQUENCE</div>
-              <div class="seq-slot-file" id="slot-file-t1ce">Not loaded (*t1ce*.nii.gz)</div>
-            </div>
-            <div class="seq-slot-actions">
-              <button type="button" class="slot-mini-btn" data-seq-slot="t1ce">Browse</button>
-              <button type="button" class="slot-clear-btn hidden-stage" data-clear-slot="t1ce" title="Remove T1ce">&times;</button>
-            </div>
-          </div>
-
-          <div class="seq-slot-card" id="slot-card-t2">
-            <div class="seq-slot-info">
-              <div class="seq-slot-name">3. T2 SEQUENCE</div>
-              <div class="seq-slot-file" id="slot-file-t2">Not loaded (*t2*.nii.gz)</div>
-            </div>
-            <div class="seq-slot-actions">
-              <button type="button" class="slot-mini-btn" data-seq-slot="t2">Browse</button>
-              <button type="button" class="slot-clear-btn hidden-stage" data-clear-slot="t2" title="Remove T2">&times;</button>
-            </div>
-          </div>
+          <div id="queue-list" class="queue-chips"></div>
         </div>
-      </div>
-
-      <!-- UPLOADED FILES QUEUE -->
-      <div class="uploaded-queue-box hidden-stage" id="uploaded-queue-box">
-        <div class="queue-header">
-          <span class="panel-tag">PROCESSED SCAN QUEUE</span>
-          <span class="panel-chip" id="queue-count-badge">0 files</span>
-        </div>
-        <div class="queue-list" id="queue-list"></div>
       </div>
     </section>
 
-    <!-- OFFLINE BACKEND WARNING (Hidden when FastAPI responds) -->
-    <div class="offline-alert-banner hidden-stage" id="offline-backend-banner">
-      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2">
-        <circle cx="12" cy="12" r="10" />
-        <line x1="12" y1="8" x2="12" y2="12" />
-        <line x1="12" y1="16" x2="12.01" y2="16" />
-      </svg>
-      <span>Backend server (FastAPI on port 8000) is offline — displaying client-side DICOM/NIfTI parsing &amp; Otsu preview. Start <code>uvicorn main:app --reload</code> for Ground Truth matching and AI model inference.</span>
-    </div>
+    <!-- Empty State Placeholder -->
+    <section id="analysis-empty-state" class="panel-card" style="text-align:center; padding:2.5rem 1.5rem;">
+      <h3 style="font-size:1.25rem; margin-bottom:0.45rem;">No Scan Loaded in Diagnostic Viewport</h3>
+      <p style="color:var(--text-secondary); max-width:60ch; margin:0 auto;">
+        Upload a Breast Mammogram (<code>.dcm</code>) or 3 Brain MRI sequences (<code>FLAIR</code>, <code>T1ce</code>, <code>T2</code>) above to inspect normalized slices, Otsu binary segmentation, and matched ground truth.
+      </p>
+    </section>
 
-    <!-- EMPTY / ERROR STATE -->
-    <div class="error-banner-card" id="analysis-empty-state">
-      <h3>No Parsed Scan Active Yet</h3>
-      <p>Upload a Breast DICOM (.dcm) file or a complete 3-sequence Brain MRI set (FLAIR, T1ce, T2) above to view the parsed scan, Otsu binary mask, and ground truth.</p>
-    </div>
-
-    <!-- ACTIVE PARSED SCAN WORKSPACE -->
-    <div id="analysis-workspace" class="hidden-stage">
-      <!-- STATUS BAR -->
-      <section class="status-bar-card">
-        <div class="status-info">
-          <div class="status-icon-box">
-            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2">
-              <rect x="3" y="3" width="18" height="18" rx="2" />
-              <circle cx="8.5" cy="8.5" r="1.5" />
-              <polyline points="21 15 16 10 5 21" />
-            </svg>
-          </div>
-          <div>
-            <div class="status-label">MODALITY: <span id="modality-badge">DETECTING...</span></div>
-            <div class="status-value" id="active-file-title">Awaiting Scan...</div>
-          </div>
-        </div>
-
-        <div class="status-actions">
-          <button type="button" class="btn-secondary-outline" id="clear-all-btn">Clear Queue</button>
-          <a href="examine.html" class="btn-primary" id="go-examine-btn">
-            <span>Examine with Models</span>
-            <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2">
-              <line x1="5" y1="12" x2="19" y2="12" />
-              <polyline points="12 5 19 12 12 19" />
-            </svg>
-          </a>
-        </div>
-      </section>
-
-      <!-- MULTI-FILE SWITCHER TABS -->
-      <div class="multi-file-bar hidden-stage" id="multi-file-bar">
-        <span class="multi-file-label">ACTIVE SCAN:</span>
-        <div class="multi-file-tabs" id="multi-file-tabs"></div>
+    <!-- Active 3-Pane Preprocessing & Ground Truth Workspace -->
+    <section id="analysis-workspace" class="hidden-stage">
+      <!-- Multi-Scan Tabs -->
+      <div id="multi-file-bar" class="hidden-stage">
+        <div id="multi-file-tabs" class="file-tabs-row"></div>
       </div>
 
-      <!-- 3-COLUMN PARSED SCAN, BINARY MASK & GROUND TRUTH PANEL -->
-      <section class="panel-card">
-        <div class="panel-header">
-          <div class="panel-title-group">
-            <span class="panel-tag">STAGE 01</span>
-            <h2 class="panel-title">PARSED SCAN, BINARY MASK &amp; GROUND TRUTH</h2>
+      <div class="panel-card">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.85rem; margin-bottom:1.15rem;">
+          <div style="display:flex; align-items:center; gap:0.75rem; flex-wrap:wrap;">
+            <span id="modality-badge" class="badge-tag">MODALITY</span>
+            <h2 id="active-file-title" style="font-size:1.2rem;">Active Case</h2>
+            <span id="slice-info-chip" class="badge-tag" style="background:rgba(56,189,248,0.12); color:var(--accent-cyan);">Slice</span>
           </div>
-          <div class="panel-header-right">
-            <span class="panel-chip" id="slice-info-chip">Slice Synced</span>
-          </div>
+
+          <a href="examine.html" class="btn-primary">
+            <span>Proceed to 3-Model AI Examine Workspace</span>
+            <span>&rarr;</span>
+          </a>
         </div>
 
-        <div class="three-equal-grid">
-          <!-- 1. PARSED SCAN -->
-          <div class="preview-pane">
-            <div class="pane-header">
-              <span class="pane-title"><span class="dot cyan"></span> Parsed Input Scan</span>
-              <span class="pane-badge" id="slice-counter">2D View</span>
+        <!-- 3 Side-by-Side Viewports -->
+        <div class="diagnostic-3col">
+          <!-- Pane 1: Normalized Input Scan -->
+          <div class="viewport-card">
+            <div class="viewport-top">
+              <h3>1. Normalized Input Scan</h3>
+              <span id="slice-counter" class="badge-tag">256×256</span>
             </div>
-            <div class="canvas-stage">
-              <img id="parsed-scan-img" alt="Parsed Medical Scan" />
+            <div class="scan-stage-box">
+              <img id="parsed-scan-img" alt="Normalized Medical Scan" />
             </div>
-            <p class="pane-footer-note" id="parsed-scan-note">256×256 Normalized Windowed Intensity</p>
+            <p id="parsed-scan-note" style="font-size:0.85rem; color:var(--text-muted);">
+              256×256 Intensity-Normalized Input
+            </p>
           </div>
 
-          <!-- 2. OTSU BINARY MASK -->
-          <div class="preview-pane">
-            <div class="pane-header">
-              <span class="pane-title"><span class="dot emerald"></span> Otsu Binary Mask</span>
-              <div class="mask-mode-toggle">
-                <button type="button" class="pill-btn active" id="btn-mask-white">White Tumor</button>
-                <button type="button" class="pill-btn" id="btn-mask-black">Black Tumor</button>
-              </div>
+          <!-- Pane 2: Interactive Otsu Binary Mask -->
+          <div class="viewport-card">
+            <div class="viewport-top">
+              <h3>2. Otsu Binary Threshold Mask</h3>
+              <span class="badge-tag">T = <span id="otsu-val-display">128</span></span>
             </div>
-            <div class="canvas-stage">
+            <div class="scan-stage-box">
               <canvas id="binary-mask-canvas"></canvas>
             </div>
-            <div class="threshold-bar">
-              <span>Threshold: <strong id="otsu-val-display">128</strong></span>
-              <input type="range" id="otsu-slider" min="0" max="255" value="128" />
+            <div class="otsu-controls">
+              <div class="otsu-slider-row">
+                <label for="otsu-slider">Threshold:</label>
+                <input id="otsu-slider" type="range" min="1" max="254" value="128" />
+              </div>
+              <div style="display:flex; gap:0.5rem;">
+                <button id="btn-mask-white" type="button" class="pill-btn active" style="flex:1;">White Tumor</button>
+                <button id="btn-mask-black" type="button" class="pill-btn" style="flex:1;">Black Tumor</button>
+              </div>
             </div>
           </div>
 
-          <!-- 3. GROUND TRUTH -->
-          <div class="preview-pane">
-            <div class="pane-header">
-              <span class="pane-title"><span class="dot rose"></span> Ground Truth Mask</span>
-              <span class="pane-badge" id="gt-badge">Syncing...</span>
+          <!-- Pane 3: Matched Ground Truth Annotation -->
+          <div class="viewport-card">
+            <div class="viewport-top">
+              <h3>3. Dataset Ground Truth</h3>
+              <span id="gt-badge" class="badge-tag">Unlabeled</span>
             </div>
-            <div class="canvas-stage">
-              <img id="gt-preview-img" alt="Ground Truth Reference Mask" />
+            <div class="scan-stage-box">
+              <img id="gt-preview-img" alt="Dataset Ground Truth Mask" />
             </div>
-            <p class="pane-footer-note" id="gt-footer-note">Matched from INbreast (.xml) or BraTS (.seg.nii)</p>
+            <p id="gt-footer-note" style="font-size:0.85rem; color:var(--text-muted);">
+              Matched from INbreast XML or BraTS segmentation volume
+            </p>
           </div>
         </div>
-      </section>
-    </div>
+      </div>
+    </section>
+
+    <!-- Output Legend + Interpretation Guide Section -->
+    <section class="panel-card" style="margin-top:1.75rem;">
+      <div class="section-header-row" style="margin-bottom:0.75rem;">
+        <div>
+          <span class="section-kicker">Output Legend</span>
+          <h2 class="section-heading">Scan Preprocessing &amp; Mask Color Codes</h2>
+        </div>
+      </div>
+      <div class="diagnostic-3col">
+        <div class="legend-item">
+          <div class="legend-swatch" style="background:rgba(56,189,248,0.18); color:#38bdf8;">256²</div>
+          <div class="legend-item-body">
+            <h4>Grayscale Intensity Window</h4>
+            <p>1st–99th percentile contrast normalization preserves soft-tissue tumor margins across MRI and DICOM scans.</p>
+          </div>
+        </div>
+        <div class="legend-item">
+          <div class="legend-swatch" style="background:rgba(248,250,252,0.15); color:#f8fafc;">OTSU</div>
+          <div class="legend-item-body">
+            <h4>Foreground Candidate Region</h4>
+            <p>White pixels denote hyper-intense tissue exceeding the inter-class variance threshold T.</p>
+          </div>
+        </div>
+        <div class="legend-item">
+          <div class="legend-swatch" style="background:rgba(52,211,153,0.18); color:#34d399;">GT</div>
+          <div class="legend-item-body">
+            <h4>Radiologist Reference Mask</h4>
+            <p>Auto-synced polygon (.xml) or 3D segmentation slice (.seg.nii) used for downstream Dice F1 scoring.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Interpretation Guide Directly Below Output Legend -->
+      <div class="interpretation-section">
+        <div class="interp-header">
+          <span class="interp-pill">Interpretation Guide</span>
+          <h2 class="interp-title">What OncoFusion Outputs Mean in Each Stage</h2>
+        </div>
+
+        <div class="interp-grid">
+          <article class="interp-card">
+            <div class="interp-stage-tag">01 &bull; Frontend &amp; Reference</div>
+            <h3>Binary Mask &amp; Ground Truth</h3>
+            <p>
+              <strong>Otsu Binary Mask:</strong> Separates high-intensity candidate tissue (white) from low-intensity background (dark) using adaptive variance thresholding.
+            </p>
+            <p>
+              <strong>Ground Truth (.XML / .SEG):</strong> Displays the gold-standard clinical tumor mask matched from the dataset annotation so you can visually and statistically compare every model prediction.
+            </p>
+          </article>
+
+          <article class="interp-card">
+            <div class="interp-stage-tag">02 &bull; Normal Analysis</div>
+            <h3>Basic CNN Baseline Output</h3>
+            <p>
+              A lightweight encoder–decoder convolutional network providing a fast initial localization baseline. The <strong>red overlay</strong> highlights coarse tumor probability regions, establishing a benchmark for Accuracy, Precision, Recall, and Dice F1 score.
+            </p>
+          </article>
+
+          <article class="interp-card">
+            <div class="interp-stage-tag">03 &bull; Segmentation Analysing</div>
+            <h3>U-Net++ (ResNet34) Output</h3>
+            <p>
+              Uses nested dense skip pathways and a ResNet34 backbone to capture fine tumor boundaries. Produces both a clean <strong>binary segmentation mask</strong> and a <strong>mapped red overlay</strong> showing exact lesion area in pixels and overlap with ground truth.
+            </p>
+          </article>
+
+          <article class="interp-card">
+            <div class="interp-stage-tag">04 &bull; Patching Analysis</div>
+            <h3>AdaptivePDC Dilated Sampling</h3>
+            <p>
+              Extracts multi-scale contextual features across <strong>3 parallel branches</strong> (dilation rates 1, 2, and 3). Each map shows the <strong>3×3 blue kernel sampling taps</strong> around the <strong>red &times; center</strong>, revealing how receptive fields expand without losing spatial resolution.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
   </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <span>OncoFusion Multi-Modal Oncology Imaging Workstation</span>
+      <span>For Academic &amp; Clinical Research Use Only</span>
+    </div>
+  </footer>
 
   <script src="newscript.js"></script>
 </body>

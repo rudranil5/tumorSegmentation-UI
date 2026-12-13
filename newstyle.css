@@ -1,44 +1,40 @@
 /* ==========================================================================
-   OncoFusion — Official Obsidian Clinical Diagnostic Theme
-   Palette: Deep Obsidian (#04070f), Emerald (#10b981 / #34d399),
-            Rose (#f43f5e / #fb7185), Cyan (#06b6d4 / #22d3ee)
+   OncoFusion — Clinical Radiology & Medical AI Workstation Stylesheet
+   Full-bleed widescreen layout, enlarged legible clinical typography,
+   anatomical medical background watermarks, and PACS viewport styling.
    ========================================================================== */
 
 :root {
-  --bg-obsidian: #04070f;
-  --bg-surface: rgba(10, 16, 30, 0.82);
-  --bg-card: rgba(13, 21, 38, 0.86);
-  --bg-card-hover: rgba(18, 29, 52, 0.94);
-  --bg-elevated: #0b1324;
+  --bg-deep: #040914;
+  --bg-surface: #081224;
+  --bg-card: rgba(11, 22, 42, 0.86);
+  --bg-card-elevated: rgba(15, 29, 54, 0.92);
+  --bg-glass: rgba(8, 17, 34, 0.82);
 
-  --border-subtle: rgba(148, 163, 184, 0.14);
-  --border-strong: rgba(148, 163, 184, 0.26);
-  --border-emerald: rgba(52, 211, 153, 0.36);
-  --border-rose: rgba(244, 63, 94, 0.38);
-  --border-cyan: rgba(34, 211, 238, 0.36);
+  --border-subtle: rgba(148, 163, 184, 0.16);
+  --border-clinical: rgba(45, 212, 191, 0.28);
+  --border-cyan: rgba(56, 189, 248, 0.34);
 
-  --text-primary: #f8fafc;
+  --text-primary: #f1f5f9;
   --text-secondary: #cbd5e1;
   --text-muted: #94a3b8;
-  --text-dim: #64748b;
 
-  --emerald: #10b981;
-  --emerald-light: #34d399;
-  --rose: #f43f5e;
-  --rose-light: #fb7185;
-  --cyan: #06b6d4;
-  --cyan-light: #22d3ee;
-  --amber: #f59e0b;
-  --amber-light: #fbbf24;
+  --accent-teal: #2dd4bf;
+  --accent-emerald: #10b981;
+  --accent-cyan: #38bdf8;
+  --accent-blue: #3b82f6;
+  --accent-rose: #fb7185;
+  --accent-amber: #fbbf24;
 
-  --radius-sm: 8px;
-  --radius-md: 12px;
-  --radius-lg: 16px;
+  --shadow-card: 0 18px 42px -12px rgba(2, 6, 23, 0.78);
+  --shadow-glow: 0 0 32px rgba(45, 212, 191, 0.14);
+
   --radius-xl: 20px;
+  --radius-lg: 16px;
+  --radius-md: 12px;
+  --radius-sm: 8px;
 
-  --shadow-card: 0 18px 42px -12px rgba(0, 0, 0, 0.65), 0 0 1px 1px rgba(255, 255, 255, 0.04);
-  --shadow-glow-emerald: 0 0 28px rgba(16, 185, 129, 0.22);
-  --shadow-glow-rose: 0 0 28px rgba(244, 63, 94, 0.22);
+  --container-max: 1760px;
 }
 
 *,
@@ -50,253 +46,278 @@
 }
 
 html {
+  font-size: 17.5px; /* Enlarged clinical base typography */
   scroll-behavior: smooth;
-  color-scheme: dark;
+  background-color: var(--bg-deep);
+  color: var(--text-primary);
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  line-height: 1.62;
 }
 
 body {
-  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  background-color: var(--bg-obsidian);
-  background-image:
-    radial-gradient(ellipse 80% 50% at 15% -10%, rgba(16, 185, 129, 0.11), transparent 60%),
-    radial-gradient(ellipse 70% 50% at 88% 10%, rgba(244, 63, 94, 0.10), transparent 60%),
-    radial-gradient(ellipse 60% 45% at 50% 100%, rgba(6, 182, 212, 0.08), transparent 60%);
-  color: var(--text-primary);
   min-height: 100vh;
-  line-height: 1.55;
+  position: relative;
   overflow-x: hidden;
-  -webkit-font-smoothing: antialiased;
-  animation: pageEnter 0.35s cubic-bezier(0.16, 1, 0.3, 1) both;
+  background:
+    radial-gradient(circle at 12% 14%, rgba(45, 212, 191, 0.08), transparent 36%),
+    radial-gradient(circle at 88% 18%, rgba(56, 189, 248, 0.09), transparent 40%),
+    radial-gradient(circle at 50% 92%, rgba(16, 185, 129, 0.06), transparent 45%),
+    linear-gradient(180deg, #030711 0%, #060e1f 52%, #040914 100%);
+  transition: opacity 0.16s ease;
 }
 
 body.page-exiting {
-  opacity: 0;
-  transform: translateY(4px);
-  transition: opacity 0.16s ease, transform 0.16s ease;
-}
-
-.hidden-stage {
-  display: none !important;
+  opacity: 0.35;
 }
 
 /* ==========================================================================
-   AMBIENT OBSIDIAN BACKGROUND (Glow Orbs, Telemetry Grid & Neural SVG Waves)
+   MEDICAL IMAGING BACKGROUND & RADIOLOGY WATERMARK LAYER
    ========================================================================== */
-
-.bg-ambient {
+.medical-bg-layer {
   position: fixed;
   inset: 0;
-  pointer-events: none;
   z-index: 0;
+  pointer-events: none;
   overflow: hidden;
 }
 
-.obsidian-grid-overlay {
+/* Subtle photographic medical MRI scan backdrop */
+.medical-bg-photo {
   position: absolute;
   inset: 0;
-  background-size: 44px 44px;
+  background-image: url('braintumor.jpg');
+  background-size: 760px auto;
+  background-position: right -60px top 90px;
+  background-repeat: no-repeat;
+  opacity: 0.065;
+  filter: grayscale(35%) contrast(120%) blur(1px);
+  mask-image: radial-gradient(circle at 80% 30%, black 15%, transparent 72%);
+  -webkit-mask-image: radial-gradient(circle at 80% 30%, black 15%, transparent 72%);
+}
+
+/* PACS millimeter calibration grid */
+.medical-bg-grid {
+  position: absolute;
+  inset: 0;
   background-image:
-    linear-gradient(to right, rgba(148, 163, 184, 0.03) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(148, 163, 184, 0.03) 1px, transparent 1px);
-  mask-image: radial-gradient(ellipse 85% 75% at 50% 35%, #000 35%, transparent 100%);
+    linear-gradient(to right, rgba(56, 189, 248, 0.032) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(56, 189, 248, 0.032) 1px, transparent 1px);
+  background-size: 48px 48px;
 }
 
-.glow-orb {
+/* Vector anatomical & DICOM reticle watermark */
+.medical-watermark-svg {
   position: absolute;
-  border-radius: 50%;
-  filter: blur(95px);
-  opacity: 0.42;
-  will-change: transform;
+  left: -90px;
+  bottom: -60px;
+  width: 680px;
+  height: 680px;
+  opacity: 0.055;
+  color: var(--accent-cyan);
 }
 
-.glow-orb.orb-1 {
-  width: 460px;
-  height: 460px;
-  top: -120px;
-  left: -100px;
-  background: radial-gradient(circle, rgba(16, 185, 129, 0.38), transparent 70%);
-  animation: orbDriftOne 16s ease-in-out infinite alternate;
+.medical-watermark-label {
+  position: fixed;
+  bottom: 16px;
+  right: 22px;
+  z-index: 1;
+  pointer-events: none;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.72rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: rgba(148, 163, 184, 0.24);
+  user-select: none;
 }
 
-.glow-orb.orb-2 {
-  width: 480px;
-  height: 480px;
-  bottom: -140px;
-  right: -110px;
-  background: radial-gradient(circle, rgba(244, 63, 94, 0.34), transparent 70%);
-  animation: orbDriftTwo 19s ease-in-out infinite alternate;
-}
-
-.bg-waves {
-  position: absolute;
-  bottom: 0;
-  left: 0;
-  width: 100%;
-  height: 440px;
-  opacity: 0.72;
-  animation: waveFloat 12s ease-in-out infinite alternate;
-}
-
-.bg-waves path:nth-child(1) {
-  stroke-dasharray: 1800;
-  animation: waveDash 22s linear infinite;
-}
-
-.bg-waves path:nth-child(2) {
-  stroke-dasharray: 1800;
-  animation: waveDash 28s linear infinite reverse;
+/* Ensure all content sits cleanly above background layers */
+.site-header,
+.page-shell,
+.site-footer,
+.modal-backdrop {
+  position: relative;
+  z-index: 2;
 }
 
 /* ==========================================================================
-   TOP NAVIGATION BAR (Unified Across All 4 Pages)
+   FULL-BLEED WIDESCREEN CONTAINER (Utilizes Both Sides)
    ========================================================================== */
+.container-wide {
+  width: 96%;
+  max-width: var(--container-max);
+  margin: 0 auto;
+}
 
-.navbar {
+.page-shell {
+  width: 96%;
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding: 1.5rem 0 3.5rem;
+}
+
+/* ==========================================================================
+   TOP CLINICAL NAVIGATION HEADER
+   ========================================================================== */
+.site-header {
   position: sticky;
   top: 0;
-  z-index: 1000;
+  z-index: 40;
+  background: rgba(4, 10, 22, 0.88);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.header-inner {
+  width: 96%;
+  max-width: var(--container-max);
+  margin: 0 auto;
+  min-height: 76px;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 16px;
-  padding: 14px 32px;
-  background: rgba(4, 7, 15, 0.82);
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
-  border-bottom: 1px solid var(--border-subtle);
-  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.45);
+  gap: 1.25rem;
+  flex-wrap: wrap;
+  padding: 0.65rem 0;
 }
 
-.nav-brand {
-  display: inline-flex;
+.brand-lockup {
+  display: flex;
   align-items: center;
-  gap: 11px;
+  gap: 0.85rem;
   text-decoration: none;
   color: var(--text-primary);
 }
 
-.brand-icon {
-  width: 34px;
-  height: 34px;
-  flex-shrink: 0;
-  filter: drop-shadow(0 0 10px rgba(52, 211, 153, 0.28));
-  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+.brand-emblem {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, rgba(45, 212, 191, 0.22), rgba(56, 189, 248, 0.22));
+  border: 1px solid var(--border-clinical);
+  display: grid;
+  place-items: center;
+  color: var(--accent-teal);
+  box-shadow: 0 0 20px rgba(45, 212, 191, 0.18);
 }
 
-.nav-brand:hover .brand-icon {
-  transform: scale(1.07);
-}
-
-.brand-text,
-.brand-name {
-  font-size: 1.25rem;
+.brand-title {
+  font-size: 1.22rem;
   font-weight: 800;
-  letter-spacing: -0.025em;
-  color: var(--text-primary);
+  letter-spacing: -0.02em;
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
 }
 
-.brand-text .highlight {
-  background: linear-gradient(135deg, var(--emerald-light), var(--rose-light));
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-}
-
-.brand-sub-tag {
-  font-size: 0.65rem;
-  font-weight: 700;
-  letter-spacing: 0.08em;
+.brand-sub {
+  font-size: 0.76rem;
+  color: var(--text-muted);
+  letter-spacing: 0.04em;
   text-transform: uppercase;
-  padding: 2px 7px;
-  border-radius: 999px;
-  background: rgba(52, 211, 153, 0.12);
-  border: 1px solid rgba(52, 211, 153, 0.28);
-  color: var(--emerald-light);
 }
 
 .nav-links {
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: 0.5rem;
+  flex-wrap: wrap;
 }
 
 .nav-item {
   position: relative;
   overflow: hidden;
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  padding: 8px 15px;
-  border-radius: 10px;
-  font-size: 0.875rem;
-  font-weight: 600;
-  color: var(--text-muted);
   text-decoration: none;
+  color: var(--text-secondary);
+  font-size: 0.94rem;
+  font-weight: 600;
+  padding: 0.55rem 1.05rem;
+  border-radius: 10px;
   border: 1px solid transparent;
-  transition: all 0.22s ease;
+  transition: all 0.2s ease;
 }
 
 .nav-item:hover {
   color: var(--text-primary);
-  background: rgba(255, 255, 255, 0.04);
-  border-color: var(--border-subtle);
+  background: rgba(56, 189, 248, 0.09);
+  border-color: rgba(56, 189, 248, 0.22);
 }
 
 .nav-item.active {
-  color: #ffffff;
-  background: linear-gradient(135deg, rgba(16, 185, 129, 0.2), rgba(6, 182, 212, 0.14));
-  border-color: var(--border-emerald);
-  box-shadow: 0 0 18px rgba(16, 185, 129, 0.16);
+  color: #04131c;
+  background: linear-gradient(135deg, var(--accent-teal), var(--accent-cyan));
+  font-weight: 700;
+  box-shadow: 0 6px 20px rgba(45, 212, 191, 0.28);
+}
+
+.header-status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.48rem 0.95rem;
+  border-radius: 999px;
+  background: rgba(15, 29, 54, 0.9);
+  border: 1px solid var(--border-subtle);
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--text-muted);
+  display: inline-block;
+}
+
+.dot.emerald {
+  background: var(--accent-emerald);
+  box-shadow: 0 0 10px var(--accent-emerald);
+}
+
+.dot.rose {
+  background: var(--accent-rose);
+  box-shadow: 0 0 10px var(--accent-rose);
 }
 
 /* ==========================================================================
-   MAIN CONTAINER & SHARED BUTTONS / BADGES
+   BUTTONS & INTERACTIVE PILLS
    ========================================================================== */
-
-.app-container {
-  position: relative;
-  z-index: 1;
-  width: 100%;
-  max-width: 1460px;
-  margin: 0 auto;
-  padding: 26px 28px 48px;
-}
-
 .btn-primary,
 .btn-secondary-outline,
-.model-switch-btn,
-.pill-btn {
+.pill-btn,
+.model-switch-btn {
   position: relative;
   overflow: hidden;
-  font-family: inherit;
   cursor: pointer;
-  transition: all 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+  font-family: inherit;
+  transition: all 0.2s ease;
 }
 
 .btn-primary {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 9px;
-  padding: 11px 20px;
-  border-radius: var(--radius-md);
-  border: 1px solid rgba(52, 211, 153, 0.45);
-  background: linear-gradient(135deg, #059669, #10b981);
+  gap: 0.6rem;
+  padding: 0.82rem 1.45rem;
+  border-radius: 12px;
+  border: 1px solid rgba(45, 212, 191, 0.5);
+  background: linear-gradient(135deg, #14b8a6 0%, #0284c7 100%);
   color: #ffffff;
-  font-size: 0.9rem;
+  font-size: 0.96rem;
   font-weight: 700;
   text-decoration: none;
-  box-shadow: 0 8px 24px rgba(16, 185, 129, 0.28);
+  box-shadow: 0 10px 26px rgba(2, 132, 199, 0.32);
 }
 
 .btn-primary:hover:not(:disabled) {
   transform: translateY(-1px);
-  background: linear-gradient(135deg, #10b981, #34d399);
-  box-shadow: 0 12px 28px rgba(16, 185, 129, 0.4);
+  box-shadow: 0 14px 32px rgba(45, 212, 191, 0.36);
 }
 
 .btn-primary:disabled {
-  opacity: 0.55;
+  opacity: 0.45;
   cursor: not-allowed;
 }
 
@@ -304,1647 +325,942 @@ body.page-exiting {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 8px;
-  padding: 10px 18px;
-  border-radius: var(--radius-md);
-  border: 1px solid var(--border-strong);
-  background: rgba(15, 23, 42, 0.72);
+  gap: 0.6rem;
+  padding: 0.82rem 1.45rem;
+  border-radius: 12px;
+  border: 1px solid var(--border-clinical);
+  background: rgba(11, 24, 46, 0.88);
   color: var(--text-primary);
-  font-size: 0.875rem;
+  font-size: 0.96rem;
   font-weight: 600;
   text-decoration: none;
 }
 
 .btn-secondary-outline:hover {
-  border-color: var(--emerald-light);
-  background: rgba(16, 185, 129, 0.12);
-  color: #ffffff;
-  transform: translateY(-1px);
+  background: rgba(45, 212, 191, 0.14);
+  border-color: var(--accent-teal);
 }
 
 .btn-ripple {
   position: absolute;
   border-radius: 50%;
-  background: rgba(255, 255, 255, 0.26);
+  background: rgba(255, 255, 255, 0.28);
   transform: scale(0);
-  animation: rippleExpand 0.55s ease-out forwards;
+  animation: rippleAnim 0.55s linear;
   pointer-events: none;
 }
 
-.panel-tag {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  font-size: 0.68rem;
-  font-weight: 800;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  padding: 3px 9px;
-  border-radius: 6px;
-  background: rgba(16, 185, 129, 0.16);
-  color: var(--emerald-light);
-  border: 1px solid rgba(52, 211, 153, 0.3);
+@keyframes rippleAnim {
+  to {
+    transform: scale(3);
+    opacity: 0;
+  }
 }
 
-.panel-chip {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  font-size: 0.73rem;
-  font-weight: 700;
-  padding: 4px 10px;
-  border-radius: 999px;
-  background: rgba(30, 41, 59, 0.85);
-  color: var(--text-secondary);
-  border: 1px solid var(--border-subtle);
-}
-
-.dot {
-  display: inline-block;
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  flex-shrink: 0;
-}
-
-.dot.emerald {
-  background: var(--emerald-light);
-  box-shadow: 0 0 8px var(--emerald);
-}
-
-.dot.rose {
-  background: var(--rose-light);
-  box-shadow: 0 0 8px var(--rose);
-}
-
-.dot.cyan {
-  background: var(--cyan-light);
-  box-shadow: 0 0 8px var(--cyan);
-}
-
-.dot.amber {
-  background: var(--amber-light);
-  box-shadow: 0 0 8px var(--amber);
+.hidden-stage {
+  display: none !important;
 }
 
 /* ==========================================================================
-   HOME PAGE (index.html) — HERO & BRAIN SCAN HUD SHOWCASE
+   HOME PAGE HERO (Compact Brain Card + 3 Feature Badges Below + Rearranged CTAs)
    ========================================================================== */
-
-.hero-card {
-  position: relative;
-  overflow: hidden;
-  border-radius: var(--radius-xl);
-  padding: 36px 38px;
-  background: linear-gradient(145deg, rgba(10, 17, 32, 0.92), rgba(6, 10, 20, 0.95));
-  border: 1px solid var(--border-strong);
-  box-shadow: var(--shadow-card);
-  margin-bottom: 32px;
-  animation: cardRise 0.45s cubic-bezier(0.16, 1, 0.3, 1) both;
-}
-
-.hero-card::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 2px;
-  background: linear-gradient(90deg, transparent, var(--emerald-light), var(--cyan-light), var(--rose-light), transparent);
-}
-
-.hero-split {
+.hero-grid {
   display: grid;
-  grid-template-columns: 1.35fr 0.95fr;
-  gap: 32px;
-  align-items: center;
+  grid-template-columns: 1.25fr 0.85fr;
+  gap: 2.25rem;
+  align-items: start;
+  padding: 1.5rem 0 2.25rem;
 }
 
-.hero-badge {
+.clinical-eyebrow {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  font-size: 0.72rem;
-  font-weight: 800;
-  letter-spacing: 0.09em;
-  text-transform: uppercase;
-  padding: 5px 12px;
+  gap: 0.5rem;
+  padding: 0.38rem 0.9rem;
   border-radius: 999px;
-  background: rgba(16, 185, 129, 0.14);
-  color: var(--emerald-light);
-  border: 1px solid rgba(52, 211, 153, 0.32);
-  margin-bottom: 16px;
-}
-
-.pulse-dot {
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: var(--emerald-light);
-  animation: pulseRing 2s infinite;
+  background: rgba(45, 212, 191, 0.12);
+  border: 1px solid var(--border-clinical);
+  color: var(--accent-teal);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-bottom: 1rem;
 }
 
 .hero-title {
-  font-size: clamp(1.85rem, 3vw, 2.55rem);
+  font-size: clamp(2.1rem, 3.2vw, 3.15rem);
   font-weight: 800;
-  letter-spacing: -0.03em;
-  line-height: 1.16;
-  color: #ffffff;
-  margin-bottom: 16px;
+  line-height: 1.15;
+  letter-spacing: -0.025em;
+  margin-bottom: 1rem;
 }
 
-.hero-subtitle {
-  font-size: 0.98rem;
+.hero-title span {
+  background: linear-gradient(120deg, var(--accent-teal), var(--accent-cyan));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.hero-lead {
+  font-size: 1.08rem;
   color: var(--text-secondary);
-  line-height: 1.68;
-  margin-bottom: 24px;
   max-width: 66ch;
+  margin-bottom: 1.5rem;
 }
 
-.hero-subtitle strong {
-  color: #ffffff;
-  font-weight: 700;
-}
-
+/* Rearranged Action Buttons Bar on Left Column to Save Space */
 .hero-cta-row {
   display: flex;
   flex-wrap: wrap;
-  align-items: center;
-  gap: 14px;
-  margin-bottom: 22px;
+  gap: 0.95rem;
+  margin-bottom: 1.75rem;
 }
 
-.hero-metrics-strip {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 18px;
-  padding-top: 18px;
-  border-top: 1px solid var(--border-subtle);
+/* Clinical Pipeline Overview Strip on Left Hero */
+.hero-clinical-notes {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1rem;
+  padding: 1.15rem;
+  border-radius: var(--radius-lg);
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
 }
 
-.hero-stat {
-  display: flex;
-  flex-direction: column;
+.clinical-note-item h4 {
+  font-size: 0.94rem;
+  color: var(--accent-cyan);
+  margin-bottom: 0.25rem;
 }
 
-.hero-stat strong {
-  font-size: 0.92rem;
-  font-weight: 800;
-  color: var(--emerald-light);
-}
-
-.hero-stat span {
-  font-size: 0.75rem;
+.clinical-note-item p {
+  font-size: 0.88rem;
   color: var(--text-muted);
 }
 
-/* Brain Tumor Visual HUD Frame */
-.hero-visual-card {
-  position: relative;
-  border-radius: var(--radius-lg);
-  background: #03060d;
-  border: 1px solid rgba(52, 211, 153, 0.3);
-  padding: 14px;
-  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.75), inset 0 0 24px rgba(16, 185, 129, 0.08);
+/* Right Hero Column: Decreased Brain Image + 3 Stacked/Grid Badges Directly Below */
+.hero-visual-column {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
 }
 
-.scan-hud-frame {
-  position: relative;
+.hero-scan-card {
   width: 100%;
-  aspect-ratio: 4 / 3;
-  border-radius: var(--radius-md);
-  overflow: hidden;
-  background: #050914;
-  border: 1px solid rgba(148, 163, 184, 0.16);
+  max-width: 390px; /* Decreased brain image container size */
+  border-radius: var(--radius-xl);
+  background: var(--bg-card-elevated);
+  border: 1px solid var(--border-clinical);
+  padding: 0.85rem;
+  box-shadow: var(--shadow-card), var(--shadow-glow);
 }
 
-.hero-brain-img {
+.hero-scan-frame {
+  position: relative;
+  border-radius: 14px;
+  overflow: hidden;
+  aspect-ratio: 4 / 3;
+  background: #02060f;
+  border: 1px solid rgba(56, 189, 248, 0.25);
+}
+
+.hero-scan-frame img {
   width: 100%;
   height: 100%;
   object-fit: cover;
   display: block;
-  filter: contrast(1.08) saturate(1.05);
-  transition: transform 0.6s ease;
 }
 
-.hero-visual-card:hover .hero-brain-img {
-  transform: scale(1.03);
-}
-
-.scan-laser-line {
+.hud-badge-top {
   position: absolute;
-  left: 0;
-  right: 0;
-  height: 2px;
-  background: linear-gradient(90deg, transparent, var(--emerald-light), var(--cyan-light), transparent);
-  box-shadow: 0 0 14px 2px rgba(52, 211, 153, 0.65);
-  animation: scanSweep 3.8s ease-in-out infinite;
-  pointer-events: none;
-}
-
-.hud-corner {
-  position: absolute;
-  width: 16px;
-  height: 16px;
-  border-color: var(--emerald-light);
-  border-style: solid;
-  pointer-events: none;
-}
-
-.hud-corner.tl { top: 10px; left: 10px; border-width: 2px 0 0 2px; }
-.hud-corner.tr { top: 10px; right: 10px; border-width: 2px 2px 0 0; }
-.hud-corner.bl { bottom: 10px; left: 10px; border-width: 0 0 2px 2px; }
-.hud-corner.br { bottom: 10px; right: 10px; border-width: 0 2px 2px 0; }
-
-.hud-overlay-badge {
-  position: absolute;
-  top: 12px;
-  right: 12px;
-  font-size: 0.68rem;
-  font-weight: 700;
-  letter-spacing: 0.05em;
-  padding: 4px 9px;
+  top: 10px;
+  right: 10px;
+  padding: 0.28rem 0.68rem;
   border-radius: 6px;
-  background: rgba(4, 7, 15, 0.82);
-  backdrop-filter: blur(6px);
-  border: 1px solid rgba(244, 63, 94, 0.45);
-  color: var(--rose-light);
+  background: rgba(4, 10, 22, 0.86);
+  border: 1px solid rgba(251, 113, 133, 0.55);
+  color: #fda4af;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
 }
 
-.hud-telemetry-bar {
+.hero-scan-caption {
   display: flex;
-  align-items: center;
   justify-content: space-between;
-  gap: 8px;
-  margin-top: 10px;
-  padding: 8px 12px;
-  border-radius: 9px;
-  background: rgba(15, 23, 42, 0.78);
-  border: 1px solid var(--border-subtle);
-  font-size: 0.75rem;
+  align-items: center;
+  margin-top: 0.65rem;
+  padding: 0.45rem 0.65rem;
+  border-radius: 8px;
+  background: rgba(4, 10, 22, 0.72);
+  font-size: 0.8rem;
   color: var(--text-secondary);
 }
 
-.hud-telemetry-bar code {
-  color: var(--emerald-light);
-  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-  font-size: 0.72rem;
+.hero-scan-caption code {
+  color: var(--accent-cyan);
+  font-weight: 600;
 }
 
-/* Clinical Overview & Output Guide Sections */
-.info-section {
-  margin-bottom: 34px;
+/* 3 Cards Directly Below the Decreased Brain Image */
+.hero-sub-pillars {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.75rem;
 }
 
-.section-heading-row {
+.pillar-mini-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-top: 2px solid var(--accent-teal);
+  border-radius: var(--radius-md);
+  padding: 0.85rem 0.9rem;
+  box-shadow: var(--shadow-card);
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.pillar-mini-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--border-clinical);
+}
+
+.pillar-mini-card h3 {
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 0.25rem;
+}
+
+.pillar-mini-card p {
+  font-size: 0.82rem;
+  color: var(--accent-cyan);
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+/* ==========================================================================
+   STEPS TO USE THIS SITE SECTION (Full-Width 4-Step Clinical Workflow)
+   ========================================================================== */
+.section-block {
+  margin-top: 2.25rem;
+}
+
+.section-header-row {
   display: flex;
   align-items: center;
-  gap: 12px;
-  margin-bottom: 18px;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+  margin-bottom: 1.15rem;
+}
+
+.section-kicker {
+  display: inline-block;
+  padding: 0.3rem 0.75rem;
+  border-radius: 6px;
+  background: rgba(16, 185, 129, 0.14);
+  border: 1px solid rgba(16, 185, 129, 0.35);
+  color: #34d399;
+  font-size: 0.76rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-right: 0.65rem;
 }
 
 .section-heading {
-  font-size: 1.32rem;
+  font-size: 1.45rem;
   font-weight: 800;
-  letter-spacing: -0.02em;
-  color: #ffffff;
+  color: var(--text-primary);
+  display: inline;
+  vertical-align: middle;
 }
 
-.tumor-types-grid {
+.steps-grid {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 20px;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.15rem;
 }
 
-.clinical-card {
+.step-card {
   background: var(--bg-card);
-  backdrop-filter: blur(14px);
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-lg);
-  padding: 24px;
+  padding: 1.35rem;
   box-shadow: var(--shadow-card);
-  transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
-  animation: cardRise 0.5s cubic-bezier(0.16, 1, 0.3, 1) both;
-}
-
-.clinical-card:hover {
-  transform: translateY(-3px);
-}
-
-.clinical-card.brain-accent {
-  border-top: 3px solid var(--emerald);
-}
-
-.clinical-card.brain-accent:hover {
-  border-color: var(--border-emerald);
-  box-shadow: var(--shadow-card), var(--shadow-glow-emerald);
-}
-
-.clinical-card.breast-accent {
-  border-top: 3px solid var(--rose);
-}
-
-.clinical-card.breast-accent:hover {
-  border-color: var(--border-rose);
-  box-shadow: var(--shadow-card), var(--shadow-glow-rose);
-}
-
-.clinical-card-header {
-  margin-bottom: 12px;
-}
-
-.modality-pill {
-  display: inline-block;
-  font-size: 0.68rem;
-  font-weight: 800;
-  letter-spacing: 0.06em;
-  padding: 3px 9px;
-  border-radius: 6px;
-  margin-bottom: 8px;
-}
-
-.modality-pill.brain {
-  background: rgba(16, 185, 129, 0.16);
-  color: var(--emerald-light);
-  border: 1px solid rgba(52, 211, 153, 0.32);
-}
-
-.modality-pill.breast {
-  background: rgba(244, 63, 94, 0.16);
-  color: var(--rose-light);
-  border: 1px solid rgba(251, 113, 133, 0.32);
-}
-
-.clinical-card h3 {
-  font-size: 1.12rem;
-  font-weight: 700;
-  color: #ffffff;
-}
-
-.clinical-desc {
-  font-size: 0.88rem;
-  color: var(--text-secondary);
-  margin-bottom: 14px;
-  line-height: 1.6;
-}
-
-.clinical-list {
-  list-style: none;
-  display: flex;
-  flex-direction: column;
-  gap: 9px;
-}
-
-.clinical-list li {
   position: relative;
-  padding-left: 16px;
-  font-size: 0.84rem;
-  color: var(--text-secondary);
-  line-height: 1.52;
 }
 
-.clinical-list li::before {
-  content: '';
-  position: absolute;
-  left: 0;
-  top: 8px;
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: var(--cyan-light);
-}
-
-.clinical-list li strong {
-  color: #ffffff;
-}
-
-.outputs-grid {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 16px;
-  margin-bottom: 24px;
-}
-
-.output-explain-card {
-  background: var(--bg-card);
-  border: 1px solid var(--border-subtle);
-  border-radius: var(--radius-lg);
-  padding: 20px;
-  box-shadow: var(--shadow-card);
-  transition: transform 0.25s ease, border-color 0.25s ease;
-  animation: cardRise 0.55s cubic-bezier(0.16, 1, 0.3, 1) both;
-}
-
-.output-explain-card:hover {
-  transform: translateY(-3px);
-  border-color: var(--border-cyan);
-}
-
-.output-step-badge {
-  font-size: 0.67rem;
-  font-weight: 800;
-  letter-spacing: 0.07em;
-  color: var(--cyan-light);
-  margin-bottom: 8px;
-}
-
-.output-explain-card h4 {
-  font-size: 0.98rem;
-  font-weight: 700;
-  color: #ffffff;
-  margin-bottom: 10px;
-}
-
-.output-explain-card p {
-  font-size: 0.82rem;
-  color: var(--text-secondary);
-  line-height: 1.58;
-}
-
-.output-explain-card strong {
-  color: #ffffff;
-}
-
-.bottom-cta-banner {
-  display: flex;
+.step-num {
+  display: inline-flex;
   align-items: center;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 16px;
-  padding: 22px 26px;
-  border-radius: var(--radius-lg);
-  background: linear-gradient(135deg, rgba(16, 185, 129, 0.14), rgba(6, 182, 212, 0.12));
-  border: 1px solid var(--border-emerald);
+  gap: 0.45rem;
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent-teal);
+  margin-bottom: 0.5rem;
 }
 
-.bottom-cta-banner h3 {
+.step-card h3 {
   font-size: 1.06rem;
   font-weight: 700;
-  color: #ffffff;
-  margin-bottom: 3px;
+  margin-bottom: 0.45rem;
+  color: var(--text-primary);
 }
 
-.bottom-cta-banner p {
-  font-size: 0.85rem;
+.step-card p {
+  font-size: 0.92rem;
   color: var(--text-secondary);
 }
 
 /* ==========================================================================
-   PARSED SCAN PAGE (analysis.html) — UPLOAD, 3-SLOT BRAIN TRAY & 3-COL GRID
+   INTERPRETATION GUIDE (4-Column Card Section Under Output Legend)
    ========================================================================== */
-
-.upload-panel-compact {
-  background: var(--bg-card);
-  backdrop-filter: blur(14px);
-  border: 1px solid var(--border-subtle);
-  border-radius: var(--radius-lg);
-  padding: 18px 22px;
-  margin-bottom: 20px;
+.interpretation-section {
+  margin-top: 2rem;
+  padding: 1.5rem;
+  border-radius: var(--radius-xl);
+  background: rgba(7, 15, 30, 0.88);
+  border: 1px solid var(--border-clinical);
   box-shadow: var(--shadow-card);
 }
 
-.dropzone.compact-dropzone {
+.interp-header {
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  gap: 0.75rem;
   flex-wrap: wrap;
-  gap: 18px;
-  padding: 16px 20px;
-  border-radius: var(--radius-md);
-  border: 1.5px dashed rgba(148, 163, 184, 0.32);
-  background: rgba(6, 10, 20, 0.65);
-  transition: all 0.25s ease;
+  margin-bottom: 1.25rem;
 }
 
-.dropzone.compact-dropzone.drag-active,
-.dropzone.compact-dropzone:hover {
-  border-color: var(--emerald-light);
-  background: rgba(16, 185, 129, 0.08);
-  box-shadow: 0 0 24px rgba(16, 185, 129, 0.14);
+.interp-pill {
+  padding: 0.34rem 0.8rem;
+  border-radius: 6px;
+  background: rgba(16, 185, 129, 0.16);
+  border: 1px solid rgba(52, 211, 153, 0.4);
+  color: #34d399;
+  font-size: 0.76rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
 }
 
-.dropzone-left {
-  display: flex;
-  align-items: center;
-  gap: 16px;
-  flex: 1;
-  min-width: 260px;
+.interp-title {
+  font-size: 1.32rem;
+  font-weight: 800;
+  color: var(--text-primary);
 }
 
-.upload-icon-wrap.small-icon {
-  width: 46px;
-  height: 46px;
-  border-radius: 12px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: rgba(16, 185, 129, 0.14);
-  border: 1px solid rgba(52, 211, 153, 0.3);
-  color: var(--emerald-light);
-  flex-shrink: 0;
+.interp-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.1rem;
 }
 
-.upload-icon-wrap.small-icon svg {
-  width: 22px;
-  height: 22px;
-}
-
-.dropzone-title {
-  font-size: 1.02rem;
-  font-weight: 700;
-  color: #ffffff;
-  margin-bottom: 3px;
-}
-
-.dropzone-sub {
-  font-size: 0.82rem;
-  color: var(--text-secondary);
-  margin-bottom: 5px;
-}
-
-.dropzone-sub code {
-  color: var(--cyan-light);
-  background: rgba(6, 182, 212, 0.12);
-  padding: 1px 5px;
-  border-radius: 4px;
-}
-
-.file-status {
-  font-size: 0.8rem;
-  font-weight: 600;
-  color: var(--emerald-light);
-}
-
-.dropzone-right {
+.interp-card {
+  background: rgba(13, 25, 48, 0.92);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  padding: 1.3rem;
   display: flex;
   flex-direction: column;
-  align-items: flex-end;
-  gap: 10px;
+  gap: 0.55rem;
 }
 
-.format-badges {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
+.interp-stage-tag {
+  font-size: 0.76rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent-cyan);
 }
 
-.badge-pill {
-  font-size: 0.68rem;
-  font-weight: 700;
-  padding: 3px 9px;
-  border-radius: 999px;
-  background: rgba(30, 41, 59, 0.9);
-  border: 1px solid var(--border-subtle);
-  color: var(--text-secondary);
-}
-
-/* Persistent 3-Slot Brain MRI Staging Tray */
-.brain-staging-tray {
-  margin-top: 14px;
-  padding: 12px 14px;
-  border-radius: var(--radius-md);
-  background: rgba(6, 11, 22, 0.82);
-  border: 1px solid rgba(52, 211, 153, 0.26);
-}
-
-.staging-tray-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin-bottom: 10px;
-}
-
-.staging-tray-title {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  font-size: 0.78rem;
+.interp-card h3 {
+  font-size: 1.05rem;
   font-weight: 700;
   color: var(--text-primary);
 }
 
-.staging-slots-grid {
+.interp-card p {
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+  line-height: 1.58;
+}
+
+.interp-card strong {
+  color: var(--text-primary);
+}
+
+/* ==========================================================================
+   ANALYSIS PAGE WORKSPACE (Full-Bleed 2-Column Upload + 3-Pane Viewer)
+   ========================================================================== */
+.banner-alert {
+  padding: 0.85rem 1.15rem;
+  border-radius: var(--radius-md);
+  background: rgba(245, 158, 11, 0.12);
+  border: 1px solid rgba(251, 191, 36, 0.35);
+  color: #fde68a;
+  font-size: 0.92rem;
+  margin-bottom: 1.25rem;
+}
+
+.analysis-top-layout {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 10px;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 1.5rem;
+  margin-bottom: 1.75rem;
+}
+
+.panel-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-xl);
+  padding: 1.45rem;
+  box-shadow: var(--shadow-card);
+}
+
+.dropzone-area {
+  border: 2px dashed rgba(45, 212, 191, 0.42);
+  border-radius: var(--radius-lg);
+  padding: 1.85rem 1.5rem;
+  text-align: center;
+  background: rgba(6, 15, 31, 0.65);
+  transition: all 0.2s ease;
+}
+
+.dropzone-area.drag-active {
+  border-color: var(--accent-teal);
+  background: rgba(45, 212, 191, 0.1);
+}
+
+.dropzone-area h2 {
+  font-size: 1.22rem;
+  margin-bottom: 0.45rem;
+}
+
+.dropzone-area p {
+  font-size: 0.94rem;
+  color: var(--text-secondary);
+  margin-bottom: 1.15rem;
+}
+
+.brain-slots-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.85rem;
+  margin-top: 1rem;
 }
 
 .seq-slot-card {
+  background: rgba(7, 16, 33, 0.9);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 0.9rem;
   display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-  padding: 9px 12px;
-  border-radius: 9px;
-  background: rgba(15, 23, 42, 0.72);
-  border: 1px dashed rgba(148, 163, 184, 0.3);
-  transition: all 0.2s ease;
+  flex-direction: column;
+  gap: 0.45rem;
 }
 
 .seq-slot-card.loaded {
-  border-style: solid;
-  border-color: rgba(52, 211, 153, 0.45);
-  background: rgba(16, 185, 129, 0.1);
+  border-color: var(--accent-emerald);
+  background: rgba(16, 185, 129, 0.08);
 }
 
-.seq-slot-info {
-  min-width: 0;
+.seq-slot-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-weight: 700;
+  font-size: 0.92rem;
+  color: var(--accent-cyan);
 }
 
-.seq-slot-name {
-  font-size: 0.74rem;
-  font-weight: 800;
-  color: var(--emerald-light);
-  letter-spacing: 0.04em;
-}
-
-.seq-slot-file {
-  font-size: 0.74rem;
+.seq-file-label {
+  font-size: 0.82rem;
   color: var(--text-muted);
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  word-break: break-all;
 }
 
-.seq-slot-card.loaded .seq-slot-file {
-  color: #ffffff;
+.slot-actions {
+  display: flex;
+  gap: 0.45rem;
+  margin-top: auto;
 }
 
-.uploaded-queue-box {
-  margin-top: 12px;
-  padding-top: 12px;
+.pill-btn {
+  padding: 0.4rem 0.78rem;
+  border-radius: 8px;
+  border: 1px solid var(--border-subtle);
+  background: rgba(15, 29, 54, 0.95);
+  color: var(--text-primary);
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+
+.pill-btn:hover {
+  border-color: var(--accent-teal);
+}
+
+.pill-btn.active {
+  background: var(--accent-teal);
+  color: #03131a;
+  border-color: var(--accent-teal);
+  font-weight: 700;
+}
+
+.tray-footer-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.85rem;
+  flex-wrap: wrap;
+  margin-top: 1rem;
+  padding-top: 0.85rem;
   border-top: 1px solid var(--border-subtle);
 }
 
-.queue-header {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  margin-bottom: 8px;
-}
-
-.queue-list {
+/* Queue & Multi-file Tabs */
+.queue-chips {
   display: flex;
   flex-wrap: wrap;
-  gap: 7px;
+  gap: 0.5rem;
+  margin-top: 0.75rem;
 }
 
 .queue-chip {
-  font-size: 0.75rem;
-  font-weight: 600;
-  padding: 4px 10px;
+  padding: 0.35rem 0.75rem;
   border-radius: 999px;
-  background: rgba(16, 185, 129, 0.14);
-  border: 1px solid rgba(52, 211, 153, 0.32);
-  color: var(--emerald-light);
-}
-
-/* Status Bar & Empty/Error Banners */
-.error-banner-card {
-  text-align: center;
-  padding: 36px 24px;
-  border-radius: var(--radius-lg);
-  background: var(--bg-card);
-  border: 1px solid var(--border-subtle);
-  box-shadow: var(--shadow-card);
-}
-
-.error-banner-card h3 {
-  font-size: 1.15rem;
-  font-weight: 700;
-  color: #ffffff;
-  margin-bottom: 8px;
-}
-
-.error-banner-card p {
-  font-size: 0.88rem;
-  color: var(--text-secondary);
-  max-width: 56ch;
-  margin: 0 auto 18px;
-}
-
-.offline-alert-banner {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  padding: 11px 16px;
-  border-radius: var(--radius-md);
-  background: rgba(244, 63, 94, 0.14);
-  border: 1px solid rgba(244, 63, 94, 0.38);
-  color: #fecdd3;
-  font-size: 0.83rem;
-  font-weight: 600;
-  margin-bottom: 16px;
-}
-
-.status-bar-card {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 14px;
-  padding: 15px 20px;
-  border-radius: var(--radius-lg);
-  background: var(--bg-card);
-  border: 1px solid var(--border-subtle);
-  box-shadow: var(--shadow-card);
-  margin-bottom: 18px;
-}
-
-.status-info {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-}
-
-.status-icon-box {
-  width: 42px;
-  height: 42px;
-  border-radius: 11px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: rgba(6, 182, 212, 0.14);
-  border: 1px solid rgba(34, 211, 238, 0.32);
-  color: var(--cyan-light);
-}
-
-.status-label {
-  font-size: 0.7rem;
-  font-weight: 700;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: var(--text-muted);
-}
-
-.status-label span {
-  color: var(--emerald-light);
-}
-
-.status-value {
-  font-size: 1.04rem;
-  font-weight: 800;
-  color: #ffffff;
-}
-
-.status-actions {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
-
-/* Multi-File Tabs */
-.multi-file-bar {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 10px;
-  padding: 10px 14px;
-  border-radius: var(--radius-md);
-  background: rgba(10, 16, 30, 0.78);
-  border: 1px solid var(--border-subtle);
-  margin-bottom: 16px;
-}
-
-.multi-file-label {
-  font-size: 0.7rem;
-  font-weight: 800;
-  letter-spacing: 0.06em;
-  color: var(--text-muted);
-}
-
-.multi-file-tabs {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-}
-
-.file-tab-pill {
-  font-family: inherit;
-  font-size: 0.76rem;
-  font-weight: 600;
-  padding: 5px 12px;
-  border-radius: 999px;
-  background: rgba(15, 23, 42, 0.85);
-  border: 1px solid var(--border-subtle);
-  color: var(--text-secondary);
-  cursor: pointer;
-  transition: all 0.2s ease;
-}
-
-.file-tab-pill:hover {
-  border-color: var(--emerald-light);
-  color: #ffffff;
-}
-
-.file-tab-pill.active {
-  background: rgba(16, 185, 129, 0.2);
-  border-color: var(--emerald-light);
-  color: #ffffff;
-}
-
-/* Panels & Preview Stages */
-.panel-card {
-  background: var(--bg-card);
-  backdrop-filter: blur(14px);
-  border: 1px solid var(--border-subtle);
-  border-radius: var(--radius-lg);
-  padding: 20px;
-  box-shadow: var(--shadow-card);
-}
-
-.panel-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 10px;
-  padding-bottom: 14px;
-  margin-bottom: 16px;
-  border-bottom: 1px solid var(--border-subtle);
-}
-
-.panel-title-group {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
-
-.panel-title {
-  font-size: 0.98rem;
-  font-weight: 800;
-  letter-spacing: 0.02em;
-  color: #ffffff;
-}
-
-.panel-header-right {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-
-.three-equal-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 16px;
-}
-
-.preview-pane {
-  display: flex;
-  flex-direction: column;
-  background: rgba(6, 10, 20, 0.78);
-  border: 1px solid var(--border-subtle);
-  border-radius: var(--radius-md);
-  padding: 12px;
-  transition: border-color 0.22s ease;
-}
-
-.preview-pane:hover {
-  border-color: var(--border-strong);
-}
-
-.pane-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-  margin-bottom: 10px;
-  min-height: 26px;
-}
-
-.pane-title {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  font-size: 0.8rem;
-  font-weight: 700;
+  background: rgba(56, 189, 248, 0.12);
+  border: 1px solid rgba(56, 189, 248, 0.3);
+  font-size: 0.82rem;
   color: var(--text-primary);
 }
 
-.pane-badge {
-  font-size: 0.68rem;
-  font-weight: 700;
-  padding: 2px 8px;
-  border-radius: 6px;
-  background: rgba(30, 41, 59, 0.9);
-  color: var(--text-muted);
-  border: 1px solid var(--border-subtle);
+.file-tabs-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+  margin-bottom: 1.15rem;
 }
 
-.canvas-stage {
-  position: relative;
-  width: 100%;
-  aspect-ratio: 1 / 1;
-  background: #03060d;
-  border-radius: 10px;
-  border: 1px solid rgba(148, 163, 184, 0.14);
-  overflow: hidden;
+.file-tab-pill {
+  padding: 0.48rem 0.95rem;
+  border-radius: 999px;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-card);
+  color: var(--text-secondary);
+  font-size: 0.86rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.file-tab-pill.active {
+  background: linear-gradient(135deg, var(--accent-teal), var(--accent-cyan));
+  color: #04131c;
+  border-color: transparent;
+  font-weight: 700;
+}
+
+/* 3-Column Diagnostic Viewport on Analysis Page */
+.diagnostic-3col {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.25rem;
+}
+
+.viewport-card {
+  background: var(--bg-card-elevated);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  padding: 1.15rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+}
+
+.viewport-top {
   display: flex;
   align-items: center;
-  justify-content: center;
+  justify-content: space-between;
+  gap: 0.5rem;
 }
 
-.canvas-stage img,
-.canvas-stage canvas {
+.viewport-top h3 {
+  font-size: 1.02rem;
+  font-weight: 700;
+}
+
+.badge-tag {
+  padding: 0.24rem 0.65rem;
+  border-radius: 6px;
+  background: rgba(45, 212, 191, 0.14);
+  border: 1px solid var(--border-clinical);
+  color: var(--accent-teal);
+  font-size: 0.76rem;
+  font-weight: 700;
+}
+
+.scan-stage-box {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  max-height: 360px;
+  margin: 0 auto;
+  border-radius: 12px;
+  background: #02060f;
+  border: 1px solid rgba(148, 163, 184, 0.2);
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+}
+
+.scan-stage-box img,
+.scan-stage-box canvas {
   width: 100%;
   height: 100%;
   object-fit: contain;
   display: block;
 }
 
-.pane-footer-note {
-  margin-top: 9px;
-  font-size: 0.74rem;
-  color: var(--text-muted);
-  text-align: center;
-}
-
-.mask-mode-toggle {
-  display: inline-flex;
-  gap: 4px;
-}
-
-.pill-btn {
-  font-size: 0.7rem;
-  font-weight: 700;
-  padding: 4px 9px;
-  border-radius: 6px;
-  background: rgba(15, 23, 42, 0.9);
-  border: 1px solid var(--border-subtle);
-  color: var(--text-muted);
-}
-
-.pill-btn:hover {
-  color: #ffffff;
-  border-color: var(--border-strong);
-}
-
-.pill-btn.active {
-  background: rgba(16, 185, 129, 0.2);
-  border-color: var(--emerald-light);
-  color: #ffffff;
-}
-
-.threshold-bar {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  margin-top: 9px;
-  font-size: 0.73rem;
-  color: var(--text-secondary);
-}
-
-.threshold-bar input[type="range"] {
-  flex: 1;
-  accent-color: var(--emerald-light);
-  cursor: pointer;
+.clickable-stage {
+  cursor: zoom-in;
+  border-color: var(--accent-cyan);
 }
 
 .diagnostic-flicker {
-  animation: diagFlicker 0.65s ease-in-out;
+  animation: flickerFade 0.28s ease;
 }
 
-/* ==========================================================================
-   MODEL EXAMINE WORKSPACE (examine.html)
-   ========================================================================== */
-
-.all-models-strip {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 12px;
-  margin-bottom: 18px;
+@keyframes flickerFade {
+  from {
+    opacity: 0.35;
+    transform: scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
 }
 
-.summary-model-card {
+.otsu-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  padding-top: 0.5rem;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.otsu-slider-row {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 10px;
-  padding: 12px 16px;
-  border-radius: var(--radius-md);
+  gap: 0.75rem;
+  font-size: 0.88rem;
+}
+
+.otsu-slider-row input[type='range'] {
+  flex: 1;
+  accent-color: var(--accent-teal);
+}
+
+/* ==========================================================================
+   EXAMINE PAGE WORKSPACE (4-Pane PACS Viewer + Metrics + Legend + Guide)
+   ========================================================================== */
+.summary-strip-3col {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.15rem;
+  margin-bottom: 1.25rem;
+}
+
+.model-summary-card {
   background: var(--bg-card);
   border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  padding: 1.1rem 1.25rem;
   cursor: pointer;
   transition: all 0.2s ease;
 }
 
-.summary-model-card:hover,
-.summary-model-card.active {
-  border-color: var(--emerald-light);
-  background: rgba(16, 185, 129, 0.1);
-}
-
-.summary-model-name {
-  font-size: 0.78rem;
-  font-weight: 700;
-  color: #ffffff;
-}
-
-.summary-model-sub {
-  font-size: 0.7rem;
-  color: var(--text-muted);
-}
-
-.summary-model-dice {
-  font-size: 0.88rem;
-  font-weight: 800;
-  color: var(--emerald-light);
-}
-
-.examine-workspace-grid {
-  display: grid;
-  grid-template-columns: 1.48fr 0.96fr 0.92fr;
-  gap: 18px;
-  align-items: start;
-}
-
-.four-image-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 12px;
-}
-
-.canvas-stage.compact-stage {
-  aspect-ratio: 1 / 1;
-  max-height: 270px;
-}
-
-.model-summary-caption {
-  margin-top: 12px;
-  padding: 9px 12px;
-  border-radius: 8px;
-  background: rgba(6, 10, 20, 0.72);
-  border: 1px solid var(--border-subtle);
-  font-size: 0.78rem;
-  color: var(--text-secondary);
+.model-summary-card.active {
+  border-color: var(--accent-teal);
+  background: rgba(45, 212, 191, 0.1);
+  box-shadow: var(--shadow-glow);
 }
 
 .model-switcher-bar {
-  margin-top: 14px;
-  padding-top: 14px;
-  border-top: 1px solid var(--border-subtle);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+  padding: 1rem 1.25rem;
+  border-radius: var(--radius-lg);
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  margin-bottom: 1.25rem;
 }
 
-.switcher-label {
-  display: block;
-  font-size: 0.68rem;
-  font-weight: 800;
-  letter-spacing: 0.07em;
-  color: var(--text-muted);
-  margin-bottom: 9px;
-}
-
-.model-switcher-buttons {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 8px;
+.switcher-btn-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
 }
 
 .model-switch-btn {
   display: inline-flex;
   align-items: center;
-  justify-content: center;
-  gap: 7px;
-  padding: 10px 10px;
+  gap: 0.55rem;
+  padding: 0.65rem 1.15rem;
   border-radius: 10px;
-  background: rgba(15, 23, 42, 0.85);
   border: 1px solid var(--border-subtle);
+  background: rgba(8, 17, 34, 0.92);
   color: var(--text-secondary);
-  font-size: 0.78rem;
+  font-size: 0.92rem;
   font-weight: 700;
-}
-
-.model-switch-btn:hover {
-  border-color: var(--border-strong);
-  color: #ffffff;
 }
 
 .model-switch-btn.active {
-  background: linear-gradient(135deg, rgba(16, 185, 129, 0.22), rgba(6, 182, 212, 0.16));
-  border-color: var(--emerald-light);
-  color: #ffffff;
-  box-shadow: 0 0 18px rgba(16, 185, 129, 0.18);
+  background: linear-gradient(135deg, var(--accent-teal), var(--accent-cyan));
+  color: #04131c;
+  border-color: transparent;
 }
 
-/* Performance & Confusion Matrix Panel */
-.perf-status-row {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-  margin-bottom: 14px;
+.status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--text-muted);
 }
 
-.perf-pill {
-  font-size: 0.73rem;
-  font-weight: 700;
-  padding: 3px 10px;
-  border-radius: 999px;
-  background: rgba(6, 182, 212, 0.16);
-  border: 1px solid rgba(34, 211, 238, 0.34);
-  color: var(--cyan-light);
+.status-dot.ready {
+  background: var(--accent-emerald);
 }
 
-.perf-status-text {
-  font-size: 0.75rem;
-  font-weight: 600;
-  color: var(--text-secondary);
+.status-dot.missing {
+  background: var(--accent-rose);
 }
 
-.metrics-grid-2x2 {
+/* 4-Pane Side-by-Side Clinical Image Grid (Utilizes Full Screen Width) */
+.diagnostic-4col {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 10px;
-  margin-bottom: 16px;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.1rem;
+  margin-bottom: 1.4rem;
+}
+
+/* Analytics + Morphometry + Output Legend Row */
+.examine-analytics-grid {
+  display: grid;
+  grid-template-columns: 1.15fr 0.95fr 1fr;
+  gap: 1.25rem;
+}
+
+.metrics-4grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.85rem;
+  margin: 0.9rem 0;
 }
 
 .metric-box {
-  background: rgba(6, 10, 20, 0.78);
+  padding: 0.9rem;
+  border-radius: var(--radius-md);
+  background: rgba(6, 14, 28, 0.85);
   border: 1px solid var(--border-subtle);
-  border-radius: 10px;
-  padding: 11px 12px;
 }
 
-.metric-label {
+.metric-box span {
   display: block;
-  font-size: 0.71rem;
-  font-weight: 600;
+  font-size: 0.82rem;
   color: var(--text-muted);
-  margin-bottom: 3px;
 }
 
-.metric-val {
-  font-size: 1.18rem;
-  font-weight: 800;
-  color: #ffffff;
+.metric-box strong {
+  font-size: 1.28rem;
+  color: var(--accent-teal);
 }
 
-.cm-section {
-  background: rgba(6, 10, 20, 0.78);
-  border: 1px solid var(--border-subtle);
-  border-radius: 12px;
-  padding: 12px;
-  margin-bottom: 14px;
-}
-
-.cm-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  margin-bottom: 8px;
-}
-
-.cm-title {
-  font-size: 0.8rem;
-  font-weight: 700;
-  color: #ffffff;
-}
-
-.cm-axis-top {
+.cm-4grid {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  text-align: center;
-  font-size: 0.67rem;
-  font-weight: 700;
-  color: var(--text-muted);
-  margin-bottom: 5px;
-}
-
-.cm-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 8px;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.65rem;
+  margin-top: 0.75rem;
 }
 
 .cm-cell {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  padding: 9px 6px;
-  border-radius: 9px;
+  padding: 0.7rem 0.5rem;
+  border-radius: 10px;
+  background: rgba(6, 14, 28, 0.85);
   border: 1px solid var(--border-subtle);
-  background: rgba(15, 23, 42, 0.72);
+  text-align: center;
 }
 
-.cm-cell.tp,
-.cm-cell.tn {
-  border-color: rgba(52, 211, 153, 0.3);
-}
-
-.cm-cell.fp,
-.cm-cell.fn {
-  border-color: rgba(244, 63, 94, 0.3);
-}
-
-.cm-code {
-  font-size: 0.65rem;
-  font-weight: 800;
+.cm-cell span {
+  display: block;
+  font-size: 0.75rem;
   color: var(--text-muted);
 }
 
 .cm-cell strong {
-  font-size: 0.96rem;
-  font-weight: 800;
-  color: #ffffff;
-  margin: 2px 0;
+  font-size: 1rem;
+  color: var(--text-primary);
 }
 
-.cm-sub {
-  font-size: 0.65rem;
-  color: var(--text-dim);
+.morph-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  margin-top: 0.9rem;
 }
 
-/* Geometric Lesion Measurements Card */
-.measurements-card {
-  background: rgba(6, 10, 20, 0.78);
+.morph-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.72rem 0.9rem;
+  border-radius: 10px;
+  background: rgba(6, 14, 28, 0.85);
   border: 1px solid var(--border-subtle);
-  border-radius: 12px;
-  padding: 12px;
+  font-size: 0.92rem;
 }
 
-.measurements-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 8px;
-  margin-top: 8px;
-}
-
-.measure-item {
-  padding: 7px 9px;
-  border-radius: 8px;
-  background: rgba(15, 23, 42, 0.68);
-  border: 1px solid rgba(148, 163, 184, 0.1);
-}
-
-.measure-item span {
-  display: block;
-  font-size: 0.66rem;
-  color: var(--text-muted);
-}
-
-.measure-item strong {
-  font-size: 0.8rem;
-  font-weight: 700;
-  color: var(--emerald-light);
-}
-
-/* Output Interpretation Legend Panel */
-.legend-intro {
-  font-size: 0.78rem;
-  color: var(--text-secondary);
-  margin-bottom: 12px;
+.morph-row strong {
+  color: var(--accent-cyan);
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
 }
 
 .legend-list {
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 0.8rem;
+  margin-top: 0.9rem;
 }
 
 .legend-item {
   display: flex;
   align-items: flex-start;
-  gap: 10px;
-  padding: 10px;
+  gap: 0.8rem;
+  padding: 0.78rem;
   border-radius: 10px;
-  background: rgba(6, 10, 20, 0.74);
+  background: rgba(6, 14, 28, 0.85);
   border: 1px solid var(--border-subtle);
 }
 
 .legend-swatch {
-  width: 30px;
-  height: 30px;
+  min-width: 48px;
+  height: 36px;
   border-radius: 8px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 0.82rem;
+  display: grid;
+  place-items: center;
+  font-size: 0.78rem;
   font-weight: 800;
-  flex-shrink: 0;
 }
 
 .legend-item-body h4 {
-  font-size: 0.8rem;
-  font-weight: 700;
-  color: #ffffff;
-  margin-bottom: 2px;
+  font-size: 0.94rem;
+  margin-bottom: 0.18rem;
 }
 
 .legend-item-body p {
-  font-size: 0.74rem;
+  font-size: 0.85rem;
   color: var(--text-secondary);
-  line-height: 1.45;
 }
 
 /* ==========================================================================
-   ABOUT PAGE (about.html) — OFFICIAL PROJECT & TEAM SHOWCASE
+   ABOUT PAGE & MODAL & FOOTER
    ========================================================================== */
-
-.team-footer {
-  position: relative;
-  border-radius: var(--radius-xl);
-  background: var(--bg-card);
-  backdrop-filter: blur(16px);
-  border: 1px solid var(--border-strong);
-  padding: 36px 34px;
-  box-shadow: var(--shadow-card);
-  overflow: hidden;
-  animation: cardRise 0.45s cubic-bezier(0.16, 1, 0.3, 1) both;
-}
-
-.footer-glow-bar {
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 3px;
-  background: linear-gradient(90deg, var(--emerald), var(--cyan), var(--rose));
-}
-
-.about-project-box,
-.about-us-box {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  text-align: center;
-}
-
-.team-heading-row {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 16px;
-  width: 100%;
-  max-width: 560px;
-  margin-bottom: 20px;
-}
-
-.heading-line {
-  flex: 1;
-  height: 1px;
-  background: linear-gradient(90deg, transparent, rgba(148, 163, 184, 0.38), transparent);
-}
-
-.team-heading {
-  font-size: 1.35rem;
-  font-weight: 800;
-  letter-spacing: -0.02em;
-  color: #ffffff;
-}
-
-.project-desc {
-  max-width: 74ch;
-  font-size: 0.94rem;
-  color: var(--text-secondary);
-  line-height: 1.75;
-}
-
-.project-desc strong {
-  color: var(--emerald-light);
-}
-
-.telegram-pill {
-  display: inline-flex;
-  align-items: center;
-  padding: 2px 10px;
-  margin: 0 3px;
-  border-radius: 999px;
-  background: rgba(6, 182, 212, 0.16);
-  border: 1px solid rgba(34, 211, 238, 0.38);
-  color: var(--cyan-light);
-  font-weight: 700;
-  font-size: 0.84rem;
-  text-decoration: none;
-  transition: all 0.2s ease;
-}
-
-.telegram-pill:hover {
-  background: rgba(6, 182, 212, 0.28);
-  color: #ffffff;
-  transform: translateY(-1px);
-}
-
-.footer-divider {
-  width: 100%;
-  height: 1px;
-  background: linear-gradient(90deg, transparent, var(--border-strong), transparent);
-  margin: 30px 0;
-}
-
-.team-tagline {
-  font-size: 0.95rem;
-  color: var(--text-secondary);
-  margin-bottom: 10px;
-}
-
-.sub-team-label {
-  display: inline-block;
-  font-size: 0.72rem;
-  font-weight: 800;
-  letter-spacing: 0.09em;
-  text-transform: uppercase;
-  padding: 4px 12px;
-  border-radius: 999px;
-  background: rgba(16, 185, 129, 0.14);
-  border: 1px solid rgba(52, 211, 153, 0.3);
-  color: var(--emerald-light);
-  margin-bottom: 24px;
-}
-
-.team-cards-grid {
-  width: 100%;
+.about-grid-2col {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-  gap: 16px;
-  text-align: left;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.35rem;
 }
 
-.member-card {
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  background: rgba(2, 6, 18, 0.86);
+  backdrop-filter: blur(8px);
+  display: grid;
+  place-items: center;
+  padding: 1.5rem;
+}
+
+.modal-card {
+  width: min(94vw, 960px);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-clinical);
+  border-radius: var(--radius-xl);
+  padding: 1.35rem;
+  box-shadow: var(--shadow-card);
+}
+
+.modal-card img {
+  width: 100%;
+  height: auto;
+  border-radius: 12px;
+  margin-top: 0.85rem;
+}
+
+.site-footer {
+  border-top: 1px solid var(--border-subtle);
+  padding: 1.5rem 0;
+  margin-top: 2rem;
+  background: rgba(4, 9, 20, 0.85);
+}
+
+.footer-inner {
+  width: 96%;
+  max-width: var(--container-max);
+  margin: 0 auto;
   display: flex;
-  flex-direction: column;
-  gap: 6px;
-  padding: 18px 20px;
-  border-radius: var(--radius-md);
-  background: rgba(6, 11, 22, 0.82);
-  border: 1px solid var(--border-subtle);
-  transition: transform 0.24s ease, border-color 0.24s ease, box-shadow 0.24s ease;
-}
-
-.member-card:hover {
-  transform: translateY(-3px);
-  border-color: var(--border-emerald);
-  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.5);
-}
-
-.member-card.lead {
-  border-left: 3px solid var(--emerald-light);
-}
-
-.member-top {
-  display: flex;
-  align-items: center;
   justify-content: space-between;
-  gap: 8px;
-}
-
-.member-name {
-  font-size: 0.98rem;
-  font-weight: 700;
-  color: #ffffff;
-}
-
-.role-pill {
-  font-size: 0.67rem;
-  font-weight: 800;
-  letter-spacing: 0.04em;
-  padding: 3px 8px;
-  border-radius: 999px;
-  background: rgba(148, 163, 184, 0.14);
-  color: var(--text-secondary);
-  border: 1px solid var(--border-subtle);
-  white-space: nowrap;
-}
-
-.role-pill.lead-pill {
-  background: rgba(16, 185, 129, 0.16);
-  color: var(--emerald-light);
-  border-color: rgba(52, 211, 153, 0.34);
-}
-
-.member-id {
-  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-  font-size: 0.78rem;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+  font-size: 0.88rem;
   color: var(--text-muted);
-}
-
-.member-email {
-  font-size: 0.78rem;
-  color: var(--cyan-light);
-  text-decoration: none;
-  word-break: break-all;
-  margin-top: 2px;
-}
-
-.member-email:hover {
-  text-decoration: underline;
-  color: #ffffff;
-}
-
-/* ==========================================================================
-   KEYFRAME ANIMATIONS
-   ========================================================================== */
-
-@keyframes pageEnter {
-  from {
-    opacity: 0;
-    transform: translateY(6px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-@keyframes cardRise {
-  from {
-    opacity: 0;
-    transform: translateY(14px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-@keyframes scanSweep {
-  0%, 100% {
-    top: 4%;
-    opacity: 0.35;
-  }
-  50% {
-    top: 94%;
-    opacity: 1;
-  }
-}
-
-@keyframes orbDriftOne {
-  0% { transform: translate(0, 0) scale(1); }
-  100% { transform: translate(45px, 35px) scale(1.12); }
-}
-
-@keyframes orbDriftTwo {
-  0% { transform: translate(0, 0) scale(1); }
-  100% { transform: translate(-40px, -30px) scale(1.1); }
-}
-
-@keyframes waveFloat {
-  0% { transform: translateY(0px); }
-  100% { transform: translateY(-10px); }
-}
-
-@keyframes waveDash {
-  to { stroke-dashoffset: -1800; }
-}
-
-@keyframes pulseRing {
-  0% { box-shadow: 0 0 0 0 rgba(52, 211, 153, 0.7); }
-  70% { box-shadow: 0 0 0 8px rgba(52, 211, 153, 0); }
-  100% { box-shadow: 0 0 0 0 rgba(52, 211, 153, 0); }
-}
-
-@keyframes diagFlicker {
-  0%, 100% { opacity: 1; }
-  25% { opacity: 0.62; }
-  50% { opacity: 0.95; }
-  75% { opacity: 0.7; }
-}
-
-@keyframes rippleExpand {
-  to {
-    transform: scale(2.6);
-    opacity: 0;
-  }
 }
 
 /* ==========================================================================
    RESPONSIVE BREAKPOINTS
    ========================================================================== */
-
-@media (max-width: 1200px) {
-  .examine-workspace-grid {
+@media (max-width: 1280px) {
+  .diagnostic-4col {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .examine-analytics-grid {
     grid-template-columns: 1fr;
   }
-
-  .outputs-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+  .interp-grid,
+  .steps-grid {
+    grid-template-columns: repeat(2, 1fr);
   }
 }
 
 @media (max-width: 960px) {
-  .hero-split,
-  .tumor-types-grid,
-  .three-equal-grid,
-  .all-models-strip,
-  .staging-slots-grid {
+  .hero-grid,
+  .analysis-top-layout,
+  .diagnostic-3col,
+  .summary-strip-3col,
+  .about-grid-2col {
     grid-template-columns: 1fr;
   }
-
-  .navbar {
-    padding: 12px 18px;
-    flex-wrap: wrap;
-  }
-
-  .app-container {
-    padding: 18px 16px 36px;
+  .hero-sub-pillars {
+    grid-template-columns: 1fr;
   }
 }
 
 @media (max-width: 600px) {
-  .outputs-grid,
-  .four-image-grid,
-  .model-switcher-buttons {
+  .interp-grid,
+  .steps-grid,
+  .brain-slots-grid,
+  .diagnostic-4col {
     grid-template-columns: 1fr;
   }
 }

@@ -3,150 +3,143 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>OncoFusion — About</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <title>OncoFusion — Clinical Architecture &amp; Technical Documentation</title>
   <link rel="stylesheet" href="newstyle.css" />
 </head>
-<body data-page="about" data-tab-name="oncofusion_about">
-  <!-- Ambient Obsidian Glows, Telemetry Grid & Neural Waves -->
-  <div class="bg-ambient" aria-hidden="true">
-    <div class="obsidian-grid-overlay"></div>
-    <div class="glow-orb orb-1"></div>
-    <div class="glow-orb orb-2"></div>
-    <svg class="bg-waves" viewBox="0 0 1440 500" preserveAspectRatio="none">
-      <path d="M-100,250 C250,420 550,80 950,240 C1200,340 1350,180 1550,260" fill="none" stroke="rgba(16, 185, 129, 0.22)" stroke-width="2" />
-      <path d="M-100,290 C300,460 600,120 980,270 C1230,370 1380,210 1550,290" fill="none" stroke="rgba(244, 63, 94, 0.24)" stroke-width="3" />
-      <path d="M-100,330 C350,480 650,160 1010,300 C1260,400 1410,240 1550,320" fill="none" stroke="rgba(52, 211, 153, 0.14)" stroke-width="1.5" />
+<body data-page="about">
+
+  <!-- Medical Imaging Background & Anatomical Watermarks -->
+  <div class="medical-bg-layer" aria-hidden="true">
+    <div class="medical-bg-photo"></div>
+    <div class="medical-bg-grid"></div>
+    <svg class="medical-watermark-svg" viewBox="0 0 400 400" fill="none">
+      <circle cx="200" cy="200" r="175" stroke="currentColor" stroke-width="1.5" stroke-dasharray="6 6" />
+      <circle cx="200" cy="200" r="115" stroke="currentColor" stroke-width="1.2" />
+      <path d="M200 60 V340 M60 200 H340" stroke="currentColor" stroke-width="1" />
     </svg>
   </div>
+  <div class="medical-watermark-label" aria-hidden="true">ARCHITECTURE SPECIFICATION • BRATS2020 &amp; INBREAST</div>
 
-  <!-- UNIFIED TOP NAVIGATION BAR -->
-  <header class="navbar">
-    <a href="index.html" class="nav-brand">
-      <svg class="brand-icon" viewBox="0 0 36 36" fill="none" aria-hidden="true">
-        <path d="M17.5 6C13.5 6 10.5 8.8 10.5 12.5C8.5 13.2 7 15.1 7 17.5C7 19.8 8.4 21.8 10.4 22.6C10.8 25.8 13.6 28.2 17 28.2V6H17.5Z" stroke="#34d399" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-        <path d="M18.5 6C22.5 6 25.5 8.8 25.5 12.5C27.5 13.2 29 15.1 29 17.5C29 19.8 27.6 21.8 25.6 22.6C25.2 25.8 22.4 28.2 19 28.2V6H18.5Z" stroke="#f43f5e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-        <circle cx="13.5" cy="14" r="1.3" fill="#34d399"/>
-        <circle cx="22.5" cy="14" r="1.3" fill="#f43f5e"/>
-        <circle cx="13.5" cy="20" r="1.3" fill="#34d399"/>
-        <circle cx="22.5" cy="20" r="1.3" fill="#f43f5e"/>
-      </svg>
-      <span class="brand-text">Onco<span class="highlight">Fusion</span></span>
-      <span class="brand-sub-tag">Research Suite</span>
-    </a>
+  <!-- Header -->
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="index.html" class="brand-lockup">
+        <div class="brand-emblem">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <circle cx="12" cy="12" r="9" />
+            <path d="M12 3v18M3 12h18" />
+            <circle cx="15" cy="10" r="3" fill="rgba(251,113,133,0.45)" stroke="#fb7185" />
+          </svg>
+        </div>
+        <div>
+          <div class="brand-title">OncoFusion</div>
+          <div class="brand-sub">System Architecture &amp; Clinical Methodology</div>
+        </div>
+      </a>
 
-    <nav class="nav-links" aria-label="Main Navigation">
-      <a href="index.html" class="nav-item">Home</a>
-      <a href="analysis.html" class="nav-item">Parsed Scan</a>
-      <a href="examine.html" class="nav-item">Examine</a>
-      <a href="about.html" class="nav-item active">About</a>
-    </nav>
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="index.html" class="nav-item">Home</a>
+        <a href="analysis.html" class="nav-item">Scan Analysis</a>
+        <a href="examine.html" class="nav-item">Model Examine</a>
+        <a href="about.html" class="nav-item active">Architecture &amp; Docs</a>
+      </nav>
+
+      <div class="header-status-pill">
+        <span class="dot emerald"></span>
+        <span>FastAPI + PyTorch Backend</span>
+      </div>
+    </div>
   </header>
 
-  <main class="app-container">
-    <div class="page-view active-page">
-      <!-- About Project & About Us Showcase -->
-      <footer class="team-footer" id="about">
-        <div class="footer-glow-bar"></div>
+  <main class="page-shell">
+    <section class="panel-card" style="margin-bottom:1.5rem;">
+      <span class="clinical-eyebrow">System Architecture Overview</span>
+      <h1 style="font-size:2rem; margin-bottom:0.65rem;">
+        Multi-Modal Oncology Segmentation &amp; Adaptive Parallel Dilated Convolution
+      </h1>
+      <p style="font-size:1.05rem; color:var(--text-secondary); max-width:85ch;">
+        OncoFusion bridges volumetric neuroimaging (BraTS2020) and full-field digital mammography (INbreast) inside a unified FastAPI + PyTorch inference engine, pairing nested dense skip connections with multi-scale dilated receptive fields to preserve subtle lesion boundaries.
+      </p>
+    </section>
 
-        <!-- About Project Section -->
-        <div class="about-project-box">
-          <div class="team-heading-row">
-            <span class="heading-line"></span>
-            <span class="team-heading">About Project</span>
-            <span class="heading-line"></span>
-          </div>
+    <section class="about-grid-2col">
+      <article class="panel-card">
+        <h2 style="font-size:1.22rem; color:var(--accent-teal); margin-bottom:0.55rem;">
+          1. Multi-Modal Ingestion &amp; Preprocessing
+        </h2>
+        <p style="color:var(--text-secondary); margin-bottom:0.65rem;">
+          <strong>Brain MRI (BraTS2020):</strong> Accepts three co-registered 3D NIfTI volumes (<code>FLAIR</code>, <code>T1ce</code>, <code>T2</code>), applies non-zero z-score intensity normalization per volume, stacks them into a 3-channel tensor, and automatically selects the axial slice exhibiting maximum predicted tumor area.
+        </p>
+        <p style="color:var(--text-secondary);">
+          <strong>Breast Mammography (INbreast):</strong> Parses 16-bit 2D DICOM images, scales intensities to <code>[0, 1]</code>, resizes to <code>256×256</code>, and matches radiologist Mass ROI polygons from INbreast <code>.xml</code> annotations via Patient/Case ID.
+        </p>
+      </article>
 
-          <p class="project-desc">
-            This is <strong>OncoFusion</strong>, A Research Initiative Aiming toward Tumor Detection analysis and detailed Reporting. We focus on Proper Segmentation and open to feedbacks. Results are not always 100% perfect but we are constantly trying to improve the quality of service. This Project uses multiple steps for Verification after detection. Try our service and for feedback or contribution, connect with us at telegram
-            <a href="https://t.me/YOUJUSTCHILL" target="_blank" rel="noopener noreferrer" class="telegram-pill">@YOUJUSTCHILL</a>
-            or any email below.
+      <article class="panel-card">
+        <h2 style="font-size:1.22rem; color:var(--accent-cyan); margin-bottom:0.55rem;">
+          2. Adaptive Parallel Dilated Convolution (AdaptivePDC)
+        </h2>
+        <p style="color:var(--text-secondary); margin-bottom:0.65rem;">
+          Inserted at the deepest 512-channel bottleneck of the ResNet34 U-Net++ encoder, AdaptivePDC processes feature maps simultaneously across three parallel branches with dilation rates <code>d = 1</code> (3×3), <code>d = 2</code> (5×5), and <code>d = 3</code> (7×7).
+        </p>
+        <p style="color:var(--text-secondary);">
+          Outputs are summed element-wise, fused via a <code>1×1</code> projection, and added residually via learnable parameter <code>pdc_scale</code>—expanding contextual awareness without downsampling spatial resolution.
+        </p>
+      </article>
+    </section>
+
+    <!-- Interpretation Guide Section -->
+    <section class="interpretation-section" aria-labelledby="about-interp-title">
+      <div class="interp-header">
+        <span class="interp-pill">Interpretation Guide</span>
+        <h2 id="about-interp-title" class="interp-title">What OncoFusion Outputs Mean in Each Stage</h2>
+      </div>
+
+      <div class="interp-grid">
+        <article class="interp-card">
+          <div class="interp-stage-tag">01 &bull; Frontend &amp; Reference</div>
+          <h3>Binary Mask &amp; Ground Truth</h3>
+          <p>
+            <strong>Otsu Binary Mask:</strong> Separates high-intensity candidate tissue (white) from low-intensity background (dark) using adaptive variance thresholding.
           </p>
-        </div>
-
-        <div class="footer-divider"></div>
-
-        <!-- About Us & Team Section -->
-        <div class="about-us-box">
-          <div class="team-heading-row">
-            <span class="heading-line"></span>
-            <span class="team-heading">About Us</span>
-            <span class="heading-line"></span>
-          </div>
-
-          <p class="team-tagline">
-            We are Final Year Undergraduates, Interested in Building Solutions to Real World Challenges
+          <p>
+            <strong>Ground Truth (.XML / .SEG):</strong> Displays the gold-standard clinical tumor mask matched from the dataset annotation so you can visually and statistically compare every model prediction.
           </p>
+        </article>
 
-          <span class="sub-team-label">Our Team</span>
+        <article class="interp-card">
+          <div class="interp-stage-tag">02 &bull; Normal Analysis</div>
+          <h3>Basic CNN Baseline Output</h3>
+          <p>
+            A lightweight encoder–decoder convolutional network providing a fast initial localization baseline. The <strong>red overlay</strong> highlights coarse tumor probability regions, establishing a benchmark for Accuracy, Precision, Recall, and Dice F1 score.
+          </p>
+        </article>
 
-          <div class="team-cards-grid">
-            <!-- Member 1 -->
-            <div class="member-card lead">
-              <div class="member-top">
-                <span class="member-name">Ankita Pramanic</span>
-                <span class="role-pill lead-pill">Team Lead</span>
-              </div>
-              <span class="member-id">34200123007</span>
-              <a href="mailto:ankita.pramanik.fit.cse23@teamfuture.in" class="member-email">
-                ankita.pramanik.fit.cse23@teamfuture.in
-              </a>
-            </div>
+        <article class="interp-card">
+          <div class="interp-stage-tag">03 &bull; Segmentation Analysing</div>
+          <h3>U-Net++ (ResNet34) Output</h3>
+          <p>
+            Uses nested dense skip pathways and a ResNet34 backbone to capture fine tumor boundaries. Produces both a clean <strong>binary segmentation mask</strong> and a <strong>mapped red overlay</strong> showing exact lesion area in pixels and overlap with ground truth.
+          </p>
+        </article>
 
-            <!-- Member 2 -->
-            <div class="member-card lead">
-              <div class="member-top">
-                <span class="member-name">Sudipta Pramanick</span>
-                <span class="role-pill lead-pill">Co-Lead</span>
-              </div>
-              <span class="member-id">34200123057</span>
-              <a href="mailto:sudipta.pramanik@gmail.com" class="member-email">
-                sudipta.pramanik@gmail.com
-              </a>
-            </div>
-
-            <!-- Member 3 -->
-            <div class="member-card lead">
-              <div class="member-top">
-                <span class="member-name">Aniket Maity</span>
-                <span class="role-pill lead-pill">Co-Lead</span>
-              </div>
-              <span class="member-id">34200123004</span>
-              <a href="mailto:aniket.maity.fit.cse23@teamfuture.com" class="member-email">
-                aniket.maity.fit.cse23@teamfuture.com
-              </a>
-            </div>
-
-            <!-- Member 4 -->
-            <div class="member-card lead">
-              <div class="member-top">
-                <span class="member-name">Diya Mani</span>
-                <span class="role-pill lead-pill">Co-Lead</span>
-              </div>
-              <span class="member-id">34200123021</span>
-              <a href="mailto:diya.mani.fit.cse23@teamfuture.in" class="member-email">
-                diya.mani.fit.cse23@teamfuture.in
-              </a>
-            </div>
-
-            <!-- Member 5 -->
-            <div class="member-card">
-              <div class="member-top">
-                <span class="member-name">Rudranil Khanra</span>
-                <span class="role-pill">Member</span>
-              </div>
-              <span class="member-id">34200123041</span>
-              <a href="mailto:e.camerapid@gmail.com" class="member-email">
-                e.camerapid@gmail.com
-              </a>
-            </div>
-          </div>
-        </div>
-      </footer>
-    </div>
+        <article class="interp-card">
+          <div class="interp-stage-tag">04 &bull; Patching Analysis</div>
+          <h3>AdaptivePDC Dilated Sampling</h3>
+          <p>
+            Extracts multi-scale contextual features across <strong>3 parallel branches</strong> (dilation rates 1, 2, and 3). Each map shows the <strong>3×3 blue kernel sampling taps</strong> around the <strong>red &times; center</strong>, revealing how receptive fields expand without losing spatial resolution.
+          </p>
+        </article>
+      </div>
+    </section>
   </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <span>OncoFusion Multi-Modal Oncology Imaging Workstation</span>
+      <span>For Academic &amp; Clinical Research Use Only</span>
+    </div>
+  </footer>
 
   <script src="newscript.js"></script>
 </body>
